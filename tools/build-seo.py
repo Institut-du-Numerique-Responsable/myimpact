@@ -54,6 +54,8 @@ GROUPS = {
 # Pages excluded from the sitemap: they carry noindex.
 NOINDEX_GROUPS = {"legal", "cookies"}
 
+# Pages that present the calculator itself and so describe the WebApplication.
+APP_PAGE_GROUPS = {"presentation"}
 PRIORITIES = {"home": "1.0", "about": "0.8", "presentation": "0.7"}
 
 
@@ -143,8 +145,29 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                 "citation": "Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques, "
                             f"{BASE}",
                 "isBasedOn": [
-                    {"@type": "Dataset", "name": "Boavizta — impacts des équipements numériques", "url": "https://boavizta.org/"},
-                    {"@type": "Dataset", "name": "Impact CO₂ (ADEME)", "url": "https://impactco2.fr/"},
+                    # Google treats every Dataset node as a Dataset rich result candidate:
+                    # description is required, creator and license are recommended.
+                    {
+                        "@type": "Dataset",
+                        "name": "Boavizta — impacts des équipements numériques",
+                        "description": "Base ouverte de l'association Boavizta : empreintes carbone "
+                                       "(Product Carbon Footprint) publiées par les fabricants "
+                                       "d'équipements numériques, utilisées par MyImpact pour "
+                                       "l'impact de fabrication des équipements.",
+                        "url": "https://github.com/Boavizta/environmental-footprint-data",
+                        "creator": {"@type": "Organization", "name": "Boavizta", "url": "https://boavizta.org/"},
+                        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+                    },
+                    {
+                        "@type": "Dataset",
+                        "name": "Impact CO₂ (ADEME)",
+                        "description": "Facteurs d'émission publiés par l'ADEME via l'API Impact CO₂ "
+                                       "(numérique, transport, alimentation), utilisés par MyImpact "
+                                       "pour les déplacements professionnels et les équivalences carbone.",
+                        "url": "https://impactco2.fr/",
+                        "creator": {"@type": "GovernmentOrganization", "name": "ADEME", "url": "https://www.ademe.fr/"},
+                        "license": "https://impactco2.fr/mentions-legales",
+                    },
                 ],
             },
             {
@@ -162,22 +185,47 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
     }
 
 
-def jsonld_secondary(lang: str, url: str, title: str, description: str, home: str) -> dict:
-    """Graph for a content page: page plus a two-level breadcrumb."""
+def jsonld_app_summary(lang: str, home: str) -> dict:
+    """Short WebApplication node for a page that presents the calculator."""
     return {
+        "@type": "WebApplication",
+        "@id": f"{BASE}/#app",
+        "name": "MyImpact",
+        "url": f"{BASE}{home}",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": True,
+        "inLanguage": lang,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "publisher": {"@id": "https://institutnr.org/#organization"},
+    }
+
+
+def jsonld_secondary(lang: str, url: str, title: str, description: str, home: str,
+                     about_app: bool = False) -> dict:
+    """Graph for a content page: page plus a two-level breadcrumb.
+
+    With about_app, the page presents the calculator: it carries the
+    WebApplication node and points to it through "about".
+    """
+    page = {
+        "@type": "WebPage",
+        "@id": url + "#page",
+        "url": url,
+        "name": title,
+        "description": description,
+        "inLanguage": lang,
+        "isPartOf": {"@id": f"{BASE}/#website"},
+        "publisher": {"@id": "https://institutnr.org/#organization"},
+        "breadcrumb": {"@id": url + "#breadcrumb"},
+    }
+    if about_app:
+        page["about"] = {"@id": f"{BASE}/#app"}
+    graph = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": url + "#page",
-                "url": url,
-                "name": title,
-                "description": description,
-                "inLanguage": lang,
-                "isPartOf": {"@id": f"{BASE}/#website"},
-                "publisher": {"@id": "https://institutnr.org/#organization"},
-                "breadcrumb": {"@id": url + "#breadcrumb"},
-            },
+            page,
             {
                 "@type": "BreadcrumbList",
                 "@id": url + "#breadcrumb",
@@ -188,6 +236,9 @@ def jsonld_secondary(lang: str, url: str, title: str, description: str, home: st
             },
         ],
     }
+    if about_app:
+        graph["@graph"].append(jsonld_app_summary(lang, GROUPS["home"].get(lang, "/")))
+    return graph
 
 
 def update_jsonld(html: str, payload: dict) -> str:
@@ -277,7 +328,8 @@ def main() -> None:
             url = f"{BASE}{path}"
 
             payload = (jsonld_home(lang, url, title, description) if group_name == "home"
-                       else jsonld_secondary(lang, url, title, description, group.get("en", "/")))
+                       else jsonld_secondary(lang, url, title, description, group.get("en", "/"),
+                                             about_app=group_name in APP_PAGE_GROUPS))
             html = update_jsonld(html, payload)
 
             file.write_text(html, encoding="utf-8")
