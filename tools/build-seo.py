@@ -143,8 +143,29 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                 "citation": "Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques, "
                             f"{BASE}",
                 "isBasedOn": [
-                    {"@type": "Dataset", "name": "Boavizta — impacts des équipements numériques", "url": "https://boavizta.org/"},
-                    {"@type": "Dataset", "name": "Impact CO₂ (ADEME)", "url": "https://impactco2.fr/"},
+                    # Google treats every Dataset node as a Dataset rich result candidate:
+                    # description is required, creator and license are recommended.
+                    {
+                        "@type": "Dataset",
+                        "name": "Boavizta — impacts des équipements numériques",
+                        "description": "Base ouverte de l'association Boavizta : empreintes carbone "
+                                       "(Product Carbon Footprint) publiées par les fabricants "
+                                       "d'équipements numériques, utilisées par MyImpact pour "
+                                       "l'impact de fabrication des équipements.",
+                        "url": "https://github.com/Boavizta/environmental-footprint-data",
+                        "creator": {"@type": "Organization", "name": "Boavizta", "url": "https://boavizta.org/"},
+                        "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+                    },
+                    {
+                        "@type": "Dataset",
+                        "name": "Impact CO₂ (ADEME)",
+                        "description": "Facteurs d'émission publiés par l'ADEME via l'API Impact CO₂ "
+                                       "(numérique, transport, alimentation), utilisés par MyImpact "
+                                       "pour les déplacements professionnels et les équivalences carbone.",
+                        "url": "https://impactco2.fr/",
+                        "creator": {"@type": "GovernmentOrganization", "name": "ADEME", "url": "https://www.ademe.fr/"},
+                        "license": "https://impactco2.fr/mentions-legales",
+                    },
                 ],
             },
             {
