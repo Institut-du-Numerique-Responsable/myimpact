@@ -132,18 +132,19 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
     <header class="header">
       <div id="head">
         <div id="head_container">
           <div id="logo">
-            <a href="./" title="Retour à la calculatrice">
-              <img src="../img/inr.png" alt="INR, Institut du Numérique Responsable" />
+            <a href="./">
+              <img src="../img/inr.png" alt="INR, Institut du Numérique Responsable – Retour à la calculatrice" />
             </a>
           </div>
           <div class="div-switch-language">
             <a class="switch-language" href="../about-sustainable-it.html" title="English">EN</a>
             <a class="switch-language" href="a-propos-numerique-responsable.html" title="Français">FR</a>
-            <a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html" title="Nederlands">NL</a>
+            <a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html">NL<span class="sr-only"> – Nederlands</span></a>
             <a class="switch-language" href="../de/about-sustainable-it.html" title="Deutsch">DE</a>
             <a class="switch-language" href="../es/about-sustainable-it.html" title="Español">ES</a>
             <a class="switch-language" href="../it/about-sustainable-it.html" title="Italiano">IT</a>
@@ -161,6 +162,7 @@
         </div>
       </div>
     </header>
+    <main id="main">
     <div id="page">
       <div id="content">
         <div class="background-image"></div>
@@ -173,7 +175,7 @@
                 <p>La liste des équipements sera complétée au fil du temps lorsque de nouvelles données fiables seront disponibles.</p>
                 <p>L'impact des équipements génériques (Laptop autre, Desktop autre, etc.) est une moyenne réalisée à partir de l'agrégation de données de divers équipements ou directement de moyennes existantes dans les sources pré-citées.</p>
                 <p>Les valeurs d'impact couvrent à la fois la phase de fabrication et la phase d'utilisation sur la durée de vie du produit, exprimées en kg CO₂ éq. par an d'utilisation.</p>
-                <p>Sources : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" title="Guide ADEME - Nouvel onglet" target="_blank">ADEME — La face cachée du numérique</a>, <a href="https://doc.api.boavizta.org/Reference/routes/" target="_blank">archétypes BoaviztAPI / Base Empreinte ADEME</a>, <a href="https://ecoinfo.cnrs.fr/ecodiag-calcul/" target="_blank">EcoDiag d’EcoInfo/CNRS</a>, <a href="https://www.logitech.com/content/dam/logitech/en/sustainability/carbon-labeling-messaging/carbon-clarity/pdf/carbon-footprint-webcam-c920e.pdf" target="_blank">empreinte produit vérifiée de la Logitech C920e</a>, <a href="https://www.energystar.gov/" title="ENERGY STAR - Nouvel onglet" target="_blank">ENERGY STAR</a> et l’outil NUTS.</p>
+                <p>Sources : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="ADEME — La face cachée du numérique - Nouvel onglet">ADEME — La face cachée du numérique</a>, <a href="https://doc.api.boavizta.org/Reference/routes/" target="_blank">archétypes BoaviztAPI / Base Empreinte ADEME</a>, <a href="https://ecoinfo.cnrs.fr/ecodiag-calcul/" target="_blank">EcoDiag d’EcoInfo/CNRS</a>, <a href="https://www.logitech.com/content/dam/logitech/en/sustainability/carbon-labeling-messaging/carbon-clarity/pdf/carbon-footprint-webcam-c920e.pdf" target="_blank">empreinte produit vérifiée de la Logitech C920e</a>, <a href="https://www.energystar.gov/" title="ENERGY STAR - Nouvel onglet" target="_blank">ENERGY STAR</a> et l’outil NUTS.</p>
               </div>
             </header>
           </section>
@@ -197,13 +199,13 @@
                 <p>Cette donnée est particulièrement sensible car il est très difficile d'avoir des mesures exactes de la consommation énergétique des emails. De nombreux cycles de vie devraient être observés pour être certains de la mesure.</p>
                 <p>La mesure reste une approche de la consommation potentielle mais ne peut pas tenir compte de manière certaine de la complexité des situations.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Type</th><th style="padding:.5rem;text-align:right;">Valeur utilisée (g CO₂ éq.)</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Type</th><th scope="col" style="padding:.5rem;text-align:right;">Valeur utilisée (g CO₂ éq.)</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Email sans pièce jointe</td><td style="padding:.5rem;text-align:right;">4 g CO₂ éq.</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Email avec pièce jointe</td><td style="padding:.5rem;text-align:right;">35 g CO₂ éq.</td></tr>
                   </tbody>
                 </table>
-                <p>Source : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" title="Guide ADEME - Nouvel onglet" target="_blank">ADEME — La face cachée du numérique</a>.</p>
+                <p>Source : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="ADEME — La face cachée du numérique - Nouvel onglet">ADEME — La face cachée du numérique</a>.</p>
               </div>
             </header>
           </section>
@@ -216,8 +218,8 @@
                 <p>Le chiffre utilisé reste une approche qu'il conviendra d'affiner au fil du temps.</p>
                 <p>Sources :</p>
                 <ul>
-                  <li><a href="https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/" title="Étude Greenspector 2021 - Nouvel onglet" target="_blank">Greenspector — Quelle application mobile de visioconférence pour réduire votre impact ? (2021)</a></li>
-                  <li><a href="https://web.archive.org/web/20240101000000*/http://www2.eet.unsw.edu.au/~vijay/pubs/jrnl/14comcomVC.pdf" title="Recherche UNSW - Nouvel onglet" target="_blank">UNSW Sydney — Étude énergétique visioconférence</a></li>
+                  <li><a href="https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/" target="_blank" title="Greenspector — Quelle application mobile de visioconférence pour réduire votre impact ? (2021) - Nouvel onglet">Greenspector — Quelle application mobile de visioconférence pour réduire votre impact ? (2021)</a></li>
+                  <li><a href="https://web.archive.org/web/20240101000000*/http://www2.eet.unsw.edu.au/~vijay/pubs/jrnl/14comcomVC.pdf" target="_blank" title="UNSW Sydney — Étude énergétique visioconférence - Nouvel onglet">UNSW Sydney — Étude énergétique visioconférence</a></li>
                 </ul>
               </div>
             </header>
@@ -229,13 +231,13 @@
               <div class="section__intro">
                 <p>L'empreinte estimable concernant la manipulation de données dans le cloud reste conditionnée aux études existantes avec des résultats disparates. Nous avons retenu les chiffres de l'étude Green Cloud Computing (2021), utilisée comme référence par la DINUM.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Indicateur</th><th style="padding:.5rem;text-align:right;">Valeur utilisée</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Indicateur</th><th scope="col" style="padding:.5rem;text-align:right;">Valeur utilisée</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Stockage cloud</td><td style="padding:.5rem;text-align:right;">209,5 g CO₂ éq. / Go / an</td></tr>
                   </tbody>
                 </table>
                 <p>Il s'agit d'un indicateur unique quelle que soit la solution cloud utilisée.</p>
-                <p>Source : <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title="Étude Green Cloud Computing - Nouvel onglet" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>.</p>
+                <p>Source : <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing — Umweltbundesamt (2021) - Nouvel onglet">Green Cloud Computing — Umweltbundesamt (2021)</a>.</p>
               </div>
             </header>
           </section>
@@ -246,12 +248,12 @@
               <div class="section__intro">
                 <p>Les données ADEME permettent d'estimer le coût énergétique de la navigation sur Internet. Ce chiffre, mis à jour au 2ème semestre 2022, a permis de réajuster le calcul pour mieux estimer le coût carbone d'une heure de navigation.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Activité</th><th style="padding:.5rem;text-align:right;">Valeur utilisée</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Activité</th><th scope="col" style="padding:.5rem;text-align:right;">Valeur utilisée</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Navigation web</td><td style="padding:.5rem;text-align:right;">10 g CO₂ éq. / heure</td></tr>
                   </tbody>
                 </table>
-                <p>Source : <a href="https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet" title="NosGestesClimat - Nouvel onglet" target="_blank">nosgestesclimat.fr — Documentation empreinte numérique internet</a>.</p>
+                <p>Source : <a href="https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet" target="_blank" title="nosgestesclimat.fr — Documentation empreinte numérique internet - Nouvel onglet">nosgestesclimat.fr — Documentation empreinte numérique internet</a>.</p>
               </div>
             </header>
           </section>
@@ -262,7 +264,7 @@
               <div class="section__intro">
                 <p>Les émissions liées aux déplacements professionnels sont calculées par kilomètre parcouru, sur la base des facteurs d'émission ADEME pour la France et les moyennes européennes.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Mode de transport</th><th style="padding:.5rem;text-align:right;">Valeur utilisée (kg CO₂ éq. / km)</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Mode de transport</th><th scope="col" style="padding:.5rem;text-align:right;">Valeur utilisée (kg CO₂ éq. / km)</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Voiture (moyenne)</td><td style="padding:.5rem;text-align:right;">0,227607 kg CO₂ éq. / km</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Train</td><td style="padding:.5rem;text-align:right;">0,00173 kg CO₂ éq. / km</td></tr>
@@ -270,7 +272,7 @@
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Vélo / Marche</td><td style="padding:.5rem;text-align:right;">0 kg CO₂ éq. / km</td></tr>
                   </tbody>
                 </table>
-                <p>Sources : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" title="Guide ADEME - Nouvel onglet" target="_blank">ADEME</a>, <a href="https://impactco2.fr/outils/comparateur#simulateur" title="Mon convertisseur CO2 - Nouvel onglet" target="_blank">Impact CO₂</a>.</p>
+                <p>Sources : <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" title="Guide ADEME - Nouvel onglet" target="_blank">ADEME</a>, <a href="https://impactco2.fr/outils/comparateur#simulateur" target="_blank" title="Impact CO₂ - Nouvel onglet">Impact CO₂</a>.</p>
               </div>
             </header>
           </section>
@@ -281,7 +283,7 @@
               <div class="section__intro">
                 <p>Le mix énergétique du pays sélectionné est utilisé pour calculer l'impact carbone de la consommation électrique des équipements. Valeurs exprimées en kg CO₂ éq. par kWh.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Pays</th><th style="padding:.5rem;text-align:right;">kg CO₂ éq. / kWh</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Pays</th><th scope="col" style="padding:.5rem;text-align:right;">kg CO₂ éq. / kWh</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Suisse</td><td style="padding:.5rem;text-align:right;">0,027</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">France</td><td style="padding:.5rem;text-align:right;">0,052</td></tr>
@@ -353,14 +355,15 @@
       </div>
     </div>
 
+    </main>
     <footer class="footer">
       <div class="credits">
         <h2 class="credits__title">À propos de l'INR</h2>
-        <p>L'INR (<a href="https://institutnr.org" title="Lien vers le site de l'INR - Nouvel onglet" target="_blank">Institut du Numérique Responsable</a>) est un think &amp; do tank dont la mission se déploie sur les trois enjeux clés du numérique responsable : la réduction de l'empreinte du numérique, la capacité du numérique à réduire l'empreinte de l'humanité, et la création de valeur durable via le numérique pour réussir l'e-inclusion de toutes et tous.</p>
+        <p>L'INR (<a href="https://institutnr.org" target="_blank" title="Institut du Numérique Responsable - Nouvel onglet">Institut du Numérique Responsable</a>) est un think &amp; do tank dont la mission se déploie sur les trois enjeux clés du numérique responsable : la réduction de l'empreinte du numérique, la capacité du numérique à réduire l'empreinte de l'humanité, et la création de valeur durable via le numérique pour réussir l'e-inclusion de toutes et tous.</p>
         <p>L'INR est présent dans trois pays (<a href="https://institutnr.org" target="_blank">INR France</a>, <a href="https://isit-be.org" target="_blank">ISIT Belgique</a> &amp; <a href="https://isit-ch.org/" target="_blank">ISIT Suisse</a>) et compte près de 200 organisations membres.</p>
-        <p class="opacity-light">Actualisation 2026 par ggallon (<a href="https://institutnr.org" title="Lien vers INR France - Nouvel onglet" target="_blank">INR France</a>)<br />Actualisation juillet 2022 par <a href="https://athom.co/" title="Lien vers athom - Nouvel onglet" target="_blank">athom</a><br />Contribution initiale 2020 par <a href="https://www.linkedin.com/in/gontier-julien-06653312" title="Lien LinkedIn - Nouvel onglet" target="_blank">Julien Gontier</a> (Décathlon)</p>
+        <p class="opacity-light">Actualisation 2026 par ggallon (<a href="https://institutnr.org" title="Lien vers INR France - Nouvel onglet" target="_blank">INR France</a>)<br />Actualisation juillet 2022 par <a href="https://athom.co/" title="Lien vers athom - Nouvel onglet" target="_blank">athom</a><br />Contribution initiale 2020 par <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank" title="Julien Gontier - Nouvel onglet">Julien Gontier</a> (Décathlon)</p>
         <p class="opacity-light">Merci à <a href="https://impactco2.fr/" target="_blank" rel="noopener">l’équipe Impact CO₂ et à l’ADEME</a> pour leur API publique, leur comparateur ouvert et l’actualisation des données carbone.</p>
-        <p class="opacity-light"><a href="a-propos-numerique-responsable.html" title="Sources">Sources &amp; détails</a> | <a href="mentions-legales.html" title="Mentions légales">Mentions légales</a> | <a href="gestion-cookies.html" title="Gestion des cookies">Cookies</a> | <a href="accessibilite.html">Accessibilité : non conforme</a></p>
+        <p class="opacity-light"><a href="a-propos-numerique-responsable.html">Sources &amp; détails</a> | <a href="mentions-legales.html" title="Mentions légales">Mentions légales</a> | <a href="gestion-cookies.html" title="Gestion des cookies">Cookies</a> | <a href="accessibilite.html">Accessibilité : non conforme</a></p>
       </div>
     </footer>
   </body>

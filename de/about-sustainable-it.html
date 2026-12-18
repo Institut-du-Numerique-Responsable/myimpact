@@ -78,18 +78,19 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
     <header class="header">
       <div id="head">
         <div id="head_container">
           <div id="logo">
-            <a href="./" title="Zurück zum Rechner">
-              <img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" />
+            <a href="./">
+              <img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT – Zurück zum Rechner" />
             </a>
           </div>
           <div class="div-switch-language">
             <a class="switch-language" href="../about-sustainable-it.html" title="English">EN</a>
             <a class="switch-language" href="../fr/a-propos-numerique-responsable.html" title="Français">FR</a>
-            <a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html" title="Nederlands">NL</a>
+            <a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html">NL<span class="sr-only"> – Nederlands</span></a>
             <a class="switch-language" href="about-sustainable-it.html" title="Deutsch">DE</a>
             <a class="switch-language" href="../es/about-sustainable-it.html" title="Español">ES</a>
             <a class="switch-language" href="../it/about-sustainable-it.html" title="Italiano">IT</a>
@@ -107,6 +108,7 @@
         </div>
       </div>
     </header>
+    <main id="main">
     <div id="page">
       <div id="content">
         <div class="background-image"></div>
@@ -133,7 +135,7 @@
               <h2 class="section__title">Über E-Mails</h2>
               <div class="section__intro">
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Typ</th><th style="padding:.5rem;text-align:right;">Verwendeter Wert (g CO₂ äq.)</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Typ</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert (g CO₂ äq.)</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">E-Mail ohne Anhang</td><td style="padding:.5rem;text-align:right;">4 g CO₂ äq.</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">E-Mail mit Anhang</td><td style="padding:.5rem;text-align:right;">35 g CO₂ äq.</td></tr>
@@ -161,7 +163,7 @@
               <h2 class="section__title">Über Cloud-Speicher</h2>
               <div class="section__intro">
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Indikator</th><th style="padding:.5rem;text-align:right;">Verwendeter Wert</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Indikator</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Cloud-Speicher</td><td style="padding:.5rem;text-align:right;">209,5 g CO₂ äq. / GB / Jahr</td></tr>
                   </tbody>
@@ -176,7 +178,7 @@
               <h2 class="section__title">Über Internetsurfen</h2>
               <div class="section__intro">
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Aktivität</th><th style="padding:.5rem;text-align:right;">Verwendeter Wert</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Aktivität</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Internetsurfen</td><td style="padding:.5rem;text-align:right;">10 g CO₂ äq. / Stunde</td></tr>
                   </tbody>
@@ -190,7 +192,7 @@
               <h2 class="section__title">Über Dienstreisen</h2>
               <div class="section__intro">
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Verkehrsmittel</th><th style="padding:.5rem;text-align:right;">Verwendeter Wert (kg CO₂ äq. / km)</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Verkehrsmittel</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert (kg CO₂ äq. / km)</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Auto (Durchschnitt)</td><td style="padding:.5rem;text-align:right;">0,193 kg CO₂ äq. / km</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Bahn</td><td style="padding:.5rem;text-align:right;">0,00173 kg CO₂ äq. / km</td></tr>
@@ -207,7 +209,7 @@
               <h2 class="section__title">Energiemix nach Land</h2>
               <div class="section__intro">
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th style="padding:.5rem;text-align:left;">Land</th><th style="padding:.5rem;text-align:right;">kg CO₂ äq. / kWh</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Land</th><th scope="col" style="padding:.5rem;text-align:right;">kg CO₂ äq. / kWh</th></tr></thead>
                   <tbody>
                     <tr><td style="padding:.5rem;">Schweiz</td><td style="padding:.5rem;text-align:right;">0,027</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Frankreich</td><td style="padding:.5rem;text-align:right;">0,052</td></tr>
@@ -227,6 +229,7 @@
         </div>
       </div>
     </div>
+    </main>
 
     <footer class="footer">
       <div class="credits">
@@ -234,7 +237,7 @@
         <p>Das ISIT (<a href="https://isit-ch.org/" target="_blank">Institute for Sustainable IT</a>) ist in drei Ländern präsent (<a href="https://institutnr.org" target="_blank">INR Frankreich</a>, <a href="https://isit-be.org" target="_blank">ISIT Belgien</a> &amp; <a href="https://isit-ch.org/" target="_blank">ISIT Schweiz</a>).</p>
         <p class="opacity-light">Aktualisierung 2026 durch ggallon (<a href="https://institutnr.org" target="_blank">INR Frankreich</a>)<br />Aktualisierung Juli 2022 durch <a href="https://athom.co/" target="_blank">athom</a><br />Erstbeitrag 2020 von <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank">Julien Gontier</a> (Decathlon)</p>
         <p class="opacity-light">Vielen Dank an das <a href="https://impactco2.fr/" target="_blank" rel="noopener">Impact CO₂-Team und ADEME</a> für die öffentliche API, den offenen Vergleichsrechner und die aktualisierten CO₂-Daten.</p>
-        <p class="opacity-light"><a href="about-sustainable-it.html" title="Quellen">Quellen &amp; Details</a> | <a href="rechtliche-hinweise.html" title="Rechtliche Hinweise">Rechtliche Hinweise</a> | <a href="cookie-verwaltung.html" title="Cookie-Verwaltung">Cookies</a> | <a href="../accessibility.html">Barrierefreiheit: nicht konform</a></p>
+        <p class="opacity-light"><a href="about-sustainable-it.html">Quellen &amp; Details</a> | <a href="rechtliche-hinweise.html" title="Rechtliche Hinweise">Rechtliche Hinweise</a> | <a href="cookie-verwaltung.html">Cookies</a> | <a href="../accessibility.html">Barrierefreiheit: nicht konform</a></p>
       </div>
     </footer>
   </body>

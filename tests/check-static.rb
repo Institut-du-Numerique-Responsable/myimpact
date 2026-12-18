@@ -236,4 +236,33 @@ HTML_FILES.each do |file|
   assert(!file.read.match?(/green-cloud-computing"[^>]*>[^<]*PDF/), "le lien UBA mène à une page, pas à un PDF (#{file})")
 end
 
+# Contrôles issus du test Tanaguru Webext (RGAA 4.1) du 2026-12-18.
+require "cgi"
+HTML_FILES.each do |path|
+  content = path.read
+  relative = path.relative_path_from(ROOT)
+  # 9.2.1 et 12.7 : une zone principale et un lien d'évitement qui y mène.
+  assert(content.scan(/<main\b/).length == 1, "une seule balise <main> attendue dans #{relative}")
+  target = content[/class="skip-link" href="#([^"]+)"/, 1]
+  assert(target && content.include?(%(id="#{target}")), "lien d'évitement absent ou sans cible dans #{relative}")
+  # 6.1 : le title d'un lien reprend son intitulé visible (texte ou alt).
+  content.scan(%r{<a\b([^>]*)>(.*?)</a>}m).each do |attrs, inner|
+    title = attrs[/\btitle="([^"]*)"/, 1]
+    next unless title
+    text = CGI.unescapeHTML(inner.gsub(/<[^>]+>/, " ")).gsub(/\s+/, " ").strip
+    name = text.empty? ? inner.scan(/alt="([^"]*)"/).join(" ") : text
+    assert(CGI.unescapeHTML(title).downcase.include?(name.downcase), "title « #{title} » sans l'intitulé « #{name} » dans #{relative}")
+  end
+  # 5.7 : en-têtes de colonne associés aux cellules.
+  assert(!content.match?(/<th scope="[a-z]+"[a-z]/), "balise de tableau corrompue dans #{relative}")
+  assert(content.scan("<thead>").length == content.scan("</thead>").length, "<thead> mal formé dans #{relative}")
+  content.scan(%r{<thead>.*?</thead>}m).each do |thead|
+    assert(!thead.match?(/<th(?![^>]*\bscope=)[\s>]/), "<th> sans scope dans #{relative}")
+  end
+  # 1.1.5 et 1.2.4 : SVG décoratif masqué, ou SVG porteur d'information nommé.
+  content.scan(/<svg\b[^>]*>/).each do |svg|
+    assert(svg.include?('aria-hidden="true"') || svg.include?('role="img"'), "SVG ni masqué ni nommé dans #{relative}")
+  end
+end
+
 puts "OK : 28 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"
