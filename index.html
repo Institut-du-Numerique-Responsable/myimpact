@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <script>
+      (function() {
+        // En tête de <head> : redirige avant que le navigateur ne télécharge
+        // les ressources de la page anglaise. Auto-detect browser language and redirect — skip if user already chose a language
+        if (!sessionStorage.getItem('lang-chosen')) {
+          var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().substring(0, 2);
+          var supported = { fr: 'fr/', nl: 'nl/', de: 'de/', es: 'es/', it: 'it/' };
+          if (supported[lang]) {
+            sessionStorage.setItem('lang-chosen', lang);
+            window.location.replace(supported[lang]);
+          }
+        }
+      })();
+    </script>
     <title>MyImpact – Digital Carbon Footprint Calculator | INR &amp; ISIT</title>
     <meta name="description" content="Measure the carbon footprint of professional digital equipment and uses with MyImpact, the free calculator from the European INR and ISIT network." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -177,10 +192,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="stylesheet-inr.css?v=20261218b" />
     <script src="jquery-3.7.1.min.js" defer></script>
-    <script src="impactco2-equivalents.js" defer></script>
+    <link rel="preconnect" href="https://impactco2.fr" crossorigin />
+    <script src="impactco2-equivalents.js?v=20261218b" defer></script>
     <script src="scripts-en.js?v=20261218b" defer></script>
-    <script src="equipment-additions.js" defer></script>
-    <script src="location-additions.js" defer></script>
+    <script src="equipment-additions.js?v=20261218b" defer></script>
+    <script src="location-additions.js?v=20261218b" defer></script>
      
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" />
@@ -188,21 +204,9 @@
     <link rel="apple-touch-icon-precomposed" href="img/apple-touch-icon.png" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script type="text/javascript" src="tarteaucitron/tarteaucitron.js"></script>
-    <script src="cookie-consent.js?v=20261218" defer></script>
-    <script>
-      (function() {
-        // Auto-detect browser language and redirect — skip if user already chose a language
-        if (!sessionStorage.getItem('lang-chosen')) {
-          var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().substring(0, 2);
-          var supported = { fr: 'fr/', nl: 'nl/', de: 'de/', es: 'es/', it: 'it/' };
-          if (supported[lang]) {
-            sessionStorage.setItem('lang-chosen', lang);
-            window.location.replace(supported[lang]);
-          }
-        }
-      })();
-    </script>
+    <script src="tarteaucitron/tarteaucitron.js?v=20261218b" defer></script>
+    <script src="tarteaucitron/lang/tarteaucitron.en.min.js?v=20261218b" defer></script>
+    <script src="cookie-consent.js?v=20261218b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the calculator</a>
