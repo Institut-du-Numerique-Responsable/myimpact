@@ -5,10 +5,10 @@
     <meta name="description" content="Misura l’impronta carbonica di dispositivi e usi digitali professionali con MyImpact, la calcolatrice gratuita della rete europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
     <script src="../jquery-3.7.1.min.js" defer></script>
     <script src="../impactco2-equivalents.js" defer></script>
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=20261218b" defer></script>
     <script src="../equipment-additions.js" defer></script>
     <script src="../location-additions.js" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -191,17 +191,18 @@
     <script src="../cookie-consent.js?v=20261218" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Vai alla calcolatrice</a>
     <header class="header">
       <div id="head">
         <div id="head_container">
           <div id="logo"><img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
-            <a class="switch-language" href="../" title="English" onclick="sessionStorage.setItem('lang-chosen','en')">EN</a>
-            <a class="switch-language" href="../fr/" title="Français">FR</a>
-            <a class="switch-language" href="../nl/" title="Nederlands">NL</a>
-            <a class="switch-language" href="../de/" title="Deutsch">DE</a>
-            <a class="switch-language" href="../es/" title="Español">ES</a>
-            <a class="switch-language" href="../it/" title="Italiano">IT</a>
+            <a class="switch-language" href="../" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
+            <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
+            <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
+            <a class="switch-language" href="../es/" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a>
+            <a class="switch-language" href="../it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a>
           </div>
         </div>
         <div id="title">
@@ -231,6 +232,7 @@
         </div>
       </div>
     </header>
+    <main id="main">
     <div id="page">
       <div id="content">
         <div class="background-image"></div>
@@ -259,8 +261,8 @@
                     <option value="lu">Lussemburgo</option>
                   </select>
                 </div>
-                <div class="groupe" data-device-id="1">
-                  <div class="device-title">La mia apparecchiatura n°1</div>
+                <fieldset class="groupe" data-device-id="1">
+                  <legend class="device-title">La mia apparecchiatura n°1</legend>
                   <div class="groupe__inner">
                     <div class="qOne">
                       <label class="question" for="model">Modello</label>
@@ -280,7 +282,7 @@
                       </div>
                     </div>
                   </div>
-                </div>
+                </fieldset>
                 <button class="add-device" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="40%" style="margin-right: 1rem;" fill="currentColor"><path d="M432 256c0 17.69-14.33 32.01-32 32.01H256v144c0 17.69-14.33 31.99-32 31.99s-32-14.3-32-31.99v-144H48c-17.67 0-32-14.32-32-32.01s14.33-31.99 32-31.99H192v-144c0-17.69 14.33-32.01 32-32.01s32 14.32 32 32.01v144h144C417.7 224 432 238.3 432 256z"/></svg>
                   Aggiungi un'apparecchiatura
@@ -397,7 +399,7 @@
         </div>
       </div>
     </div>
-    <footer class="footer">
+    <div class="footer">
       <div class="footer__inner">
         <div class="results" id="total_impact_section">
           <h2 class="results__title">Il mio impatto <span class="results__title__meta">in kg CO<sub>2</sub> eq.</span></h2>
@@ -411,7 +413,7 @@
                   <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value" id="total_impact_deplacement"></div><div class="results__variable__name">Viaggi</div></div></div>
                 </div>
               </div>
-              <div class="results__total">
+              <div class="results__total" role="status" aria-live="polite">
                 <div class="results__variable -theme-white">
                   <div class="results__variable__content"><div class="results__variable__value" id="total_impact"></div><div class="results__variable__name">Il mio impatto totale per anno</div></div>
                   <div class="results__variable__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="50%"><path d="M304 16.58C304 7.555 310.1 0 320 0C443.7 0 544 100.3 544 224C544 233 536.4 240 527.4 240H304V16.58zM32 272C32 150.7 122.1 50.34 238.1 34.25C248.2 32.99 256 40.36 256 49.61V288L412.5 444.5C419.2 451.2 418.7 462.2 411 467.7C371.8 495.6 323.8 512 272 512C139.5 512 32 404.6 32 272zM558.4 288C567.6 288 575 295.8 573.8 305C566.1 360.9 539.1 410.6 499.9 447.3C493.9 452.1 484.5 452.5 478.7 446.7L320 288H558.4z"/></svg></div>
@@ -465,13 +467,18 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
         <div class="credits">
           <h2 class="credits__title">Informazioni sull'ISIT</h2>
           <p>L'ISIT (<a href="https://isit-ch.org/" title="Collegamento al sito web dell'ISIT - Nuova scheda" target="_blank">Institute for Sustainable IT</a>) è un think &amp; do tank la cui missione è affrontare le tre questioni chiave dell'IT Sostenibile: ridurre l'impronta digitale (economica, sociale e ambientale), la capacità della tecnologia digitale di ridurre l'impronta dell'umanità, e la creazione di valore sostenibile / innovazione responsabile attraverso la tecnologia digitale per raggiungere l'e-inclusione per tutti.</p>
           <p>L'<a href="https://isit-be.org/the-institute" title="Collegamento al sito web dell'ISIT - Nuova scheda" target="_blank">ISIT</a> è presente in tre paesi (Francia, Belgio e Svizzera) e conta quasi 200 organizzazioni membri (luglio 2022).</p>
           <p><strong>MyImpact è gestito dalla rete europea per il digitale responsabile:</strong> <a href="https://institutnr.org/" target="_blank" rel="noopener">INR Francia</a>, <a href="https://isit-be.org/" target="_blank" rel="noopener">ISIT Belgio</a> e <a href="https://isit-ch.org/" target="_blank" rel="noopener">ISIT Svizzera</a>.</p>
           <p class="opacity-light">Aggiornamento 2026 da ggallon (<a href="https://institutnr.org" title="Collegamento al sito web di INR France - Nuova scheda" target="_blank">INR Francia</a>)<br />Aggiornamento luglio 2022 da <a href="https://athom.co/" target="_blank">athom</a><br />Contribuzione iniziale 2020 di <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank">Julien Gontier</a> (Decathlon)</p>
-          <p class="opacity-light"><a href="about-sustainable-it.html" title="Vedere le fonti">Vedere il dettaglio delle fonti per i calcoli</a> | <a href="note-legali.html" title="Note legali">Note legali</a> | <a href="gestione-cookie.html" title="Gestione cookie">Cookie</a></p>
+          <p class="opacity-light"><a href="about-sustainable-it.html" title="Vedere le fonti">Vedere il dettaglio delle fonti per i calcoli</a> | <a href="note-legali.html" title="Note legali">Note legali</a> | <a href="gestione-cookie.html" title="Gestione cookie">Cookie</a> | <a href="../accessibility.html">Accessibilità: non conforme</a></p>
         </div>
       </div>
     </footer>

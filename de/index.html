@@ -5,10 +5,10 @@
     <meta name="description" content="Messen Sie den CO2-Fußabdruck beruflicher digitaler Geräte und Nutzungen mit MyImpact, dem kostenlosen Rechner des europäischen INR- und ISIT-Netzwerks." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
     <script src="../jquery-3.7.1.min.js" defer></script>
     <script src="../impactco2-equivalents.js" defer></script>
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=20261218b" defer></script>
     <script src="../equipment-additions.js" defer></script>
     <script src="../location-additions.js" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -191,17 +191,18 @@
     <script src="../cookie-consent.js?v=20261218" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Zum Rechner</a>
     <header class="header">
       <div id="head">
         <div id="head_container">
           <div id="logo"><img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
-            <a class="switch-language" href="../" title="English" onclick="sessionStorage.setItem('lang-chosen','en')">EN</a>
-            <a class="switch-language" href="../fr/" title="Français">FR</a>
-            <a class="switch-language" href="../nl/" title="Nederlands">NL</a>
-            <a class="switch-language" href="../de/" title="Deutsch">DE</a>
-            <a class="switch-language" href="../es/" title="Español">ES</a>
-            <a class="switch-language" href="../it/" title="Italiano">IT</a>
+            <a class="switch-language" href="../" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
+            <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
+            <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
+            <a class="switch-language" href="../es/" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a>
+            <a class="switch-language" href="../it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a>
           </div>
         </div>
         <div id="title">
@@ -231,6 +232,7 @@
         </div>
       </div>
     </header>
+    <main id="main">
     <div id="page">
       <div id="content">
         <div class="background-image"></div>
@@ -259,8 +261,8 @@
                     <option value="lu">Luxemburg</option>
                   </select>
                 </div>
-                <div class="groupe" data-device-id="1">
-                  <div class="device-title">Mein Gerät Nr. 1</div>
+                <fieldset class="groupe" data-device-id="1">
+                  <legend class="device-title">Mein Gerät Nr. 1</legend>
                   <div class="groupe__inner">
                     <div class="qOne">
                       <label class="question" for="model">Modell</label>
@@ -280,7 +282,7 @@
                       </div>
                     </div>
                   </div>
-                </div>
+                </fieldset>
                 <button class="add-device" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="40%" style="margin-right: 1rem;" fill="currentColor"><path d="M432 256c0 17.69-14.33 32.01-32 32.01H256v144c0 17.69-14.33 31.99-32 31.99s-32-14.3-32-31.99v-144H48c-17.67 0-32-14.32-32-32.01s14.33-31.99 32-31.99H192v-144c0-17.69 14.33-32.01 32-32.01s32 14.32 32 32.01v144h144C417.7 224 432 238.3 432 256z"/></svg>
                   Gerät hinzufügen
@@ -397,7 +399,7 @@
         </div>
       </div>
     </div>
-    <footer class="footer">
+    <div class="footer">
       <div class="footer__inner">
         <div class="results" id="total_impact_section">
           <h2 class="results__title">Mein Einfluss <span class="results__title__meta">in kg CO<sub>2</sub> Äq.</span></h2>
@@ -411,7 +413,7 @@
                   <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value" id="total_impact_deplacement"></div><div class="results__variable__name">Reisen</div></div></div>
                 </div>
               </div>
-              <div class="results__total">
+              <div class="results__total" role="status" aria-live="polite">
                 <div class="results__variable -theme-white">
                   <div class="results__variable__content"><div class="results__variable__value" id="total_impact"></div><div class="results__variable__name">Mein Gesamteinfluss pro Jahr</div></div>
                   <div class="results__variable__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="50%"><path d="M304 16.58C304 7.555 310.1 0 320 0C443.7 0 544 100.3 544 224C544 233 536.4 240 527.4 240H304V16.58zM32 272C32 150.7 122.1 50.34 238.1 34.25C248.2 32.99 256 40.36 256 49.61V288L412.5 444.5C419.2 451.2 418.7 462.2 411 467.7C371.8 495.6 323.8 512 272 512C139.5 512 32 404.6 32 272zM558.4 288C567.6 288 575 295.8 573.8 305C566.1 360.9 539.1 410.6 499.9 447.3C493.9 452.1 484.5 452.5 478.7 446.7L320 288H558.4z"/></svg></div>
@@ -465,13 +467,18 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
         <div class="credits">
           <h2 class="credits__title">Über ISIT</h2>
           <p>Das ISIT (<a href="https://isit-ch.org/" title="Link zur ISIT-Website - Neuer Tab" target="_blank">Institute for Sustainable IT</a>) ist ein Think-and-do-Tank, dessen Mission es ist, die drei Schlüsselfragen der nachhaltigen IT anzugehen: den digitalen Fußabdruck (wirtschaftlich, sozial und ökologisch) zu reduzieren, die Fähigkeit der digitalen Technologie, den Fußabdruck der Menschheit zu reduzieren, und die Schaffung von nachhaltigem Mehrwert / verantwortungsvoller Innovation durch digitale Technologie zur Förderung der digitalen Inklusion für alle.</p>
           <p>Das <a href="https://isit-be.org/the-institute" title="Link zur ISIT-Website - Neuer Tab" target="_blank">ISIT</a>, Institute for Sustainable IT, ist in drei Ländern präsent (Frankreich, Belgien und Schweiz) und zählt fast 200 Mitgliedsorganisationen (Juli 2022).</p>
           <p><strong>MyImpact wird vom europäischen Netzwerk für verantwortungsvolle Digitalisierung gepflegt:</strong> <a href="https://institutnr.org/" target="_blank" rel="noopener">INR Frankreich</a>, <a href="https://isit-be.org/" target="_blank" rel="noopener">ISIT Belgien</a> und <a href="https://isit-ch.org/" target="_blank" rel="noopener">ISIT Schweiz</a>.</p>
           <p class="opacity-light">Aktualisierung 2026 durch ggallon (<a href="https://institutnr.org" title="Link zur INR France Website - Neuer Tab" target="_blank">INR Frankreich</a>)<br />Aktualisierung Juli 2022 durch <a href="https://athom.co/" target="_blank">athom</a><br />Erstbeitrag 2020 von <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank">Julien Gontier</a> (Decathlon)</p>
-          <p class="opacity-light"><a href="about-sustainable-it.html" title="Quellen anzeigen">Quellendetails für die Berechnungen anzeigen</a> | <a href="rechtliche-hinweise.html" title="Rechtliche Hinweise">Rechtliche Hinweise</a> | <a href="cookie-verwaltung.html" title="Cookie-Verwaltung">Cookies</a></p>
+          <p class="opacity-light"><a href="about-sustainable-it.html" title="Quellen anzeigen">Quellendetails für die Berechnungen anzeigen</a> | <a href="rechtliche-hinweise.html" title="Rechtliche Hinweise">Rechtliche Hinweise</a> | <a href="cookie-verwaltung.html" title="Cookie-Verwaltung">Cookies</a> | <a href="../accessibility.html">Barrierefreiheit: nicht konform</a></p>
         </div>
       </div>
     </footer>
