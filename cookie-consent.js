@@ -72,7 +72,9 @@
     removeCredit: false,
     moreInfoLink: true,
     useExternalCss: false,
-    useExternalJs: false,
+    // Langue et services chargés par la page : ni tarteaucitron.services.js
+    // (275 Ko pour un seul service), ni chargement dynamique.
+    useExternalJs: true,
     readmoreLink: cookiePages[language] || cookiePages.en,
     mandatory: true
   });
