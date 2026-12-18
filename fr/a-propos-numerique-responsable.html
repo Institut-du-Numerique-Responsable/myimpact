@@ -68,6 +68,60 @@
           "item": "https://myimpact.isit-europe.org/fr/a-propos-numerique-responsable.html"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://myimpact.isit-europe.org/fr/a-propos-numerique-responsable.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que l'empreinte carbone numérique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'empreinte carbone numérique désigne les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment MyImpact calcule-t-il mon empreinte numérique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MyImpact est-il gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. MyImpact est une calculatrice gratuite et open source publiée par l'Institut du Numérique Responsable (INR), ISIT Belgique et ISIT Suisse. Sans compte, sans inscription, sans collecte de données."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MyImpact collecte-t-il mes données ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Tous les calculs s'exécutent entièrement dans votre navigateur. Vos réponses ne sont jamais envoyées à un serveur. Seule requête externe : l'API publique Impact CO₂ de l'ADEME pour rafraîchir les facteurs d'équivalence carbone, et elle ne contient aucune de vos saisies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le résultat est-il un bilan GES réglementaire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. MyImpact fournit un ordre de grandeur pour sensibiliser. Ce n'est ni un bilan GES réglementaire ni une analyse de cycle de vie complète (ACV) de produit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser MyImpact hors ligne ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le code source est ouvert sur GitHub. Clonez le dépôt et lancez un serveur local (par exemple : python3 -m http.server 8080) pour utiliser la calculatrice sans connexion internet."
+          }
+        }
+      ]
     }
   ]
 }
@@ -257,6 +311,38 @@
                 <p>L'INR est preneur de vos retours et suggestions pour améliorer l'outil. Vous pouvez nous contacter à l'adresse : <em>myimpact [@] isit-europe.org</em></p>
               </div>
             </header>
+          </section>
+
+          <section class="section">
+            <header class="section__header">
+              <h2 class="section__title">Questions fréquentes</h2>
+            </header>
+            <div class="section__intro">
+              <details>
+                <summary><strong>Qu'est-ce que l'empreinte carbone numérique ?</strong></summary>
+                <p>Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an.</p>
+              </details>
+              <details>
+                <summary><strong>Comment MyImpact calcule-t-il mon empreinte numérique ?</strong></summary>
+                <p>MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur.</p>
+              </details>
+              <details>
+                <summary><strong>MyImpact est-il gratuit ?</strong></summary>
+                <p>Oui. MyImpact est une calculatrice gratuite et open source publiée par l'Institut du Numérique Responsable (INR), ISIT Belgique et ISIT Suisse. Sans compte, sans inscription, sans collecte de données.</p>
+              </details>
+              <details>
+                <summary><strong>MyImpact collecte-t-il mes données ?</strong></summary>
+                <p>Non. Tous les calculs s'exécutent entièrement dans votre navigateur. Vos réponses ne sont jamais envoyées à un serveur. Seule requête externe : l'API publique Impact CO₂ de l'ADEME pour rafraîchir les facteurs d'équivalence carbone, et elle ne contient aucune de vos saisies.</p>
+              </details>
+              <details>
+                <summary><strong>Le résultat est-il un bilan GES réglementaire ?</strong></summary>
+                <p>Non. MyImpact fournit un ordre de grandeur pour sensibiliser. Ce n'est ni un bilan GES réglementaire ni une analyse de cycle de vie complète (ACV) de produit.</p>
+              </details>
+              <details>
+                <summary><strong>Puis-je utiliser MyImpact hors ligne ?</strong></summary>
+                <p>Oui. Le code source est ouvert sur <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact" target="_blank" rel="noopener">GitHub</a>. Clonez le dépôt et lancez un serveur local (par exemple : <code>python3 -m http.server 8080</code>) pour utiliser la calculatrice sans connexion internet.</p>
+              </details>
+            </div>
           </section>
 
         </div>

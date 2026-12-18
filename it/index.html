@@ -6,11 +6,11 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="../stylesheet-inr.css" />
-    <script src="../jquery-3.7.1.min.js"></script>
-    <script src="../impactco2-equivalents.js"></script>
-    <script src="scripts.js"></script>
-    <script src="../equipment-additions.js"></script>
-    <script src="../location-additions.js"></script>
+    <script src="../jquery-3.7.1.min.js" defer></script>
+    <script src="../impactco2-equivalents.js" defer></script>
+    <script src="scripts.js" defer></script>
+    <script src="../equipment-additions.js" defer></script>
+    <script src="../location-additions.js" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -90,7 +90,7 @@
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "inLanguage": "it",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-18",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -118,6 +118,9 @@
       },
       "creditText": "Institut du Numérique Responsable — MyImpact",
       "citation": "Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques, https://myimpact.isit-europe.org",
+      "softwareSourceCode": {
+        "@id": "https://myimpact.isit-europe.org/#sourcecode"
+      },
       "isBasedOn": [
         {
           "@type": "Dataset",
@@ -161,18 +164,122 @@
       "publisher": {
         "@id": "https://institutnr.org/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://myimpact.isit-europe.org/it/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cos'è l'impronta di carbonio digitale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'impronta di carbonio digitale sono le emissioni di gas serra generate dal tuo uso delle tecnologie digitali: produzione e consumo elettrico dei dispositivi, data center, reti, email, archiviazione cloud, videoconferenze e viaggi di lavoro digitali. MyImpact la esprime in chilogrammi di CO₂ equivalente all'anno."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come calcola MyImpact la mia impronta digitale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MyImpact somma l'impatto di produzione di ogni dispositivo (ammortizzato sulla sua vita utile) più il suo consumo elettrico annuale moltiplicato per l'intensità di carbonio del mix elettrico del tuo paese, più email, archiviazione cloud, videoconferenze, navigazione web e viaggi di lavoro. Tutti i calcoli avvengono localmente nel tuo browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MyImpact è gratuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. MyImpact è una calcolatrice gratuita e open source pubblicata dall'Institut du Numérique Responsable (INR), ISIT Belgio e ISIT Svizzera. Senza account, senza registrazione, senza raccolta dati."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MyImpact raccoglie i miei dati?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tutti i calcoli avvengono interamente nel tuo browser. Le tue risposte non vengono mai inviate a un server. L'unica richiesta esterna va all'API pubblica Impact CO₂ di ADEME e non contiene nessuno dei tuoi inserimenti."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il risultato è un bilancio GES regolamentare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MyImpact fornisce un ordine di grandezza per sensibilizzare. Non è né un bilancio GES regolamentare né un'analisi completa del ciclo di vita (LCA)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usare MyImpact offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Il codice sorgente è aperto su GitHub. Clona il repository e avvia un server locale (ad esempio: python3 -m http.server 8080) per usare la calcolatrice senza connessione internet."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://myimpact.isit-europe.org/it/#howto",
+      "name": "Comment calculer votre empreinte carbone numérique avec MyImpact",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Declare your equipment",
+          "text": "Select the type, model and lifetime of each device: computer, phone, screen, printer, etc."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter your online usage",
+          "text": "Video conferencing hours, web browsing, cloud storage, daily emails."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Add your business travel",
+          "text": "Plane, train and car distances related to your digital activity."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Read your annual result",
+          "text": "MyImpact totals everything in kg CO₂e/year and converts it into everyday equivalents (car km, flights, meals)."
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://myimpact.isit-europe.org/#sourcecode",
+      "name": "MyImpact source code",
+      "codeRepository": "https://github.com/Institut-du-Numerique-Responsable/myimpact",
+      "license": [
+        "https://www.eupl.eu/1.2/en/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "programmingLanguage": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ],
+      "author": {
+        "@id": "https://institutnr.org/#organization"
+      }
     }
   ]
 }
     </script>
     <script type="text/javascript" src="../tarteaucitron/tarteaucitron.js"></script>
-    <script src="../cookie-consent.js?v=mtm20261001"></script>
+    <script src="../cookie-consent.js?v=mtm20261001" defer></script>
   </head>
   <body>
     <header class="header">
       <div id="head">
         <div id="head_container">
-          <div id="logo"><img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" /></div>
+          <div id="logo"><img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
             <a class="switch-language" href="../" title="English" onclick="sessionStorage.setItem('lang-chosen','en')">EN</a>
             <a class="switch-language" href="../fr/" title="Français">FR</a>
