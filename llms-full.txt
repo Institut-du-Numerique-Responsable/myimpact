@@ -37,7 +37,7 @@ L'impact des équipements génériques (Laptop autre, Desktop autre, etc.) est u
 
 Les valeurs d'impact couvrent à la fois la phase de fabrication et la phase d'utilisation sur la durée de vie du produit, exprimées en kg CO₂ éq. par an d'utilisation.
 
-Sources : ADEME — La face cachée du numérique , archétypes BoaviztAPI / Base Empreinte ADEME , EcoDiag d’EcoInfo/CNRS , empreinte produit vérifiée de la Logitech C920e , ENERGY STAR et l’outil NUTS .
+Sources : ADEME — La face cachée du numérique , archétypes BoaviztAPI / Base Empreinte ADEME , EcoDiag d’EcoInfo/CNRS , empreinte produit vérifiée de la Logitech C920e , ENERGY STAR et l’outil NUTS.
 
 ### Évolutions de la version 1.3
 
@@ -194,7 +194,7 @@ The impact of generic equipment (Laptop other, Desktop other, etc.) is an averag
 
 The impact values cover both the manufacturing phase and the use phase over the product lifetime, expressed in kg CO₂ eq. per year of use.
 
-Sources: ADEME — La face cachée du numérique , BoaviztAPI / ADEME Base Empreinte archetypes , EcoDiag by EcoInfo/CNRS , Logitech C920e verified PCF , ENERGY STAR , and NUTS online tool .
+Sources: ADEME — La face cachée du numérique , BoaviztAPI / ADEME Base Empreinte archetypes , EcoDiag by EcoInfo/CNRS , Logitech C920e verified PCF , ENERGY STAR , and NUTS online tool.
 
 ### Changes in version 1.3
 

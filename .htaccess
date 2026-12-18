@@ -1,3 +1,10 @@
+# Ni listing de répertoire, ni négociation de contenu (MultiViews servait
+# /fr/a-propos-numerique-responsable sans .html, en double de la page).
+Options -Indexes -MultiViews
+AddDefaultCharset UTF-8
+AddType font/woff2 .woff2
+ErrorDocument 404 /404.html
+
 RewriteEngine on
 
 # www vers le domaine nu, en une seule redirection (HTTP ou HTTPS).
@@ -6,6 +13,20 @@ RewriteRule .* https://%1%{REQUEST_URI} [R=301,L]
 
 RewriteCond %{SERVER_PORT} 80
 RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Slash final des dossiers ajouté ici : la redirection native d'Apache
+# (DirectorySlash) écrit le port dans l'URL (https://…:443/fr/).
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+# index.html en double de la racine de chaque langue.
+RewriteCond %{THE_REQUEST} \s/+((?:[a-z]{2}/)?)index\.html[\s?]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
+
+# Anciennes URL devinées par des liens externes (404 dans la Search Console).
+RewriteRule ^fr/about-sustainable-it\.html$ https://%{HTTP_HOST}/fr/a-propos-numerique-responsable.html [R=301,L]
+RewriteRule ^nl/about-sustainable-it\.html$ https://%{HTTP_HOST}/nl/over-de-rekenmachine-duurzame-it.html [R=301,L]
+RewriteRule ^en/?$ https://%{HTTP_HOST}/ [R=301,L]
 
 # ── Security Headers ─────────────────────────────────────────────────────────
 <IfModule mod_headers.c>
@@ -21,6 +42,9 @@ RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   # Control referrer information
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
+  # Isolate the browsing context from cross-origin popups
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
   # Disable unused browser features
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 
@@ -30,7 +54,7 @@ RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   #   appelees par impactco2-equivalents.js ; sans cette source la conversion
   #   des resultats en equivalents du quotidien echoue silencieusement)
   # - frame-ancestors: prevents embedding in iframes
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytic.institutnr.org:8443; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://analytic.institutnr.org:8443 https://impactco2.fr; font-src 'self'; frame-ancestors 'self';"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytic.institutnr.org:8443; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://analytic.institutnr.org:8443 https://impactco2.fr; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
 </IfModule>
 
 # ── Cache static assets ───────────────────────────────────────────────────────
@@ -40,13 +64,18 @@ RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/png            "access plus 1 year"
   ExpiresByType image/ico            "access plus 1 year"
+  ExpiresByType image/x-icon         "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+  ExpiresByType image/webp           "access plus 1 year"
+  ExpiresByType image/svg+xml        "access plus 1 year"
   ExpiresByType font/woff2           "access plus 1 year"
 </IfModule>
 
 # ── Fichiers de développement non destinés au web ────────────────────────────
 # Ils sont versionnés et déployés pour que la production reste identique au
 # dépôt, mais n'ont aucune raison d'être servis.
-RedirectMatch 404 ^/tools(/|$)
+RedirectMatch 404 ^/(tools|tests|docs)(/|$)
+RedirectMatch 404 ^/(README|CONTRIBUTING|THIRD_PARTY_NOTICES)\.md$
 # Fichiers et dossiers cachés à toute profondeur (.github, .gitignore, y compris
 # sous tarteaucitron/), sauf .well-known.
 RedirectMatch 404 (^|/)\.(?!well-known(/|$))

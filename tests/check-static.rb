@@ -19,28 +19,31 @@ def assert(condition, message)
   abort "ÉCHEC : #{message}" unless condition
 end
 
-assert(HTML_FILES.length == 25, "25 pages HTML attendues, #{HTML_FILES.length} trouvées")
+assert(HTML_FILES.length == 26, "26 pages HTML attendues (dont 404.html), #{HTML_FILES.length} trouvées")
 
 HTML_FILES.each do |path|
   content = path.read
   relative = path.relative_path_from(ROOT)
   assert(content.include?('content="width=device-width, initial-scale=1"'), "viewport accessible manquant dans #{relative}")
-  assert(content.include?("cookie-consent.js"), "gestion du consentement absente de #{relative}")
+  # La page 404 ne charge aucun traceur : elle n'a pas besoin du bandeau.
+  assert(content.include?("cookie-consent.js") || relative.to_s == "404.html", "gestion du consentement absente de #{relative}")
   assert(!content.include?("var _paq = window._paq"), "chargement Matomo direct dans #{relative}")
   assert(!content.include?('\n'), "séquence \\n littérale visible dans #{relative}")
 
   content.scan(/(?:href|src)="([^"]+)"/).flatten.each do |reference|
     next if reference.empty? || reference.match?(/\A(?:https?:|mailto:|tel:|#|data:|javascript:)/)
 
-    local_path = path.dirname.join(reference.split(/[?#]/).first)
+    target = reference.split(/[?#]/).first
+    # Chemin absolu (page 404, servie à toute profondeur) : relatif à la racine du site.
+    local_path = target.start_with?("/") ? ROOT.join(target.delete_prefix("/")) : path.dirname.join(target)
     local_path = local_path.join("index.html") if local_path.directory?
     assert(local_path.exist?, "référence locale cassée dans #{relative} : #{reference}")
   end
 end
 
 consent = ROOT.join("cookie-consent.js").read
-assert(consent.include?("matomoCustomJSPath"), "script Matomo auto-hébergé non configuré")
-assert(consent.include?('push("matomocloud")'), "service Matomo soumis au consentement absent")
+assert(consent.include?('matomoHost + "matomo.js"'), "script Matomo auto-hébergé non configuré")
+assert(consent.include?('push("matomoinr")'), "service Matomo soumis au consentement absent")
 
 equipment = ROOT.join("equipment-additions.js").read
 {
@@ -168,4 +171,22 @@ calculator_pages.each do |relative|
 end
 assert(stylesheet.include?('#total_impact::after'), "unités absentes des totaux")
 
-puts "OK : 25 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"
+# Audit du 2026-12-18 : régressions à ne pas réintroduire.
+calculator_pages.each do |relative|
+  content = ROOT.join(relative).read
+  assert(!content.include?("$(document).ready"), "script inline avant jQuery (defer) dans #{relative}")
+  assert(!content.include?('"FAQPage"'), "FAQPage sans FAQ visible dans #{relative}")
+  assert(!content.include?('"HowTo"'), "HowTo inutile dans #{relative}")
+end
+HTML_FILES.each do |file|
+  content = file.read
+  assert(!content.include?("texte_94-2021_green-cloud-computing.pdf"), "lien UBA mort dans #{file}")
+  content.scan(%r{"logo": "https://myimpact\.isit-europe\.org/([^"]+)"}).flatten.each do |logo|
+    assert(ROOT.join(logo).file?, "logo JSON-LD absent : #{logo}")
+  end
+end
+assert(!consent.include?(%q{push("matomocloud")}), "service matomocloud (repli avant consentement) réintroduit")
+assert(consent.include?("fallback: function () {}"), "le service Matomo ne doit rien charger sans consentement")
+assert(stylesheet.include?("#logo img{max-width:100%;height:auto}"), "logo déformé sur mobile")
+
+puts "OK : 26 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"

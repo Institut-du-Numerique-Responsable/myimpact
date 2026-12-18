@@ -5,7 +5,7 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218" />
     <script src="../jquery-3.7.1.min.js" defer></script>
     <script src="../impactco2-equivalents.js" defer></script>
     <script src="scripts.js" defer></script>
@@ -54,7 +54,7 @@
         "ISIT"
       ],
       "url": "https://institutnr.org/",
-      "logo": "https://myimpact.isit-europe.org/img/logo-inr.png",
+      "logo": "https://myimpact.isit-europe.org/img/inr.png",
       "sameAs": [
         "https://isit-europe.org/",
         "https://isit-be.org/",
@@ -152,7 +152,7 @@
       "@type": "WebPage",
       "@id": "https://myimpact.isit-europe.org/es/#page",
       "url": "https://myimpact.isit-europe.org/es/",
-      "name": "MyImpact – Calculadora de huella digital | INR &amp; ISIT",
+      "name": "MyImpact – Calculadora de huella digital | INR & ISIT",
       "description": "Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT.",
       "inLanguage": "es",
       "isPartOf": {
@@ -164,91 +164,6 @@
       "publisher": {
         "@id": "https://institutnr.org/#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://myimpact.isit-europe.org/es/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué es la huella de carbono digital?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La huella de carbono digital son las emisiones de gases de efecto invernadero generadas por tu uso de tecnologías digitales: fabricación y consumo eléctrico de dispositivos, centros de datos, redes, correos electrónicos, almacenamiento en la nube, videoconferencias y viajes de trabajo digitales. MyImpact lo expresa en kilogramos de CO₂ equivalente por año."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo calcula MyImpact mi huella digital?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "MyImpact suma el impacto de fabricación de cada dispositivo (amortizado durante su vida útil) más su consumo eléctrico anual multiplicado por la intensidad de carbono del mix eléctrico de tu país, más correos, almacenamiento en la nube, videoconferencias, navegación web y viajes de trabajo. Todos los cálculos se ejecutan localmente en tu navegador."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿MyImpact es gratis?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. MyImpact es una calculadora gratuita y de código abierto publicada por el Institut du Numérique Responsable (INR), ISIT Bélgica e ISIT Suiza. Sin cuenta, sin registro, sin recolección de datos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿MyImpact recopila mis datos?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Todos los cálculos se ejecutan completamente en tu navegador. Tus respuestas nunca se envían a ningún servidor. La única solicitud externa va a la API pública Impact CO₂ de ADEME y no contiene ninguna de tus entradas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿El resultado es un balance GES reglamentario?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. MyImpact proporciona un orden de magnitud para sensibilizar. No es ni un balance GES reglamentario ni un análisis de ciclo de vida completo (ACV)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo usar MyImpact sin conexión?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. El código fuente está abierto en GitHub. Clona el repositorio y ejecuta un servidor local (por ejemplo: python3 -m http.server 8080) para usar la calculadora sin conexión a internet."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://myimpact.isit-europe.org/es/#howto",
-      "name": "Comment calculer votre empreinte carbone numérique avec MyImpact",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Declare your equipment",
-          "text": "Select the type, model and lifetime of each device: computer, phone, screen, printer, etc."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Enter your online usage",
-          "text": "Video conferencing hours, web browsing, cloud storage, daily emails."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Add your business travel",
-          "text": "Plane, train and car distances related to your digital activity."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Read your annual result",
-          "text": "MyImpact totals everything in kg CO₂e/year and converts it into everyday equivalents (car km, flights, meals)."
-        }
-      ]
     },
     {
       "@type": "SoftwareSourceCode",
@@ -273,7 +188,7 @@
 }
     </script>
     <script type="text/javascript" src="../tarteaucitron/tarteaucitron.js"></script>
-    <script src="../cookie-consent.js?v=mtm20261001" defer></script>
+    <script src="../cookie-consent.js?v=20261218" defer></script>
   </head>
   <body>
     <header class="header">
@@ -425,7 +340,7 @@
               <h2 class="section__title">Almacenamiento en la nube</h2>
               <div class="section__intro">
                 <p>La huella que podemos estimar para el manejo de datos en la nube sigue sujeta a estudios existentes con resultados dispares.</p>
-                <p>Hemos elegido utilizar las cifras del <a href="https://www.umweltbundesamt.de/sites/default/files/medien/5750/publikationen/2021-06-17_texte_94-2021_green-cloud-computing.pdf" title="Enlace a la fuente - Nueva pestaña" target="_blank">estudio Green Cloud Computing (2021) - PDF, 4,4 MB</a> basado en los trabajos de Umweltbundesamt (la Agencia Federal de Medio Ambiente alemana) que permite un enfoque racional del tema, utilizado como referencia por DINUM (209,5 g CO<sub>2</sub> / GB / año).</p>
+                <p>Hemos elegido utilizar las cifras del <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title="Enlace a la fuente - Nueva pestaña" target="_blank">estudio Green Cloud Computing (2021) - PDF, 4,4 MB</a> basado en los trabajos de Umweltbundesamt (la Agencia Federal de Medio Ambiente alemana) que permite un enfoque racional del tema, utilizado como referencia por DINUM (209,5 g CO<sub>2</sub> / GB / año).</p>
               </div>
             </header>
             <div class="section__main">
@@ -565,7 +480,7 @@
     <script>
       var acc = document.getElementsByClassName("collapsible"); var i;
       for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); }
-      $(document).ready(function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });
+      document.addEventListener('DOMContentLoaded', function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });
     </script>
   </body>
 </html>
