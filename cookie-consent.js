@@ -80,4 +80,13 @@
   });
 
   (tarteaucitron.job = tarteaucitron.job || []).push("matomoinr");
+
+  // Boutons « Gérer mes cookies » des pages cookies : la CSP refuse les
+  // attributs onclick.
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("[data-tac-open]")) {
+      event.preventDefault();
+      tarteaucitron.userInterface.openPanel();
+    }
+  });
 }());

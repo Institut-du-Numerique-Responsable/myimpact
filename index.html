@@ -191,12 +191,12 @@
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="stylesheet-inr.css?v=20261218b" />
-    <script src="jquery-3.7.1.min.js" defer></script>
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
-    <script src="impactco2-equivalents.js?v=20261218b" defer></script>
-    <script src="scripts-en.js?v=20261218b" defer></script>
+    <script src="impactco2-equivalents.js?v=20261218c" defer></script>
+    <script src="devices-en.js?v=20261218c" defer></script>
+    <script src="calculator.js?v=20261218c" defer></script>
     <script src="equipment-additions.js?v=20261218b" defer></script>
-    <script src="location-additions.js?v=20261218b" defer></script>
+    <script src="location-additions.js?v=20261218c" defer></script>
      
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" />
@@ -206,7 +206,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="tarteaucitron/tarteaucitron.js?v=20261218b" defer></script>
     <script src="tarteaucitron/lang/tarteaucitron.en.min.js?v=20261218b" defer></script>
-    <script src="cookie-consent.js?v=20261218b" defer></script>
+    <script src="cookie-consent.js?v=20261218c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the calculator</a>
@@ -215,7 +215,7 @@
         <div id="head_container">
           <div id="logo"> <img src="img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
-            <a class="switch-language" href="./" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="./" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
             <a class="switch-language" href="fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
             <a class="switch-language" href="nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
             <a class="switch-language" href="de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
@@ -286,7 +286,7 @@
                     <div class="qOne">
                       <label class="question" for="model">Model</label>
                       <div class="answer">
-                        <select data-device-field="model" id="model"></select>
+                        <select data-device-field="model" id="model"><option value="placeholder">Choose...</option></select>
                       </div>
                     </div>
                     <div class="qTwo">
@@ -389,7 +389,7 @@
               <h2 class="section__title">Cloud Storage</h2>
               <div class="section__intro">
                 <p>The footprint we can estimate for data handling in the cloud is still subject to existing studies with disparate results. </p>
-                <p>We have chosen to use the figures from the <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title="Link to the source - New tab" target="_blank">Green Cloud Computing study (2021) - PDF, 4.4Mb</a> based on the work of Umweltbundesamt (the German Federal Environmental Agency) which allows a rational approach to the subject, used as a reference by DINUM (209.5 g CO<sub>2</sub> / GB / year).</p>
+                <p>We have chosen to use the figures from the <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title="Link to the source - New tab" target="_blank">Green Cloud Computing study (2021)</a> based on the work of Umweltbundesamt (the German Federal Environmental Agency) which allows a rational approach to the subject, used as a reference by DINUM (209.5 g CO<sub>2</sub> / GB / year).</p>
               </div>
             </header>
             <div class="section__main">
@@ -566,7 +566,7 @@
                   <div class="results__variable -theme-indigo">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_car_km"></div>
-                      <div class="results__variable__name">km of car travelled <br /><span id="impact_eq_paris_brussels"></span>trips Paris / Brussels</div>
+                      <div class="results__variable__name">km of car travelled <br /><span id="impact_eq_paris_brussels"></span> trips Paris / Brussels</div>
                     </div>
                     <div class="results__variable__icon">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" width="50%" aria-hidden="true" focusable="false"><path d="M135.2 117.4l-26.1 74.6 293.8 0-26.1-74.6C372.3 104.6 360.2 96 346.6 96L165.4 96c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32l181.2 0c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2l0 192c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-32-320 0 0 32c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32L0 256c0-26.7 16.4-49.6 39.6-59.2zM128 304a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>
@@ -627,6 +627,5 @@
         </div>
       </div>
     </footer>
-    <script>var acc = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); } document.addEventListener('DOMContentLoaded', function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });</script>
   </body>
 </html>

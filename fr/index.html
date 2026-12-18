@@ -176,12 +176,12 @@
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
-    <script src="../jquery-3.7.1.min.js" defer></script>
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
-    <script src="../impactco2-equivalents.js?v=20261218b" defer></script>
-    <script src="scripts.js?v=20261218b" defer></script>
+    <script src="../impactco2-equivalents.js?v=20261218c" defer></script>
+    <script src="devices.js?v=20261218c" defer></script>
+    <script src="../calculator.js?v=20261218c" defer></script>
     <script src="../equipment-additions.js?v=20261218b" defer></script>
-    <script src="../location-additions.js?v=20261218b" defer></script>
+    <script src="../location-additions.js?v=20261218c" defer></script>
      
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
@@ -191,7 +191,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="../tarteaucitron/tarteaucitron.js?v=20261218b" defer></script>
     <script src="../tarteaucitron/lang/tarteaucitron.fr.min.js?v=20261218b" defer></script>
-    <script src="../cookie-consent.js?v=20261218b" defer></script>
+    <script src="../cookie-consent.js?v=20261218c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Aller au calculateur</a>
@@ -202,7 +202,7 @@
               <img src="../img/inr.png" alt="INR, Institut du Numérique Responsable" width="576" height="203" />
           </div>
           <div class="div-switch-language">
-            <a class="switch-language" href="../" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="../" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
             <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
             <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
             <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
@@ -273,7 +273,7 @@
                     <div class="qOne">
                       <label class="question" for="model">Modèle</label>
                       <div class="answer">
-                        <select data-device-field="model" name="model" id="model"></select>
+                        <select data-device-field="model" name="model" id="model"><option value="placeholder">Choisissez...</option></select>
                       </div>
                     </div>
                     <div class="qTwo">
@@ -376,7 +376,7 @@
               <h2 class="section__title">Stockage Cloud</h2>
               <div class="section__intro">
                 <p>L’empreinte que nous pouvons estimer concernant la manipulation de données dans le cloud reste conditionnée aux études existantes et dont les résultats sont disparates.</p>
-                <p>Nous avons choisi de retenir les chiffres de l’étude <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title=" Lien vers la source - Nouvel Onglet" target="_blank">Green Cloud Computing (2021) - PDF, 4.4Mo</a> basée sur les travaux de Umweltbundesamt (l’agence fédérale pour l’environnement d’Allemagne) qui permet une approche rationnelle du sujet, utilisée comme référence par la DINUM (209,5 g CO<sub>2</sub> / Go / an).</p>
+                <p>Nous avons choisi de retenir les chiffres de l’étude <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title=" Lien vers la source - Nouvel Onglet" target="_blank">Green Cloud Computing (2021)</a> basée sur les travaux de Umweltbundesamt (l’agence fédérale pour l’environnement d’Allemagne) qui permet une approche rationnelle du sujet, utilisée comme référence par la DINUM (209,5 g CO<sub>2</sub> / Go / an).</p>
               </div>
             </header>
             <div class="section__main">
@@ -614,6 +614,5 @@
         </div>
       </div>
     </footer>
-    <script>var acc = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); } document.addEventListener('DOMContentLoaded', function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });</script>
   </body>
 </html>

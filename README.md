@@ -190,7 +190,7 @@ Version 1.3 restores browser zoom, visible keyboard focus and accessible disclos
 ## Technical stack
 
 - static HTML5, CSS and JavaScript;
-- jQuery 3.7.1;
+- plain JavaScript without framework or library: `calculator.js` holds the logic shared by the six languages;
 - tarteaucitron.js 1.34.0 for consent management;
 - self-hosted Matomo analytics;
 - the public Impact CO₂ API, with local fallback factors;
@@ -220,7 +220,8 @@ The checks cover local links, the accessible viewport, consent configuration, di
 ```text
 myimpact/
 ├── index.html
-├── scripts-en.js
+├── calculator.js
+├── devices-en.js
 ├── equipment-additions.js
 ├── cookie-consent.js
 ├── stylesheet-inr.css

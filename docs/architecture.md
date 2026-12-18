@@ -21,18 +21,19 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 ├── about-sustainable-it.html   Sources & détails des calculs
 ├── legal-notice.html    Mentions légales
 ├── cookies.html         Gestion des cookies
-├── scripts-en.js        Logique de la calculatrice (EN)
+├── devices-en.js        Équipements proposés (EN)
 │
 ├── fr/ de/ es/ it/ nl/  Une version par langue, même structure
 │   ├── index.html
-│   ├── scripts.js       Logique de la calculatrice, traduite
+│   ├── devices.js       Équipements proposés, libellés traduits
 │   └── …                Pages secondaires aux noms localisés
 │
-├── equipment-additions.js     Ajout/suppression de lignes « équipement »
-├── location-additions.js      Ajout/suppression de lignes « déplacement »
+├── calculator.js              Logique de la calculatrice, commune aux 6 langues
+├── devices-en.js              Équipements proposés, version anglaise (racine)
+├── equipment-additions.js     Équipements récents et sources ajoutés à la liste
+├── location-additions.js      Pays ajoutés au choix de localisation
 ├── impactco2-equivalents.js   Appel à l'API Impact CO₂ (ADEME)
 ├── cookie-consent.js          Configuration de tarteaucitron
-├── jquery-3.7.1.min.js
 ├── stylesheet-inr.css
 │
 ├── tarteaucitron/       Bandeau de consentement (bibliothèque tierce)
@@ -82,7 +83,8 @@ mentions légales.
 
 Six langues : anglais (racine), français, néerlandais, allemand, espagnol,
 italien. Chaque langue est un répertoire complet, pas une surcouche de
-traduction : les textes sont dans le HTML et dans le `scripts.js` de la langue.
+traduction : les textes sont dans le HTML et dans le `devices.js` de la langue ; la logique
+de calcul, commune, est dans `calculator.js`.
 
 La cohérence entre ces répertoires — liens `hreflang`, données structurées,
 sitemap — est **générée**, pas maintenue à la main : voir

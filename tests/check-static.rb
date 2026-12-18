@@ -6,13 +6,13 @@ require "json"
 
 ROOT = Pathname.new(__dir__).join("..").expand_path
 HTML_FILES = ROOT.glob("**/*.html").freeze
-CALCULATOR_SCRIPTS = %w[
-  scripts-en.js
-  fr/scripts.js
-  nl/scripts.js
-  de/scripts.js
-  es/scripts.js
-  it/scripts.js
+DEVICE_FILES = %w[
+  devices-en.js
+  fr/devices.js
+  nl/devices.js
+  de/devices.js
+  es/devices.js
+  it/devices.js
 ].freeze
 
 def assert(condition, message)
@@ -77,8 +77,7 @@ assert(equipment.include?('"scope": "manufacturer-model"'), "périmètre constru
 assert(equipment.include?('"scope": "generic-category-branded-example"'), "périmètre générique OPPO absent")
 assert(equipment.include?('"scope": "boavizta-manufacturer-model"'), "périmètre Boavizta absent")
 
-calculator_scripts = ["scripts-en.js", "fr/scripts.js", "nl/scripts.js", "de/scripts.js", "es/scripts.js", "it/scripts.js"]
-calculator_scripts.each do |relative|
+DEVICE_FILES.each do |relative|
   script = ROOT.join(relative).read
   assert(!script.match?(/201[0-4]/), "équipement 2010-2014 encore présent dans #{relative}")
   assert(!script.include?('"name": "Apple iPhone"'), "ancien iPhone générique encore présent dans #{relative}")
@@ -114,12 +113,13 @@ methodology_pages.each do |relative|
   assert(ROOT.join(relative).read.include?("carbon-intensity-electricity"), "source électrique absente de #{relative}")
 end
 
-CALCULATOR_SCRIPTS.each do |relative|
+calculator = ROOT.join("calculator.js").read
+assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
+assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId]]'), "identifiants d'équipement non uniques")
+assert(system("node", "--check", ROOT.join("calculator.js").to_s, out: File::NULL), "syntaxe du calculateur invalide")
+DEVICE_FILES.each do |relative|
   path = ROOT.join(relative)
-  content = path.read
-  assert(content.include?("function positiveNumber"), "validation numérique absente de #{relative}")
-  assert(content.include?('var modelID = "model_" + newDeviceID'), "identifiants de modèle non uniques dans #{relative}")
-  assert(content.include?('var lifetimeID = "lifetime_" + newDeviceID'), "identifiants de durée non uniques dans #{relative}")
+  assert(path.read.start_with?("// ") && path.read.include?("var deviceTypes = ["), "liste d'équipements absente de #{relative}")
   assert(system("node", "--check", path.to_s, out: File::NULL), "syntaxe JavaScript invalide dans #{relative}")
 end
 
@@ -174,7 +174,6 @@ assert(stylesheet.include?('#total_impact::after'), "unités absentes des totaux
 # Audit du 2026-12-18 : régressions à ne pas réintroduire.
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
-  assert(!content.include?("$(document).ready"), "script inline avant jQuery (defer) dans #{relative}")
   assert(!content.include?('"FAQPage"'), "FAQPage sans FAQ visible dans #{relative}")
   assert(!content.include?('"HowTo"'), "HowTo inutile dans #{relative}")
 end
@@ -197,9 +196,44 @@ calculator_pages.each do |relative|
   assert(content.include?('<fieldset class="groupe" data-device-id="1">'), "équipement sans fieldset dans #{relative}")
   assert(content.match?(/Accessibilit|Toegankelijkheid|Barrierefreiheit|Accesibilidad/), "mention d'accessibilité absente de #{relative}")
 end
-%w[scripts-en.js fr/scripts.js nl/scripts.js de/scripts.js es/scripts.js it/scripts.js].each do |relative|
-  assert(!ROOT.join(relative).read.include?("Mon équipement n°' +"), "titre d'équipement en dur dans #{relative}")
+assert(!calculator.include?("Mon équipement n°"), "titre d'équipement en dur dans le calculateur")
+
+# CSP sans 'unsafe-inline' pour les scripts : ni jQuery, ni attribut on*, ni
+# script inline hors redirection de langue, dont l'empreinte figure dans la CSP.
+require "digest"
+require "base64"
+htaccess = ROOT.join(".htaccess").read
+csp = htaccess[/Content-Security-Policy "([^"]+)"/, 1]
+script_src = csp[/script-src ([^;]+);/, 1]
+assert(!script_src.include?("'unsafe-inline'"), "script-src autorise encore les scripts inline")
+assert(!ROOT.join("jquery-3.7.1.min.js").exist?, "jQuery réintroduit")
+HTML_FILES.each do |path|
+  content = path.read
+  relative = path.relative_path_from(ROOT)
+  assert(!content.include?("jquery"), "jQuery chargé par #{relative}")
+  assert(!content.match?(/\son[a-z]+\s*=/i), "attribut de gestionnaire inline (on*) dans #{relative}")
+  assert(!content.match?(/href\s*=\s*["']?\s*javascript:/i), "lien javascript: dans #{relative}")
+  content.scan(%r{<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>}m).flatten.each do |inline|
+    digest = "'sha256-#{Base64.strict_encode64(Digest::SHA256.digest(inline))}'"
+    assert(script_src.include?(digest), "script inline de #{relative} absent de la CSP (#{digest})")
+  end
 end
+calculator_pages.each do |relative|
+  content = ROOT.join(relative).read
+  assert(content.match?(/<select data-device-field="model"[^>]*><option value="placeholder">/), "choix d'équipement sans option par défaut dans #{relative}")
+  assert(content.include?('data-lang-choice="en"'), "choix de l'anglais non mémorisé dans #{relative}")
+end
+assert(htaccess.include?('ExpiresByType text/html            "access plus 0 seconds"'), "HTML non revalidé : les versions ?v= ne seraient pas vues")
 assert(stylesheet.include?("html{font-size:62.5%}"), "taille de police du navigateur écrasée")
+
+# security.txt (RFC 9116) : contact présent, date d'expiration à venir.
+require "time"
+security = ROOT.join(".well-known/security.txt").read
+assert(security.match?(/^Contact: https:\/\//), "security.txt sans contact")
+expires = security[/^Expires: (.+)$/, 1]
+assert(expires && Time.iso8601(expires) > Time.now, "security.txt expiré : mettre à jour Expires")
+HTML_FILES.each do |file|
+  assert(!file.read.match?(/green-cloud-computing"[^>]*>[^<]*PDF/), "le lien UBA mène à une page, pas à un PDF (#{file})")
+end
 
 puts "OK : 28 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"
