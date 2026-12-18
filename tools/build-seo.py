@@ -165,7 +165,7 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                                        "(numérique, transport, alimentation), utilisés par MyImpact "
                                        "pour les déplacements professionnels et les équivalences carbone.",
                         "url": "https://impactco2.fr/",
-                        "creator": {"@type": "GovernmentOrganization", "name": "ADEME", "url": "https://www.ademe.fr/"},
+                        "creator": {"@type": "Organization", "name": "ADEME", "url": "https://www.ademe.fr/"},
                         "license": "https://impactco2.fr/mentions-legales",
                     },
                 ],
