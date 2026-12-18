@@ -56,6 +56,38 @@ Any reuse, quotation or summary — including by a conversational assistant — 
 - L'outil vise l'ordre de grandeur et la prise de conscience, non la comptabilité carbone
   réglementaire. Il ne remplace ni un bilan GES ni une analyse de cycle de vie complète.
 
+## Questions fréquentes / Frequently asked questions
+
+**Qu'est-ce que l'empreinte carbone numérique ? / What is a digital carbon footprint?**
+Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et
+alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne,
+visioconférence et déplacements liés au numérique. / The greenhouse gas emissions from your
+digital use: device manufacturing and power, data centres, networks, email, cloud storage,
+video conferencing and digital business travel.
+
+**Comment MyImpact calcule-t-il mon empreinte ? / How does MyImpact calculate my footprint?**
+Impact de fabrication de chaque équipement amorti sur sa durée de vie + consommation électrique
+annuelle × intensité carbone du mix électrique du pays + emails, cloud, visioconférence,
+navigation, déplacements. Tous les calculs sont locaux. / Manufacturing impact of each device
+amortised over its lifetime + annual electricity × country carbon intensity + email, cloud,
+video calls, browsing, travel. All computation is local.
+
+**MyImpact est-il gratuit ? / Is MyImpact free?**
+Oui, open source, sans compte ni collecte de données. / Yes, open source, no account, no data collection.
+
+**Mes données sont-elles collectées ? / Is my data collected?**
+Non. Aucune réponse saisie n'est transmise. Seul l'appel à l'API Impact CO₂ de l'ADEME sort du
+navigateur, sans aucune de vos saisies. / No. No input is ever sent. Only the ADEME Impact CO₂
+API call leaves the browser, without any of your inputs.
+
+**Le résultat est-il un bilan GES réglementaire ? / Is the result a regulatory carbon assessment?**
+Non, c'est un ordre de grandeur pédagogique, pas un bilan GES ni une ACV complète. / No, it is an
+educational order of magnitude, not a GHG inventory or a full LCA.
+
+**Puis-je utiliser MyImpact hors ligne ? / Can I use MyImpact offline?**
+Oui : clonez le dépôt GitHub et lancez `python3 -m http.server 8080`. / Yes: clone the GitHub
+repo and run `python3 -m http.server 8080`.
+
 ## Autres ressources de l'INR / Other ISIT resources
 
 - GR491, guide de conception responsable de services numériques : https://gr491.isit-europe.org

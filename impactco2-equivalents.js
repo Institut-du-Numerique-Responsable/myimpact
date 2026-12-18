@@ -21,16 +21,27 @@
   }
 
   function getCategory(category, detail) {
-    return fetch(API_ROOT + category + "?language=fr" + (detail ? "&detail=1" : ""), {
+    var fetchOpts = {
       method: "GET",
       mode: "cors",
       credentials: "omit",
       headers: { "Accept": "application/json" }
-    }).then(function (response) {
+    };
+    var timeoutId = null;
+    if (typeof AbortController !== "undefined") {
+      var controller = new AbortController();
+      fetchOpts.signal = controller.signal;
+      timeoutId = setTimeout(function () { controller.abort(); }, 8000);
+    }
+    return fetch(API_ROOT + category + "?language=fr" + (detail ? "&detail=1" : ""), fetchOpts).then(function (response) {
+      if (timeoutId) clearTimeout(timeoutId);
       if (!response.ok) throw new Error("Impact CO2 API: " + response.status);
       return response.json();
     }).then(function (payload) {
       return Array.isArray(payload.data) ? payload.data : [];
+    }).catch(function (err) {
+      if (timeoutId) clearTimeout(timeoutId);
+      throw err;
     });
   }
 
