@@ -19,7 +19,7 @@ def assert(condition, message)
   abort "ÉCHEC : #{message}" unless condition
 end
 
-assert(HTML_FILES.length == 26, "26 pages HTML attendues (dont 404.html), #{HTML_FILES.length} trouvées")
+assert(HTML_FILES.length == 28, "28 pages HTML attendues (dont 404.html et 2 déclarations d'accessibilité), #{HTML_FILES.length} trouvées")
 
 HTML_FILES.each do |path|
   content = path.read
@@ -189,4 +189,17 @@ assert(!consent.include?(%q{push("matomocloud")}), "service matomocloud (repli a
 assert(consent.include?("fallback: function () {}"), "le service Matomo ne doit rien charger sans consentement")
 assert(stylesheet.include?("#logo img{max-width:100%;height:auto}"), "logo déformé sur mobile")
 
-puts "OK : 26 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"
+calculator_pages.each do |relative|
+  content = ROOT.join(relative).read
+  assert(content.include?('<main id="main">'), "<main> absent de #{relative}")
+  assert(content.include?('class="skip-link" href="#main"'), "lien d'évitement absent de #{relative}")
+  assert(content.include?('role="status" aria-live="polite"'), "total non annoncé dans #{relative}")
+  assert(content.include?('<fieldset class="groupe" data-device-id="1">'), "équipement sans fieldset dans #{relative}")
+  assert(content.match?(/Accessibilit|Toegankelijkheid|Barrierefreiheit|Accesibilidad/), "mention d'accessibilité absente de #{relative}")
+end
+%w[scripts-en.js fr/scripts.js nl/scripts.js de/scripts.js es/scripts.js it/scripts.js].each do |relative|
+  assert(!ROOT.join(relative).read.include?("Mon équipement n°' +"), "titre d'équipement en dur dans #{relative}")
+end
+assert(stylesheet.include?("html{font-size:62.5%}"), "taille de police du navigateur écrasée")
+
+puts "OK : 28 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"

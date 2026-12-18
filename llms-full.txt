@@ -165,7 +165,7 @@ Actualisation 2026 par ggallon ( INR France ) Actualisation juillet 2022 par ath
 
 Merci à l’équipe Impact CO₂ et à l’ADEME pour leur API publique, leur comparateur ouvert et l’actualisation des données carbone.
 
-Sources & détails | Mentions légales | Cookies
+Sources & détails | Mentions légales | Cookies | Accessibilité : non conforme
 
 ---
 
@@ -322,6 +322,6 @@ The ISIT is present in three countries ( INR France , ISIT Belgium & ISIT Switze
 
 Thanks to the Impact CO₂ team and ADEME for their public API, open comparator and regularly updated carbon data.
 
-Sources & details | Legal notice | Cookies
+Sources & details | Legal notice | Cookies | Accessibility: not compliant
 
 ---

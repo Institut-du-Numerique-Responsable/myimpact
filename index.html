@@ -175,10 +175,10 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261218" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261218b" />
     <script src="jquery-3.7.1.min.js" defer></script>
     <script src="impactco2-equivalents.js" defer></script>
-    <script src="scripts-en.js" defer></script>
+    <script src="scripts-en.js?v=20261218b" defer></script>
     <script src="equipment-additions.js" defer></script>
     <script src="location-additions.js" defer></script>
      
@@ -205,17 +205,18 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to the calculator</a>
     <header class="header">
       <div id="head">
         <div id="head_container">
           <div id="logo"> <img src="img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
-            <a class="switch-language" href="./" title="English" onclick="sessionStorage.setItem('lang-chosen','en')">EN</a>
-            <a class="switch-language" href="fr/" title="Français">FR</a>
-            <a class="switch-language" href="nl/" title="Nederlands">NL</a>
-            <a class="switch-language" href="de/" title="Deutsch">DE</a>
-            <a class="switch-language" href="es/" title="Español">ES</a>
-            <a class="switch-language" href="it/" title="Italiano">IT</a>
+            <a class="switch-language" href="./" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
+            <a class="switch-language" href="nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
+            <a class="switch-language" href="de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
+            <a class="switch-language" href="es/" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a>
+            <a class="switch-language" href="it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a>
           </div>
 
         </div>
@@ -246,6 +247,7 @@
         </div>
       </div>
     </header>
+    <main id="main">
     <div id="page">
       <div id="content">
         <div class="background-image"></div>
@@ -274,8 +276,8 @@
                     <option value="lu">Luxembourg</option>
                   </select>
                 </div>
-                <div class="groupe" data-device-id="1">
-                  <div class="device-title">My equipment n°1</div>
+                <fieldset class="groupe" data-device-id="1">
+                  <legend class="device-title">My equipment n°1</legend>
                   <div class="groupe__inner">
                     <div class="qOne">
                       <label class="question" for="model">Model</label>
@@ -297,7 +299,7 @@
                       </div>
                     </div>
                   </div>
-                </div>
+                </fieldset>
                 <button class="add-device" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="40%" style="margin-right: 1rem;" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></svg>
                   Add an equipment
@@ -473,7 +475,7 @@
         </div>
       </div>
     </div>
-    <footer class="footer">
+    <div class="footer">
       <div class="footer__inner">
         <div class="results" id="total_impact_section">
           <h2 class="results__title">My impact <span class="results__title__meta">in kg CO<sub>2</sub> eq.</span></h2>
@@ -497,7 +499,7 @@
                   </div>
                 </div>
               </div>
-              <div class="results__total">
+              <div class="results__total" role="status" aria-live="polite">
                 <div class="results__variable -theme-white">
                   <div class="results__variable__content">
                     <div class="results__variable__value" id="total_impact"></div>
@@ -604,6 +606,11 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
         <div class="credits">
           <h2 class="credits__title">About ISIT</h2>
           <p>The ISIT (<a href="https://isit-ch.org/" title=" Link to the ISIT website - New tab" target="_blank">Institute for Sustainable IT</a>) is a think & do tank whose mission is to address the three key issues of Sustainable IT: reducing the digital footprint (economic, social and environmental), the capacity of digital technology to reduce the footprint (economic, social and environmental) of humanity, and the creation of sustainable value / responsible innovation via digital technology to achieve e-inclusion for all.</p>
@@ -612,7 +619,7 @@
           <p><strong>MyImpact is maintained by the European responsible-digital network:</strong> <a href="https://institutnr.org/" target="_blank" rel="noopener">Institut du Numérique Responsable (INR France)</a>, <a href="https://isit-be.org/" target="_blank" rel="noopener">Belgian Institute for Sustainable IT (ISIT-BE)</a> and <a href="https://isit-ch.org/" target="_blank" rel="noopener">Swiss Institute for Sustainable IT (ISIT-CH)</a>.</p>
           <p class="opacity-light">2026 update by ggallon (<a href="https://institutnr.org" title="Link to INR France website - New tab" target="_blank">INR France</a>)<br />July 2022 update by <a href="https://athom.co/" title="Link to the athom website - New tab" target="_blank">athom</a><br />Initial 2020 contribution by <a href="https://www.linkedin.com/in/gontier-julien-06653312" title=" Link to LinkedIn profile - New tab" target="_blank">Julien Gontier</a> (Decathlon)</p>
           
-          <p class="opacity-light"><a href="about-sustainable-it.html" title="link to the sources">See the detail of the sources for the calculations</a> | <a href="legal-notice.html" title="link to the legal notice">legal notice</a> | <a href="cookies.html" title="cookie management">cookies</a></p>          
+          <p class="opacity-light"><a href="about-sustainable-it.html" title="link to the sources">See the detail of the sources for the calculations</a> | <a href="legal-notice.html" title="link to the legal notice">legal notice</a> | <a href="cookies.html" title="cookie management">cookies</a> | <a href="accessibility.html">Accessibility: not compliant</a></p>          
         </div>
       </div>
     </footer>

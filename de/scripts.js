@@ -209,9 +209,10 @@ newDevice.find('[data-device-field="model"]').attr({"id": modelID, "name": model
 newDevice.find('label[for="model"]').attr("for", modelID);
 newDevice.find('[data-device-field="lifetime"]').attr({"id": lifetimeID, "name": lifetimeID});
 newDevice.find('label[for="lifetime"]').attr("for", lifetimeID);
-    newDevice.find('.device-title').html('Mein Gerät Nr. ' + newDeviceID);
+    newDevice.find('.device-title').text($('.groupe[data-device-id="1"] .device-title').text().replace(/\d+\s*$/, newDeviceID));
     $(".add-device").before(newDevice);
     newDevice.find('[data-device-field="model"]').change();
+    newDevice.find('[data-device-field="model"]').trigger('focus');
     numOfDevices = newDeviceID;
   });
   n($('[data-device-field="model"]'), deviceTypes);

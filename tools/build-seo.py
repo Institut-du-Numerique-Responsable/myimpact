@@ -47,12 +47,17 @@ GROUPS = {
         "es": "/es/gestion-cookies.html",
         "it": "/it/gestione-cookie.html",
     },
+    # Déclaration d'accessibilité (loi 2005-102, art. 47) : FR et EN.
+    "accessibility": {
+        "en": "/accessibility.html",
+        "fr": "/fr/accessibilite.html",
+    },
     # French-only presentation page: no alternates, it stands alone.
     "presentation": {"fr": "/fr/presentation-myimpact.html"},
 }
 
 # Pages excluded from the sitemap: they carry noindex.
-NOINDEX_GROUPS = {"legal", "cookies"}
+NOINDEX_GROUPS = {"legal", "cookies", "accessibility"}
 
 # Pages that present the calculator itself and so describe the WebApplication.
 APP_PAGE_GROUPS = {"presentation"}
