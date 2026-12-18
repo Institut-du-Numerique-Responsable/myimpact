@@ -14,16 +14,6 @@ No Font Awesome Pro asset is distributed by this repository.
 
 The self-hosted Montserrat variable font is copyright 2024 The Montserrat.Git Project Authors and is distributed under the SIL Open Font License 1.1. See [`fonts/OFL.txt`](fonts/OFL.txt).
 
-## jQuery
-
-jQuery 3.7.1 is copyright OpenJS Foundation and other contributors and is distributed under the MIT License. Source and license: [jquery.org/license](https://jquery.org/license/).
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 ## tarteaucitron.js
 
 tarteaucitron.js is copyright AmauriC and is distributed under the MIT License. Its complete notice is retained in [`tarteaucitron/LICENSE`](tarteaucitron/LICENSE).

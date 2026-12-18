@@ -2,24 +2,16 @@
 
 ## Bibliothèques tierces
 
-Le site n'embarque que trois dépendances, toutes auto-hébergées — aucun CDN.
+Le site n'embarque que trois dépendances, sans bibliothèque JavaScript générale, toutes auto-hébergées — aucun CDN.
 
 | Composant | Version | Rôle | Licence |
 |---|---|---|---|
-| jQuery | 3.7.1 | Manipulation du DOM, événements | MIT |
 | tarteaucitron.js | 1.34.0 | Bandeau et panneau de consentement | MIT |
 | Font Awesome Free | 7.3.1 | Icônes SVG intégrées aux pages | CC BY 4.0 |
 | Montserrat | — | Police variable auto-hébergée | SIL OFL 1.1 |
 
 `THIRD_PARTY_NOTICES.md` doit refléter ces versions : le mettre à jour en même
 temps que la bibliothèque.
-
-### jQuery
-
-3.7.1 est la dernière version de la branche 3 et ne porte aucune vulnérabilité
-connue — les CVE jQuery concernent les versions antérieures à 3.5. La branche 4
-existe mais supprime des API : c'est une migration à mener avec des tests, pas
-une mise à jour de sécurité.
 
 ### tarteaucitron
 
@@ -40,8 +32,16 @@ plus est une non-conformité RGPD, pas un simple défaut visuel :
 3. accepter, puis vérifier que Matomo enregistre la visite ;
 4. la console ne doit montrer aucune violation CSP.
 
-Le service utilisé est `matomocloud`, malgré son nom : c'est celui qui convient
-à une instance Matomo auto-hébergée, configurée dans `cookie-consent.js`.
+Le service Matomo est défini dans `cookie-consent.js` (`matomoinr`) : le service
+`matomocloud` de la bibliothèque charge Matomo dans son `fallback`, donc avant
+tout consentement. Avec `useExternalJs: true`, tarteaucitron ne charge ni
+`tarteaucitron.services.js` ni sa traduction : chaque page appelle elle-même
+`tarteaucitron/lang/tarteaucitron.<langue>.min.js`. Après une mise à jour,
+changer le paramètre `?v=` de ces fichiers dans les 27 pages (cache d'un an).
+
+La CSP n'autorise ni script inline ni `eval` : un service tarteaucitron qui
+injecte du script inline (chargé par `makeAsync.execJS`, qui appelle `eval`)
+ne fonctionnera pas. Le tester sous la CSP avant de l'ajouter.
 
 ## Facteurs d'impact
 
@@ -63,9 +63,16 @@ servent qu'en cas d'indisponibilité.
    pages « Sources & détails » ;
 5. déployer, vérifier, soumettre à IndexNow.
 
+## security.txt
+
+`.well-known/security.txt` (RFC 9116) indique où signaler une vulnérabilité.
+Son champ `Expires` doit rester dans le futur : le repousser d'un an avant
+l'échéance. `tests/check-static.rb` échoue une fois la date passée.
+
 ## Ajouter une langue
 
-1. Dupliquer un répertoire de langue existant, traduire HTML et `scripts.js`.
+1. Dupliquer un répertoire de langue existant, traduire HTML et `devices.js`
+   (texte de l'option « placeholder » du choix d'équipement compris).
 2. Ajouter la langue à chaque groupe de `GROUPS` dans `tools/build-seo.py`.
 3. Ajouter le sélecteur de langue dans les pages des autres langues.
 4. Compléter `llms.txt` (liste des langues) et la liste des locales de

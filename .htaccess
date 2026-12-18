@@ -49,17 +49,22 @@ RewriteRule ^en/?$ https://%{HTTP_HOST}/ [R=301,L]
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 
   # Content Security Policy
-  # - scripts: self + inline (tarteaucitron init) + Matomo
+  # - scripts: self + Matomo, aucun inline hors empreinte ci-dessous
   # - connect: Matomo analytics server + impactco2.fr (equivalences ADEME,
   #   appelees par impactco2-equivalents.js ; sans cette source la conversion
   #   des resultats en equivalents du quotidien echoue silencieusement)
   # - frame-ancestors: prevents embedding in iframes
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytic.institutnr.org:8443; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://analytic.institutnr.org:8443 https://impactco2.fr; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
+  # Seul script inline autorisé : la redirection de langue en tête de
+  # /index.html (empreinte vérifiée par tests/check-static.rb).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/2oC4D9oX2unNSF4gx9X1lf7cEn/QZ670fJhVSLCLdE=' https://analytic.institutnr.org:8443; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://analytic.institutnr.org:8443 https://impactco2.fr; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
 </IfModule>
 
 # ── Cache static assets ───────────────────────────────────────────────────────
 <IfModule mod_expires.c>
   ExpiresActive On
+  # HTML revalidé à chaque visite (ETag, réponse 304) : les pages pointent
+  # vers les versions ?v= des ressources mises en cache un an.
+  ExpiresByType text/html            "access plus 0 seconds"
   ExpiresByType text/css             "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/png            "access plus 1 year"

@@ -1,0 +1,6 @@
+# Signalement de vulnérabilité pour MyImpact (INR & ISIT).
+# Security vulnerability reporting for MyImpact (INR & ISIT).
+Contact: https://institutnr.org/contact
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://myimpact.isit-europe.org/.well-known/security.txt

@@ -176,12 +176,12 @@
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
-    <script src="../jquery-3.7.1.min.js" defer></script>
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
-    <script src="../impactco2-equivalents.js?v=20261218b" defer></script>
-    <script src="scripts.js?v=20261218b" defer></script>
+    <script src="../impactco2-equivalents.js?v=20261218c" defer></script>
+    <script src="devices.js?v=20261218c" defer></script>
+    <script src="../calculator.js?v=20261218c" defer></script>
     <script src="../equipment-additions.js?v=20261218b" defer></script>
-    <script src="../location-additions.js?v=20261218b" defer></script>
+    <script src="../location-additions.js?v=20261218c" defer></script>
      
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
@@ -191,7 +191,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="../tarteaucitron/tarteaucitron.js?v=20261218b" defer></script>
     <script src="../tarteaucitron/lang/tarteaucitron.nl.min.js?v=20261218b" defer></script>
-    <script src="../cookie-consent.js?v=20261218b" defer></script>
+    <script src="../cookie-consent.js?v=20261218c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Naar de rekenmachine</a>
@@ -200,7 +200,7 @@
         <div id="head_container">
           <div id="logo"> <img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
           <div class="div-switch-language">
-            <a class="switch-language" href="../" onclick="sessionStorage.setItem('lang-chosen','en')" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
+            <a class="switch-language" href="../" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
             <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
             <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
             <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
@@ -271,7 +271,7 @@
                     <div class="qOne">
                       <label class="question" for="model">Model</label>
                       <div class="answer">
-                        <select data-device-field="model" name="model" id="model"></select>
+                        <select data-device-field="model" name="model" id="model"><option value="placeholder">Kies er een...</option></select>
                       </div>
                     </div>
                     <div class="qTwo">
@@ -374,7 +374,7 @@
               <h2 class="section__title">Cloud opslag</h2>
               <div class="section__intro">
                 <p>De voetafdruk die we kunnen schatten voor gegevensverwerking in de cloud is nog onderwerp van bestaande studies met uiteenlopende resultaten.</p>
-                <p>Wij hebben ervoor gekozen de cijfers te gebruiken van de <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title=" Link naar bron - New Tab" target="_blank">Green Cloud Computing-studie (2021) - PDF, 4.4Mo</a> gebaseerd op het werk van Umweltbundesamt (het Duitse federale milieuagentschap), die een rationele benadering van het onderwerp mogelijk maakt, gebruikt als referentie door DINUM (209,5 g CO<sub>2</sub> / GB / jaar).</p>
+                <p>Wij hebben ervoor gekozen de cijfers te gebruiken van de <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title=" Link naar bron - New Tab" target="_blank">Green Cloud Computing-studie (2021)</a> gebaseerd op het werk van Umweltbundesamt (het Duitse federale milieuagentschap), die een rationele benadering van het onderwerp mogelijk maakt, gebruikt als referentie door DINUM (209,5 g CO<sub>2</sub> / GB / jaar).</p>
               </div>
             </header>
             <div class="section__main">
@@ -551,7 +551,7 @@
                   <div class="results__variable -theme-indigo">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_car_km"></div>
-                      <div class="results__variable__name">Km met de auto gereden<br /><span id="impact_eq_paris_brussels"></span> trajets Paris / Brussels</div>
+                      <div class="results__variable__name">Km met de auto gereden<br /><span id="impact_eq_paris_brussels"></span> ritten Parijs / Brussel</div>
                     </div>
                     <div class="results__variable__icon">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" width="50%" aria-hidden="true" focusable="false"><path d="M135.2 117.4l-26.1 74.6 293.8 0-26.1-74.6C372.3 104.6 360.2 96 346.6 96L165.4 96c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32l181.2 0c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2l0 192c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-32-320 0 0 32c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32L0 256c0-26.7 16.4-49.6 39.6-59.2zM128 304a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>
@@ -562,7 +562,7 @@
                   <div class="results__variable -theme-blue">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_plane_km"></div>
-                      <div class="results__variable__name">Km met het vliegtuig<br /><span id="impact_eq_ar_paris_nyc"></span> rheen en terugvlucht Parijs/New York</div>
+                      <div class="results__variable__name">Km met het vliegtuig<br /><span id="impact_eq_ar_paris_nyc"></span> heen- en terugvluchten Parijs / New York</div>
                     </div>
                     <div class="results__variable__icon">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="50%" aria-hidden="true" focusable="false"><path d="M372 143.9L172.7 40.2c-8-4.1-17.3-4.8-25.7-1.7l-41.1 15c-10.3 3.7-13.8 16.4-7.1 25L200.3 206.4 100.1 242.8 40 206.2c-6.2-3.8-13.8-4.5-20.7-2.1L3 210.1c-9.4 3.4-13.4 14.5-8.3 23.1l53.6 91.8c15.6 26.7 48.1 38.4 77.1 27.8l12.9-4.7 0 0 398.4-145c29.1-10.6 44-42.7 33.5-71.8s-42.7-44-71.8-33.5L372 143.9zM32.2 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l512 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-512 0z"/></svg>
@@ -612,6 +612,5 @@
         </div>
       </div>
     </footer>
-    <script>var acc = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); } document.addEventListener('DOMContentLoaded', function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });</script>
   </body>
 </html>

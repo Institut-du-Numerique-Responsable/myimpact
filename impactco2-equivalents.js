@@ -1,4 +1,4 @@
-/* globals $, CO2kmvoiture, CO2kmavion */
+/* globals CO2kmvoiture, CO2kmavion */
 
 (function () {
   "use strict";

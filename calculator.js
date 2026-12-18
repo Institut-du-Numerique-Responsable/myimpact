@@ -1,0 +1,301 @@
+/* globals deviceTypes */
+
+// Calculateur MyImpact, commun aux six langues, sans dépendance.
+// Chaque langue fournit ses équipements dans devices.js (devices-en.js à la
+// racine) ; equipment-additions.js et location-additions.js complètent
+// deviceTypes et countries avant DOMContentLoaded.
+//
+// Ces variables restent globales : impactco2-equivalents.js met à jour
+// CO2kmvoiture et CO2kmavion quand l'API Impact CO₂ répond.
+var visioTools = [
+    {"key": "google-meet", "name": "Google Meet", "usage": 0.16},
+    {"key": "microsoft-teams", "name": "Microsoft Teams", "usage": 0.17},
+    {"key": "bigblue-buttons", "name": "BigBlue Buttons", "usage": 0.18},
+    {"key": "go-to-meeting", "name": "Go To Meeting", "usage": 0.18},
+    {"key": "skype", "name": "Skype", "usage": 0.2},
+    {"key": "cisco-webex", "name": "Cisco Webex", "usage": 0.21},
+    {"key": "zoom", "name": "Zoom", "usage": 0.22},
+    {"key": "click-meeting", "name": "Click Meeting", "usage": 0.22},
+    {"key": "jitsi", "name": "JITSI", "usage": 0.23},
+    {"key": "infomaniak-kmeet", "name": "Infomaniak (Kmeet)", "usage": 0.28},
+    {"key": "whereby", "name": "Whereby", "usage": 0.31},
+    {"key": "discord", "name": "Discord", "usage": 0.42}
+  ],
+  countries = [
+    {"indicator": "fr", "energyMix": 0.052},
+    {"indicator": "be", "energyMix": 0.22},
+    {"indicator": "ch", "energyMix": 0.027},
+    {"indicator": "de", "energyMix": 0.420},
+    {"indicator": "at", "energyMix": 0.158},
+    {"indicator": "es", "energyMix": 0.207},
+    {"indicator": "it", "energyMix": 0.233},
+    {"indicator": "lu", "energyMix": 0.089},
+    {"indicator": "nl", "energyMix": 0.284}
+  ],
+  numWeeks = 46,
+  CO2GigaByteCloud = 0.2095,
+  C02navigation_web = 10, // g CO2 eq / heure
+  CO2kmvoiture = window.impactCO2Factors.car,
+  CO2kmtrain = 0.00173,
+  CO2kmavion = window.impactCO2Factors.planeMedium;
+
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  var numOfDevices = 1;
+  var currentEnergyMix;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setText(id, text) {
+    var element = byId(id);
+    if (element) element.textContent = text;
+  }
+
+  function readNumber(id) {
+    var element = byId(id);
+    return element ? Number(element.textContent) : 0;
+  }
+
+  function positiveNumber(value) {
+    return Math.max(0, Number(value) || 0);
+  }
+
+  function fireChange(element) {
+    element.dispatchEvent(new Event("change", {bubbles: true}));
+  }
+
+  function fillModels(select) {
+    deviceTypes.forEach(function (type, index) {
+      var group = document.createElement("optgroup");
+      group.label = type.name;
+      group.dataset.type = index;
+      type.devices.forEach(function (device) {
+        group.appendChild(new Option(device.name, device.name));
+      });
+      select.appendChild(group);
+    });
+  }
+
+  function fillVisioTools(select) {
+    visioTools.forEach(function (tool) {
+      select.appendChild(new Option(tool.name, tool.key));
+    });
+  }
+
+  function updatePie(id, percent) {
+    setText(id, percent.toFixed(1) + "%");
+    var segments = document.querySelectorAll("#" + id + " ~ .pie__segment");
+    if (segments.length < 2) return;
+    var first = Math.min(Number(percent.toFixed()), 100);
+    var second = 100 - first;
+    segments[0].style.setProperty("--value", String(first));
+    segments[0].style.setProperty("--over50", first > 50 ? "1" : "0");
+    segments[1].style.setProperty("--value", String(second));
+    segments[1].style.setProperty("--offset", String(first));
+    segments[1].style.setProperty("--over50", second > 50 ? "1" : "0");
+  }
+
+  function updateTotals() {
+    var devices = 0;
+    document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
+      devices += Number(element.textContent);
+    });
+    var digital = devices +
+      readNumber("storage_google_annuel") +
+      readNumber("impact_visio_annuel") +
+      readNumber("impact_emails_without_attachments_annuel") +
+      readNumber("impact_emails_with_attachments_annuel") +
+      readNumber("impact_surf_annuel");
+    var travel = readNumber("impact_plane_annuel") + readNumber("impact_train_annuel") + readNumber("impact_car_annuel");
+    var total = digital + travel;
+    var factors = window.impactCO2Factors;
+
+    setText("total_impact_numerique", digital.toFixed(2));
+    setText("total_impact_deplacement", travel.toFixed(2));
+    setText("total_impact", total.toFixed(2));
+    // 9,9 t : empreinte moyenne d'un habitant en France ; 2 t : cible 2050.
+    updatePie("p_carbon_footprint_per_resident", total / 1000 / 9.9 * 100);
+    updatePie("p_target_2050", total / 1000 / 2 * 100);
+
+    setText("impact_eq_beef_meal", (total / factors.mealBeef).toFixed());
+    setText("impact_eq_car_km", (total / factors.car).toFixed());
+    // Trajet de référence selon la langue : Paris–Bruxelles (309 km) ou
+    // Lille–Marseille (1 000 km).
+    setText("impact_eq_paris_brussels", (total / factors.car / 309).toFixed(1));
+    setText("impact_eq_lille_marseille", (total / factors.car / 1000).toFixed(1));
+    setText("impact_eq_plane_km", (total / factors.planeMedium).toFixed());
+    setText("impact_eq_ar_paris_nyc", (total / factors.planeLong / 5800 / 2).toFixed(1));
+    setText("impact_eq_laptop", (total / factors.laptop).toFixed());
+    setText("impact_eq_smartphone", (total / factors.smartphone).toFixed());
+  }
+
+  function updateCountry() {
+    var indicator = byId("select_country").value;
+    currentEnergyMix = countries.filter(function (country) {
+      return country.indicator === indicator;
+    })[0].energyMix;
+    document.querySelectorAll('[data-device-field="model"]').forEach(fireChange);
+  }
+
+  function updateDevice(field) {
+    var group = field.closest(".groupe[data-device-id]");
+    var id = group.getAttribute("data-device-id");
+    var model = group.querySelector('[data-device-field="model"]');
+    var lifetime = 0;
+    var usage = 0;
+    var device = {production: 0};
+    if (model.value !== "placeholder") {
+      var typeKey = model.options[model.selectedIndex].parentElement.dataset.type;
+      device = deviceTypes[typeKey].devices.filter(function (candidate) {
+        return candidate.name === model.value;
+      })[0];
+      lifetime = group.querySelector('[data-device-field="lifetime"]').value;
+      usage = currentEnergyMix * device.usage * lifetime;
+    }
+    setText("device_total_" + id, (usage + device.production).toFixed(2));
+    setText("device_production_" + id, device.production.toFixed(2));
+    setText("device_use_" + id, usage.toFixed(2));
+    setText("device_impact_annuel_" + id, Number(lifetime) === 0 ? "0.00" : ((usage + device.production) / lifetime).toFixed(2));
+    updateTotals();
+  }
+
+  function updateVisio() {
+    var weekly = 0;
+    var annual = 0;
+    var key = byId("visio_tool").value;
+    var tool = visioTools.filter(function (candidate) {
+      return candidate.key === key;
+    });
+    var hours = byId("visio_hours").value;
+    if (tool.length > 0 && hours !== "") {
+      weekly = positiveNumber(hours) * 60 * tool[0].usage / 1000;
+      if (byId("visio_camera").value === "on") weekly = weekly * 2.6;
+      annual = weekly * 46;
+    }
+    setText("impact_visio_weekly", weekly.toFixed(2));
+    setText("impact_visio_annuel", annual.toFixed(2));
+    updateTotals();
+  }
+
+  function updateEmails(event) {
+    var field = event.currentTarget;
+    var key = field.id.replace("num_", "");
+    var daily = 0;
+    var annual = 0;
+    if (field.value !== "") {
+      var gramsPerEmail = field.id.includes("without") ? 4 : 35;
+      daily = positiveNumber(field.value) * gramsPerEmail / 1000;
+      annual = daily * 46 * 5;
+    }
+    setText("impact_" + key + "_quotidien", daily.toFixed(2));
+    setText("impact_" + key + "_annuel", annual.toFixed(2));
+    updateTotals();
+  }
+
+  function updateSurf() {
+    var hours = byId("surf_hours").value;
+    if (hours !== "") {
+      var weekly = positiveNumber(hours) * C02navigation_web / 1000;
+      setText("impact_surf_weekly", weekly.toFixed(2));
+      setText("impact_surf_annuel", (weekly * numWeeks).toFixed(2));
+    } else {
+      setText("impact_surf_weekly", "0");
+      setText("impact_surf_annuel", "0");
+    }
+    updateTotals();
+  }
+
+  function updateStorage() {
+    var value = byId("storage_google").value;
+    setText("storage_google_annuel", value !== "" ? (positiveNumber(value) * CO2GigaByteCloud).toFixed(2) : "0");
+    updateTotals();
+  }
+
+  // Le facteur est relu à chaque calcul : l'API Impact CO₂ peut le modifier.
+  function travelUpdater(mode, factor) {
+    return function () {
+      var value = byId("deplacement_" + mode).value;
+      setText("impact_" + mode + "_annuel", value !== "" ? (positiveNumber(value) * factor()).toFixed(2) : "0");
+      updateTotals();
+    };
+  }
+
+  function addDevice() {
+    var newId = numOfDevices + 1;
+    ["device_production_", "device_use_", "device_total_", "device_impact_annuel_"].forEach(function (prefix) {
+      var cell = document.createElement("div");
+      cell.id = prefix + newId;
+      byId(prefix + numOfDevices).insertAdjacentElement("afterend", cell);
+    });
+
+    var first = document.querySelector('.groupe[data-device-id="1"]');
+    var copy = first.cloneNode(true);
+    copy.setAttribute("data-device-id", newId);
+    [["model", "model_" + newId], ["lifetime", "lifetime_" + newId]].forEach(function (pair) {
+      var field = copy.querySelector('[data-device-field="' + pair[0] + '"]');
+      field.id = pair[1];
+      field.setAttribute("name", pair[1]);
+      var label = copy.querySelector('label[for="' + pair[0] + '"]');
+      if (label) label.htmlFor = pair[1];
+    });
+    copy.querySelector(".device-title").textContent =
+      first.querySelector(".device-title").textContent.replace(/\d+\s*$/, newId);
+    this.before(copy);
+
+    var model = copy.querySelector('[data-device-field="model"]');
+    fireChange(model);
+    model.focus();
+    numOfDevices = newId;
+  }
+
+  // « Lire la suite » : déplie le panneau qui précède le bouton.
+  document.querySelectorAll(".collapsible").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var panel = button.previousElementSibling;
+      button.classList.toggle("active");
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+      panel.style.maxHeight = panel.style.maxHeight ? "" : panel.scrollHeight + "px";
+    });
+  });
+
+  // Le choix explicite de l'anglais empêche la redirection automatique de /.
+  document.querySelectorAll("[data-lang-choice]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      sessionStorage.setItem("lang-chosen", link.getAttribute("data-lang-choice"));
+    });
+  });
+
+  document.querySelectorAll('[data-device-field="model"]').forEach(fillModels);
+  fillVisioTools(byId("visio_tool"));
+  document.addEventListener("change", function (event) {
+    if (event.target.id === "select_country") updateCountry();
+    if (event.target.matches("[data-device-field]")) updateDevice(event.target);
+  });
+  updateCountry();
+  if (window.impactCO2Ready) {
+    window.impactCO2Ready.then(function () {
+      updateCountry();
+      fireChange(byId("deplacement_plane"));
+      fireChange(byId("deplacement_car"));
+    });
+  }
+
+  ["visio_tool", "visio_hours", "visio_camera"].forEach(function (id) {
+    byId(id).addEventListener("change", updateVisio);
+  });
+  byId("surf_hours").addEventListener("change", updateSurf);
+  byId("storage_google").addEventListener("change", updateStorage);
+  byId("num_emails_without_attachments").addEventListener("change", updateEmails);
+  byId("num_emails_with_attachments").addEventListener("change", updateEmails);
+  byId("deplacement_plane").addEventListener("change", travelUpdater("plane", function () { return CO2kmavion; }));
+  byId("deplacement_train").addEventListener("change", travelUpdater("train", function () { return CO2kmtrain; }));
+  byId("deplacement_car").addEventListener("change", travelUpdater("car", function () { return CO2kmvoiture; }));
+  document.querySelector(".add-device").addEventListener("click", addDevice);
+
+  ["storage_google", "deplacement_plane", "deplacement_train", "deplacement_car"].forEach(function (id) {
+    fireChange(byId(id));
+  });
+});

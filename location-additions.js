@@ -28,7 +28,9 @@
     countries.push(country);
   });
 
-  document.addEventListener("DOMContentLoaded", function () {
+  // Script différé : le document est déjà analysé, les options sont donc
+  // ajoutées avant que calculator.js ne lise le pays choisi.
+  function addOptions() {
     var select = document.getElementById("select_country");
     var language = document.documentElement.lang || "en";
     var localizedLabels = labels[language] || labels.en;
@@ -41,5 +43,11 @@
       option.textContent = localizedLabels[country.indicator];
       select.appendChild(option);
     });
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addOptions);
+  } else {
+    addOptions();
+  }
 }());
