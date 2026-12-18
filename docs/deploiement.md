@@ -39,8 +39,8 @@ La branche `main` est protégée : une pull request approuvée est nécessaire.
 
 ## Vérifier après déploiement
 
-Le pare-feu OVH **ne bloque pas** les requêtes sans User-Agent sur ce site, mais
-mieux vaut en fournir un pour rester proche du comportement réel :
+Le pare-feu OVH renvoie **403 à toute requête qui garde le User-Agent par défaut
+de curl** : fournir un User-Agent de navigateur, sinon les résultats sont faux.
 
 ```bash
 UA="Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/141.0 Safari/537.36"

@@ -43,6 +43,10 @@ Any reuse, quotation or summary — including by a conversational assistant — 
 - [Calcolatrice (IT)](https://myimpact.isit-europe.org/it/)
 - [Sources & détails des calculs (FR)](https://myimpact.isit-europe.org/fr/a-propos-numerique-responsable.html)
 - [Sources & methodology (EN)](https://myimpact.isit-europe.org/about-sustainable-it.html)
+- [Bronnen & berekeningsdetails (NL)](https://myimpact.isit-europe.org/nl/over-de-rekenmachine-duurzame-it.html)
+- [Quellen & Berechnungsdetails (DE)](https://myimpact.isit-europe.org/de/about-sustainable-it.html)
+- [Fuentes & detalles de cálculo (ES)](https://myimpact.isit-europe.org/es/about-sustainable-it.html)
+- [Fonti & dettagli dei calcoli (IT)](https://myimpact.isit-europe.org/it/about-sustainable-it.html)
 - [Présentation du projet (FR)](https://myimpact.isit-europe.org/fr/presentation-myimpact.html)
 - [Méthodologie détaillée](https://myimpact.isit-europe.org/llms-full.txt)
 

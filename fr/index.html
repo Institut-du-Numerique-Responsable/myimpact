@@ -41,7 +41,7 @@
         "ISIT"
       ],
       "url": "https://institutnr.org/",
-      "logo": "https://myimpact.isit-europe.org/img/logo-inr.png",
+      "logo": "https://myimpact.isit-europe.org/img/inr.png",
       "sameAs": [
         "https://isit-europe.org/",
         "https://isit-be.org/",
@@ -139,7 +139,7 @@
       "@type": "WebPage",
       "@id": "https://myimpact.isit-europe.org/fr/#page",
       "url": "https://myimpact.isit-europe.org/fr/",
-      "name": "MyImpact – Calculatrice empreinte numérique | INR &amp; ISIT",
+      "name": "MyImpact – Calculatrice empreinte numérique | INR & ISIT",
       "description": "Mesurez l’empreinte carbone de vos équipements et usages numériques professionnels avec MyImpact, la calculatrice gratuite du réseau INR et ISIT.",
       "inLanguage": "fr",
       "isPartOf": {
@@ -151,91 +151,6 @@
       "publisher": {
         "@id": "https://institutnr.org/#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://myimpact.isit-europe.org/fr/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Qu'est-ce que l'empreinte carbone numérique ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "L'empreinte carbone numérique désigne les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment MyImpact calcule-t-il mon empreinte numérique ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "MyImpact est-il gratuit ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. MyImpact est une calculatrice gratuite et open source publiée par l'Institut du Numérique Responsable (INR), ISIT Belgique et ISIT Suisse. Sans compte, sans inscription, sans collecte de données."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "MyImpact collecte-t-il mes données ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. Tous les calculs s'exécutent entièrement dans votre navigateur. Vos réponses ne sont jamais envoyées à un serveur. Seule requête externe : l'API publique Impact CO₂ de l'ADEME pour rafraîchir les facteurs d'équivalence carbone, et elle ne contient aucune de vos saisies."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Le résultat est-il un bilan GES réglementaire ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. MyImpact fournit un ordre de grandeur pour sensibiliser. Ce n'est ni un bilan GES réglementaire ni une analyse de cycle de vie complète (ACV) de produit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Puis-je utiliser MyImpact hors ligne ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Le code source est ouvert sur GitHub. Clonez le dépôt et lancez un serveur local (par exemple : python3 -m http.server 8080) pour utiliser la calculatrice sans connexion internet."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://myimpact.isit-europe.org/fr/#howto",
-      "name": "Comment calculer votre empreinte carbone numérique avec MyImpact",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Déclarez vos équipements",
-          "text": "Sélectionnez le type, le modèle et la durée de vie de chaque appareil : ordinateur, téléphone, écran, imprimante, etc."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Renseignez vos usages en ligne",
-          "text": "Heures de visioconférence, navigation web, stockage en ligne, emails quotidiens."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Ajoutez vos déplacements professionnels",
-          "text": "Distances en avion, train et voiture liées à votre activité numérique."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Lisez votre résultat annuel",
-          "text": "MyImpact totalise le tout en kg CO₂e/an et le convertit en équivalents du quotidien (km en voiture, vols, repas)."
-        }
-      ]
     },
     {
       "@type": "SoftwareSourceCode",
@@ -260,7 +175,7 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218" />
     <script src="../jquery-3.7.1.min.js" defer></script>
     <script src="../impactco2-equivalents.js" defer></script>
     <script src="scripts.js" defer></script>
@@ -274,7 +189,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script type="text/javascript" src="../tarteaucitron/tarteaucitron.js"></script>
-    <script src="../cookie-consent.js?v=mtm20261001" defer></script>
+    <script src="../cookie-consent.js?v=20261218" defer></script>
   </head>
   <body>
     <header class="header">
@@ -457,7 +372,7 @@
               <h2 class="section__title">Stockage Cloud</h2>
               <div class="section__intro">
                 <p>L’empreinte que nous pouvons estimer concernant la manipulation de données dans le cloud reste conditionnée aux études existantes et dont les résultats sont disparates.</p>
-                <p>Nous avons choisi de retenir les chiffres de l’étude <a href="https://www.umweltbundesamt.de/sites/default/files/medien/5750/publikationen/2021-06-17_texte_94-2021_green-cloud-computing.pdf" title=" Lien vers la source - Nouvel Onglet" target="_blank">Green Cloud Computing (2021) - PDF, 4.4Mo</a> basée sur les travaux de Umweltbundesamt (l’agence fédérale pour l’environnement d’Allemagne) qui permet une approche rationnelle du sujet, utilisée comme référence par la DINUM (209,5 g CO<sub>2</sub> / Go / an).</p>
+                <p>Nous avons choisi de retenir les chiffres de l’étude <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" title=" Lien vers la source - Nouvel Onglet" target="_blank">Green Cloud Computing (2021) - PDF, 4.4Mo</a> basée sur les travaux de Umweltbundesamt (l’agence fédérale pour l’environnement d’Allemagne) qui permet une approche rationnelle du sujet, utilisée comme référence par la DINUM (209,5 g CO<sub>2</sub> / Go / an).</p>
               </div>
             </header>
             <div class="section__main">
@@ -690,6 +605,6 @@
         </div>
       </div>
     </footer>
-    <script>var acc = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); } $(document).ready(function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });</script>
+    <script>var acc = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < acc.length; i++) { acc[i].addEventListener("click", function () { this.classList.toggle("active"); var panel = this.previousElementSibling; var expanded = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!expanded)); if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } }); } document.addEventListener('DOMContentLoaded', function () { $('.info').stop().mouseout(function () { $(this).parents('.question').next('.encart').hide('slow'); return false; }); $('.encart').stop().click(function () { $('.encart').hide('fast'); return false; }); $('.info').stop().mouseover(function () { $(this).parents('.question').next('.encart').show('fast'); return false; }); });</script>
   </body>
 </html>

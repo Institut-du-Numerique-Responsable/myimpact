@@ -192,6 +192,20 @@ FAQ_DATA = {
 }
 
 
+def faq_visible(html: str, lang: str) -> bool:
+    """True when every FAQ question of the language is shown in the page body.
+
+    Google requires FAQPage markup to repeat content visible on the page:
+    the schema is only emitted where the questions are actually displayed.
+    """
+    faqs = FAQ_DATA.get(lang)
+    body = re.search(r"<body.*?</body>", html, re.S)
+    if not faqs or not body:
+        return False
+    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", body.group(0))))
+    return all(re.sub(r"\s+", " ", item["q"]) in text for item in faqs)
+
+
 def faq_schema(lang: str, url: str) -> dict:
     """FAQPage schema for AEO: featured snippets, voice search, AI answer engines."""
     faqs = FAQ_DATA.get(lang, FAQ_DATA["en"])
@@ -205,36 +219,6 @@ def faq_schema(lang: str, url: str) -> dict:
                 "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
             }
             for item in faqs
-        ],
-    }
-
-
-def howto_schema(lang: str, url: str) -> dict:
-    """HowTo schema: how to use the calculator, for AEO rich results."""
-    steps = {
-        "en": [
-            ("Declare your equipment", "Select the type, model and lifetime of each device: computer, phone, screen, printer, etc."),
-            ("Enter your online usage", "Video conferencing hours, web browsing, cloud storage, daily emails."),
-            ("Add your business travel", "Plane, train and car distances related to your digital activity."),
-            ("Read your annual result", "MyImpact totals everything in kg CO₂e/year and converts it into everyday equivalents (car km, flights, meals)."),
-        ],
-        "fr": [
-            ("Déclarez vos équipements", "Sélectionnez le type, le modèle et la durée de vie de chaque appareil : ordinateur, téléphone, écran, imprimante, etc."),
-            ("Renseignez vos usages en ligne", "Heures de visioconférence, navigation web, stockage en ligne, emails quotidiens."),
-            ("Ajoutez vos déplacements professionnels", "Distances en avion, train et voiture liées à votre activité numérique."),
-            ("Lisez votre résultat annuel", "MyImpact totalise le tout en kg CO₂e/an et le convertit en équivalents du quotidien (km en voiture, vols, repas)."),
-        ],
-    }
-    # Fallback to English for languages without a dedicated translation yet.
-    use = steps.get(lang, steps["en"])
-    return {
-        "@type": "HowTo",
-        "@id": url + "#howto",
-        "name": "How to calculate your digital carbon footprint with MyImpact" if lang == "en"
-                else "Comment calculer votre empreinte carbone numérique avec MyImpact",
-        "step": [
-            {"@type": "HowToStep", "position": i + 1, "name": name, "text": text}
-            for i, (name, text) in enumerate(use)
         ],
     }
 
@@ -253,7 +237,7 @@ def software_source_schema() -> dict:
 
 
 def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
-    """Full graph for a calculator page: site, application, publisher, page, FAQ, HowTo, source."""
+    """Full graph for a calculator page: site, application, publisher, page, source."""
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -263,7 +247,7 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                 "name": "Institut du Numérique Responsable",
                 "alternateName": ["INR", "Institute for Sustainable IT", "ISIT"],
                 "url": "https://institutnr.org/",
-                "logo": f"{BASE}/img/logo-inr.png",
+                "logo": f"{BASE}/img/inr.png",
                 "sameAs": ["https://isit-europe.org/", "https://isit-be.org/", "https://isit-ch.org/",
                            "https://github.com/Institut-du-Numerique-Responsable"],
             },
@@ -331,8 +315,9 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                 "about": {"@id": f"{BASE}/#app"},
                 "publisher": {"@id": "https://institutnr.org/#organization"},
             },
-            faq_schema(lang, url),
-            howto_schema(lang, url),
+            # Ni FAQPage ni HowTo ici : la FAQ n'est pas affichée sur les pages
+            # calculatrice, et Google exige un balisage qui reprend un contenu
+            # visible. HowTo ne donne plus de résultat enrichi depuis 2023.
             software_source_schema(),
         ],
     }
@@ -479,14 +464,14 @@ def main() -> None:
             html = update_hreflang(html, group)
 
             title = re.search(r"<title>(.*?)</title>", html, re.S)
-            title = re.sub(r"\s+", " ", title.group(1)).strip() if title else "MyImpact"
-            description = meta(html, "description")
+            title = unescape(re.sub(r"\s+", " ", title.group(1)).strip()) if title else "MyImpact"
+            description = unescape(meta(html, "description"))
             url = f"{BASE}{path}"
 
             payload = (jsonld_home(lang, url, title, description) if group_name == "home"
                        else jsonld_secondary(lang, url, title, description, group.get("en", "/"),
                                              about_app=group_name in APP_PAGE_GROUPS,
-                                             with_faq=group_name == "about"))
+                                             with_faq=faq_visible(html, lang)))
             html = update_jsonld(html, payload)
 
             file.write_text(html, encoding="utf-8")

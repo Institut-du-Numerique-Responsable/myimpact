@@ -21,18 +21,36 @@
     it: "/it/gestione-cookie.html"
   };
 
-  tarteaucitron.user.matomoId = 6;
-  tarteaucitron.user.matomoHost = "https://analytic.institutnr.org:8443/";
-  tarteaucitron.user.matomoCustomJSPath = "https://analytic.institutnr.org:8443/matomo.js";
-  // Après consentement seulement : conteneur Matomo Tag Manager INR (événements).
-  tarteaucitron.user.matomoMore = function () {
-    // Matomo Tag Manager INR : événements (lecture, formulaires, boutons clés),
-    // sans page vue ni cookie. Conteneur partagé par les sites INR.
-    var _mtm = window._mtm = window._mtm || [];
-    _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
-    var dm = document, gm = dm.createElement('script'), sm = dm.getElementsByTagName('script')[0];
-    gm.async = true; gm.src = 'https://analytic.institutnr.org:8443/js/container_6cIda3yV.js';
-    sm.parentNode.insertBefore(gm, sm);
+  var matomoHost = "https://analytic.institutnr.org:8443/";
+
+  // Service Matomo INR. Il remplace « matomocloud » de tarteaucitron, dont le
+  // repli (fallback) téléchargeait matomo.js (69 Ko) avant tout consentement
+  // et appelait le conteneur Tag Manager sans accord. Ici, rien ne se charge
+  // tant que le visiteur n'a pas accepté.
+  tarteaucitron.services.matomoinr = {
+    key: "matomoinr",
+    type: "analytic",
+    name: "Matomo (INR)",
+    uri: "https://matomo.org/guide/manage-matomo/privacy/",
+    needConsent: true,
+    cookies: ["_pk_ref", "_pk_cvar", "_pk_id", "_pk_ses", "_pk_hsr", "mtm_consent", "matomo_ignore", "matomo_sessid"],
+    js: function () {
+      var paq = window._paq = window._paq || [];
+      paq.push(["requireConsent"]);
+      paq.push(["setConsentGiven"]);
+      paq.push(["setSiteId", 6]);
+      paq.push(["setTrackerUrl", matomoHost + "matomo.php"]);
+      paq.push(["enableLinkTracking"]);
+      paq.push(["trackPageView"]);
+      tarteaucitron.addScript(matomoHost + "matomo.js", "", "", true, "defer", true);
+
+      // Conteneur Matomo Tag Manager INR : événements (lecture, formulaires,
+      // boutons clés), sans page vue ni cookie. Conteneur partagé par les sites INR.
+      var mtm = window._mtm = window._mtm || [];
+      mtm.push({"mtm.startTime": new Date().getTime(), event: "mtm.Start"});
+      tarteaucitron.addScript(matomoHost + "js/container_6cIda3yV.js", "", "", true, "async", true);
+    },
+    fallback: function () {}
   };
 
   tarteaucitron.init({
@@ -59,5 +77,5 @@
     mandatory: true
   });
 
-  (tarteaucitron.job = tarteaucitron.job || []).push("matomocloud");
+  (tarteaucitron.job = tarteaucitron.job || []).push("matomoinr");
 }());
