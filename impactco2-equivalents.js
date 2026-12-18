@@ -5,14 +5,15 @@
 
   var API_ROOT = "https://impactco2.fr/api/v1/thematiques/ecv/";
 
-  // Current Impact CO₂/ADEME values used when the API is unavailable.
+  // Impact CO₂/ADEME values used when the API is unavailable, copied from
+  // the API on 2026-12-18 (https://impactco2.fr/doc/api).
   window.impactCO2Factors = {
     mealBeef: 4.97,
-    car: 0.14225341222954335,
+    car: 0.22760723514756942,
     planeMedium: 0.184661,
     planeLong: 0.177894,
-    laptop: 192.62004125,
-    smartphone: 80.155343125
+    laptop: 160.431222425,
+    smartphone: 57.3159736
   };
 
   function findValue(data, slug, fallback) {
