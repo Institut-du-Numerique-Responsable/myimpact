@@ -115,7 +115,7 @@ Version 1.3 adds six locations using Ember’s 2025 lifecycle carbon intensity o
 | Email with attachment | 35 gCO₂e/message |
 | Cloud storage | 209.5 gCO₂e/GB/year |
 | Web browsing | 10 gCO₂e/hour |
-| Thermal car | 0.142253 kgCO₂e/km |
+| Thermal car | 0.227607 kgCO₂e/km |
 | Train | 0.00173 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 
@@ -131,16 +131,16 @@ MyImpact retrieves the current comparison and travel factors from the public [Im
 
 The total in `kgCO₂e` is divided by the corresponding API factor to produce each illustrative equivalent. The Paris–New York return-trip comparison uses the long-haul flight factor; the generic flight-distance comparison and business-travel calculation use the medium-haul factor.
 
-MyImpact is a static website and does not expose an API key. Anonymous API requests are supported at the time of this release but may be restricted by Impact CO₂ in the future. [`impactco2-equivalents.js`](impactco2-equivalents.js) therefore embeds the following current fallback values so the calculator remains available if the API cannot be reached:
+MyImpact is a static website and does not expose an API key. Anonymous API requests are supported at the time of this release but may be restricted by Impact CO₂ in the future. [`impactco2-equivalents.js`](impactco2-equivalents.js) therefore embeds the following fallback values, copied from the API on 18 December 2026, so the calculator remains available if the API cannot be reached:
 
 | Equivalent or activity | Fallback factor |
 |---|---:|
 | Meal with beef | 4.97 kgCO₂e/meal |
-| Thermal car | 0.1422534122 kgCO₂e/km |
+| Thermal car | 0.2276072351 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 | Long-haul flight | 0.177894 kgCO₂e/km |
-| Laptop | 192.62004125 kgCO₂e/device |
-| Smartphone | 80.155343125 kgCO₂e/device |
+| Laptop | 160.431222425 kgCO₂e/device |
+| Smartphone | 57.3159736 kgCO₂e/device |
 
 Users can inspect the [Impact CO₂ carbon comparator](https://impactco2.fr/outils/comparateur#simulateur) and the [downloadable equivalent list](https://impactco2.fr/equivalents.csv). These comparisons are illustrative orders of magnitude, not avoided-emission claims.
 

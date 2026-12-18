@@ -66,11 +66,11 @@ async function fallbackCase() {
   const factors = await context.impactCO2Ready;
 
   assert.equal(factors.mealBeef, 4.97);
-  assert.equal(factors.car, 0.14225341222954335);
+  assert.equal(factors.car, 0.22760723514756942);
   assert.equal(factors.planeMedium, 0.184661);
   assert.equal(factors.planeLong, 0.177894);
-  assert.equal(factors.laptop, 192.62004125);
-  assert.equal(factors.smartphone, 80.155343125);
+  assert.equal(factors.laptop, 160.431222425);
+  assert.equal(factors.smartphone, 57.3159736);
 }
 
 Promise.all([successCase(), fallbackCase()])

@@ -57,8 +57,8 @@ equipment = ROOT.join("equipment-additions.js").read
   assert(equipment.include?(factor), "facteur manquant pour #{label}")
 end
 assert(equipment.scan(/^[ ]{4}(?:en|fr|nl|de|es|it): \{$/).length == 6, "six traductions d’équipements attendues")
-assert(equipment.include?('"production": 182.3'), "ordinateur portable générique récent absent")
-assert(equipment.include?('"production": 79.27'), "smartphone générique récent absent")
+assert(equipment.include?('"production": 151.201'), "ordinateur portable générique récent absent")
+assert(equipment.include?('"production": 55.401'), "smartphone générique récent absent")
 assert(equipment.include?("including MacBook"), "repère MacBook récent absent")
 assert(equipment.include?("including iPhone"), "repère iPhone récent absent")
 [

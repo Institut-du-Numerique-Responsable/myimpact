@@ -102,7 +102,7 @@ Les émissions liées aux déplacements professionnels sont calculées par kilom
 
 Mode de transport Valeur utilisée (kg CO₂ éq. / km) 
 
-Voiture (moyenne) 0,142253 kg CO₂ éq. / km 
+Voiture (moyenne) 0,227607 kg CO₂ éq. / km 
 Train 0,00173 kg CO₂ éq. / km 
 Avion (court/moyen courrier) 0,184661 kg CO₂ éq. / km 
 Vélo / Marche 0 kg CO₂ éq. / km 
@@ -259,7 +259,7 @@ Business travel emissions are calculated per kilometre travelled, based on ADEME
 
 Mode of transport Value used (kg CO₂ eq. / km) 
 
-Car (average) 0.142253 kg CO₂ eq. / km 
+Car (average) 0.227607 kg CO₂ eq. / km 
 Train 0.00173 kg CO₂ eq. / km 
 Plane (short/medium haul) 0.184661 kg CO₂ eq. / km 
 Bike / Walking 0 kg CO₂ eq. / km 

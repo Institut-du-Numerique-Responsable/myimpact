@@ -93,19 +93,22 @@
   var text = labels[language] || labels.en;
 
   // Impact CO₂ detailed ECV data (ADEME): generic current categories.
+  // impactco2-equivalents.js replaces these values with the API response;
+  // they apply when the API is unavailable (API values of 2026-12-18,
+  // usage = usage.peryear / 0.052, the French electricity mix).
   // The labels mention MacBook and iPhone only as familiar examples of each
   // category; these are not Apple model-specific product declarations.
   var recentLaptop = {
     "name": text.recentLaptop,
-    "production": 182.3,
-    "usage": 28.9616971154,
+    "production": 151.201,
+    "usage": 27.0162400962,
     "source": "Impact CO₂ API / ADEME — ordinateurportable, detail=1",
     "scope": "generic-category"
   };
   var recentSmartphone = {
     "name": text.recentSmartphone,
-    "production": 79.27,
-    "usage": 4.917,
+    "production": 55.401,
+    "usage": 8.07672,
     "source": "Impact CO₂ API / ADEME — smartphone, detail=1",
     "scope": "generic-category"
   };
