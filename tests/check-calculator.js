@@ -134,6 +134,8 @@ function choose(type, prefix) {
   near("impact_plane_annuel", 184.66);
   near("total_impact", 58.74 + 255.65 + 2.93 + 184.66);
 
+  assert.equal(read("total_bar"), read("total_impact"));
+
   // Une saisie négative ne réduit pas le total.
   set("deplacement_car", "-1000");
   near("impact_car_annuel", 0);
