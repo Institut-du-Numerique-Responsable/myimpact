@@ -97,6 +97,17 @@ document.addEventListener("DOMContentLoaded", function () {
     return value.toFixed(value > 0 && value < 10 ? 1 : 0);
   }
 
+  // Équivalent affiché à côté du total, sur le principe de l'étiquette Impact CO₂
+  // de l'ADEME. L'iframe officielle recevrait le total saisi : le calcul reste ici.
+  var equivalents = ["car_km", "beef_meal", "plane_km", "laptop", "smartphone"];
+  var shownEquivalent = 0;
+
+  function updateEquivalent() {
+    var value = byId("impact_eq_" + equivalents[shownEquivalent]);
+    setText("total_equivalent_text", value.textContent + " " + value.nextElementSibling.firstChild.textContent.trim());
+    byId("total_equivalent").hidden = !(readNumber("total_impact") > 0);
+  }
+
   function updateTotals() {
     var devices = 0;
     document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
@@ -131,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("impact_eq_ar_paris_nyc", (total / factors.planeLong / 5800 / 2).toFixed(1));
     setText("impact_eq_laptop", countOf(total / factors.laptop));
     setText("impact_eq_smartphone", countOf(total / factors.smartphone));
+    updateEquivalent();
   }
 
   function updateCountry() {
@@ -342,6 +354,10 @@ document.addEventListener("DOMContentLoaded", function () {
   byId("deplacement_train").addEventListener("change", travelUpdater("train", function () { return CO2kmtrain; }));
   byId("deplacement_car").addEventListener("change", travelUpdater("car", function () { return CO2kmvoiture; }));
   document.querySelector(".add-device").addEventListener("click", addDevice);
+  byId("next_equivalent").addEventListener("click", function () {
+    shownEquivalent = (shownEquivalent + 1) % equivalents.length;
+    updateEquivalent();
+  });
 
   ["storage_google", "deplacement_plane", "deplacement_train", "deplacement_car"].forEach(function (id) {
     fireChange(byId(id));
