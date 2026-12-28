@@ -249,7 +249,7 @@ myimpact/
 ## Moteurs de recherche et moteurs de réponse
 
 Les liens `hreflang`, les données structurées, `sitemap.xml` et `llms-full.txt` sont
-**générés** pour les 25 pages et les six langues :
+**générés** pour les 27 pages et les six langues :
 
 ```bash
 python3 tools/build-seo.py
