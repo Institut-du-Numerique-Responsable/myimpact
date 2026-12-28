@@ -201,12 +201,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228f" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228g" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices-en.js?v=20261218c" defer></script>
     <script src="ai-models.js?v=20261228a" defer></script>
-    <script src="calculator.js?v=20261228f" defer></script>
+    <script src="calculator.js?v=20261228g" defer></script>
     <script src="equipment-additions.js?v=20261228b" defer></script>
     <script src="electricity-mixes.js?v=20261228f" defer></script>
      
@@ -525,6 +525,11 @@
               </div>
             </div>
           </section>
+          <aside class="summary" id="breakdown_block" aria-labelledby="breakdown_title">
+            <h2 class="summary__title" id="breakdown_title">Breakdown by category</h2>
+            <p id="breakdown_empty">Fill in a section to see the breakdown.</p>
+            <ol class="breakdown" id="breakdown"></ol>
+          </aside>
         </div>
       </div>
       <div class="total-bar">
@@ -599,11 +604,7 @@
                 </div>
               </div>
             </div>
-            <div class="results__grid__item -width-100" id="breakdown_block" hidden>
-              <h3 class="breakdown__title">Breakdown by category</h3>
-              <ol class="breakdown" id="breakdown"></ol>
-            </div>
-            <div class="results__grid__item -width-100">
+            <div class="results__grid__item -width-100" id="equivalents_block" hidden>
               <div class="results__equivalents">
                 <div class="results__equivalents__item">
                   <h3 class="results__equivalents__title">What can I compare my total impact to?*</h3>

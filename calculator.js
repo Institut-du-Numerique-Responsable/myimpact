@@ -141,7 +141,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateBreakdown(parts, total) {
     var list = byId("breakdown");
     if (!list) return;
-    byId("breakdown_block").hidden = !(total > 0);
+    byId("breakdown_empty").hidden = total > 0;
+    byId("equivalents_block").hidden = !(total > 0);
     list.textContent = "";
     Object.keys(parts).filter(function (id) {
       return parts[id] > 0;
@@ -156,11 +157,15 @@ document.addEventListener("DOMContentLoaded", function () {
       bar.className = "breakdown__bar";
       bar.style.setProperty("--share", String(parts[id] / total));
       value.textContent = parts[id].toLocaleString(lang, { maximumFractionDigits: parts[id] >= 100 ? 0 : 1 }) +
-        " kg CO₂e · " + (parts[id] / total).toLocaleString(lang, { style: "percent" });
+        " kg · " + (parts[id] / total).toLocaleString(lang, { style: "percent" });
       row.appendChild(name);
       row.appendChild(bar);
       row.appendChild(value);
       list.appendChild(row);
+    });
+    // Une rubrique sans résultat masque ses cases à zéro.
+    Object.keys(parts).forEach(function (id) {
+      byId(id).classList.toggle("is-empty", !(parts[id] > 0));
     });
   }
 
