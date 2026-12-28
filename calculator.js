@@ -171,6 +171,45 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Économies annuelles calculées sur la saisie ; les trois plus fortes s'affichent.
+  function updateLevers() {
+    var list = byId("levers");
+    if (!list) return;
+    var aiUse = function (model) {
+      return ["chat", "report", "code"].reduce(function (sum, task) {
+        return sum + positiveNumber(byId("ai_" + task).value) * (model[task][0] + model[task][1]) / 2;
+      }, 0) * 5 * numWeeks / 1000;
+    };
+    var lifetime = 0;
+    document.querySelectorAll(".groupe[data-device-id]").forEach(function (group) {
+      var years = Number(group.querySelector('[data-device-field="lifetime"]').value);
+      lifetime += readNumber("device_production_" + group.dataset.deviceId) * (1 / years - 1 / (years + 2));
+    });
+    var savings = {
+      lifetime: lifetime,
+      camera: byId("visio_camera").value === "on" ? readNumber("impact_visio_annuel") * (1 - 1 / 2.6) : 0,
+      ai: readNumber("impact_ai_annuel") - Math.min.apply(null, aiModels.map(aiUse)),
+      // Hypothèse : un e-mail avec lien pèse autant qu'un e-mail sans pièce jointe.
+      attachments: readNumber("impact_emails_with_attachments_annuel") * (1 - 4 / 35),
+      hosting: positiveNumber(byId("storage_google").value) * STORAGE[1].kwh *
+        (storageMixes[byId("storage_region").value] - storageMixes.fr),
+      train: positiveNumber(byId("deplacement_car").value) * (CO2kmvoiture - CO2kmtrain)
+    };
+    var shown = Object.keys(savings).filter(function (key) {
+      return savings[key] >= 1;
+    }).sort(function (a, b) {
+      return savings[b] - savings[a];
+    }).slice(0, 3);
+    Object.keys(savings).forEach(function (key) {
+      byId("lever_" + key).hidden = shown.indexOf(key) < 0;
+    });
+    shown.forEach(function (key) {
+      byId("lever_" + key + "_value").textContent = "−" + savings[key].toLocaleString(lang, { maximumFractionDigits: 0 }) + " kg";
+      list.appendChild(byId("lever_" + key));
+    });
+    byId("levers_block").hidden = shown.length === 0;
+  }
+
   function updateTotals() {
     var devices = 0;
     document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
@@ -193,6 +232,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTotal("total_impact_deplacement", travel);
     setTotal("total_impact", total);
     setTotal("total_bar", total);
+    updateLevers();
     // 8,3 t : empreinte moyenne d'un habitant en France en 2025 (SDES, Insee) ;
     // 2 t : cible 2050.
     updatePie("p_carbon_footprint_per_resident", total / 1000 / 8.3 * 100);

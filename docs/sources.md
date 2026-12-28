@@ -164,3 +164,18 @@ Les 96 liens externes du dépôt répondent. Aucun ne renvoie d'erreur 404, hors
 3. Relire la page du SDES sur l'empreinte carbone, publiée chaque automne.
 4. Vérifier la dernière version d'EcoLogits sur PyPI, puis suivre `docs/maintenance.md`.
 5. Mettre à jour la date et les statuts de ce fichier.
+
+## Leviers « Ce que je peux réduire »
+
+La colonne de droite affiche les trois plus fortes économies annuelles, à partir de 1 kg. `updateLevers` dans `calculator.js` les calcule sur la saisie, avec les facteurs du registre.
+
+| Levier | Calcul | Hypothèse |
+|---|---|---|
+| Garder les équipements 2 ans de plus | Fabrication ÷ durée, moins fabrication ÷ (durée + 2) | L'usage annuel ne change pas |
+| Couper la caméra | Visio × (1 − 1 ÷ 2,6) | Toutes les heures passent en audio seul |
+| Modèle d'IA le plus sobre | Résultat actuel moins le plus bas de la liste | Même nombre de tâches, sans juger la qualité des réponses |
+| Lien à la place d'une pièce jointe | E-mails avec pièce jointe × (1 − 4 ÷ 35) | Le stockage du fichier partagé n'est pas compté. Les valeurs 4 g et 35 g restent sans source confirmée |
+| Héberger en France | Go × 0,122 kWh × écart entre les deux mix | Même service de stockage |
+| Train à la place de la voiture | Km × (voiture − train) | Tous les trajets existent en train |
+
+Les économies ne s'additionnent pas toujours : chacune se lit seule.

@@ -151,6 +151,10 @@ function choose(type, prefix) {
 
   set("deplacement_car", "1000");
   near("impact_car_annuel", 255.65);
+  // Levier : la voiture remplacée par le train, 1000 km × (0,25565 − 0,00293).
+  assert.equal(byId("lever_train").hidden, false);
+  assert.equal(byId("lever_train_value").textContent, "−253 kg");
+  assert.equal(byId("levers_block").hidden, false);
   set("deplacement_train", "1000");
   near("impact_train_annuel", 2.93);
   // Répartition : quatre rubriques non nulles (web, cloud, e-mails, déplacements).

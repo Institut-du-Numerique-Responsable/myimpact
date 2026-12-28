@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228m" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228n" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228m" defer></script>
+    <script src="../calculator.js?v=20261228n" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -456,6 +456,18 @@
             <h2 class="summary__title" id="breakdown_title">Reparto por categoría</h2>
             <p id="breakdown_empty">Rellene una categoría para ver el reparto.</p>
             <ol class="breakdown" id="breakdown"></ol>
+            <div id="levers_block" hidden>
+              <h2 class="summary__title">Lo que puedo reducir</h2>
+              <ol class="levers" id="levers">
+                <li id="lever_lifetime" hidden><span>Conservar mis equipos 2 años más</span><strong id="lever_lifetime_value"></strong></li>
+                <li id="lever_camera" hidden><span>Apagar la cámara en las videollamadas</span><strong id="lever_camera_value"></strong></li>
+                <li id="lever_ai" hidden><span>Usar el modelo de IA más sobrio de la lista</span><strong id="lever_ai_value"></strong></li>
+                <li id="lever_attachments" hidden><span>Enviar un enlace en lugar de un adjunto</span><strong id="lever_attachments_value"></strong></li>
+                <li id="lever_hosting" hidden><span>Alojar mis datos en Francia</span><strong id="lever_hosting_value"></strong></li>
+                <li id="lever_train" hidden><span>Tomar el tren en lugar del coche</span><strong id="lever_train_value"></strong></li>
+              </ol>
+              <p>Ahorro anual, calculado a partir de sus datos.</p>
+            </div>
           </aside>
         </div>
       </div>
