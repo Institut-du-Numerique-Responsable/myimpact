@@ -62,6 +62,19 @@ The calculator covers seven areas:
 
 The result is an estimate, not a product-level life-cycle assessment. Hardware declarations, electricity mixes, lifetimes and usage patterns all carry uncertainty.
 
+## Reading the interface
+
+<img src="img/myimpact-interface-mobile-fr.png" alt="MyImpact on a phone, in French: field of dots and category list at the top, total fixed at the bottom of the screen" width="260" align="right">
+
+- **Field of dots.** It holds 200 dots. One dot is 10 kg CO₂e and the line marks 2 tonnes a year, the 2050 target per person. When the total overflows, a dot becomes 50 then 100 kg and the line moves down. Above 20 tonnes the field stays full; the total in figures remains exact.
+- **Colours.** Each category keeps the same colour in its heading, the category list and the field. Hovering over a category in the list isolates its dots.
+- **Category list.** It shows the kg and share of each category, and each row links to its inputs.
+- **Inputs.** The − and + buttons adjust each number. On a keyboard, the up and down arrows change the value by one.
+- **What I can reduce.** The three largest yearly savings, calculated from the inputs.
+- **Screens.** From 1000 px wide, the results stay visible to the right of the form. Below that, the total stays at the bottom of the screen.
+
+<br clear="right">
+
 ## Equipment model
 
 For each device, MyImpact stores:

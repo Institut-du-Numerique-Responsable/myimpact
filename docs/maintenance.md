@@ -98,6 +98,28 @@ six pages d'accueil. Le test compare ces tableaux au fichier.
    pages « Sources & détails » ;
 5. déployer, vérifier, soumettre à IndexNow.
 
+## Interface
+
+`stylesheet-inr.css` n'emploie que deux formes : le point, pour une quantité de
+CO₂e ou une rubrique, et l'aplat droit pour le reste. Ni coins arrondis, ni
+liseré de couleur, ni dégradé décoratif.
+
+Ajouter une rubrique demande cinq gestes :
+
+1. une `<section>` dans les six pages d'accueil ;
+2. sa ligne `class="part"` dans le sommaire, avec `part_<id>` et `share_<id>` ;
+3. sa valeur dans `parts`, fonction `updateTotals` de `calculator.js` ;
+4. sa couleur et son pictogramme dans la feuille de style (variable, titre,
+   point, ligne du sommaire, survol) ;
+5. la liste des rubriques de `tests/check-static.rb`.
+
+La couleur doit garder un contraste d'au moins 3:1 sur le blanc et sur le fond
+du panneau (`--wash`).
+
+Après un changement visible, refaire les deux captures en français :
+`img/myimpact-interface-fr.png` (1344 × 1153, aussi utilisée comme image de
+partage) et `img/myimpact-interface-mobile-fr.png` (390 × 844).
+
 ## security.txt
 
 `.well-known/security.txt` (RFC 9116) indique où signaler une vulnérabilité.

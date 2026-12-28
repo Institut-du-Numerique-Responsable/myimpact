@@ -62,6 +62,19 @@ La calculatrice couvre sept domaines :
 
 Le résultat est une estimation, et non une analyse du cycle de vie à l'échelle d'un produit. Les déclarations sur le matériel, les mix électriques, les durées de vie et les habitudes d'usage comportent tous une part d'incertitude.
 
+## Lire l'interface
+
+<img src="img/myimpact-interface-mobile-fr.png" alt="MyImpact sur téléphone : le champ de points et le sommaire en haut, le total collé en bas de l'écran" width="260" align="right">
+
+- **Champ de points.** Il compte 200 points. Un point vaut 10 kg CO₂e et le trait marque 2 tonnes par an, l'objectif 2050 par personne. Quand le total déborde, un point vaut 50 puis 100 kg et le trait descend. Au-delà de 20 tonnes le champ reste plein ; le total chiffré reste exact.
+- **Couleurs.** Chaque rubrique garde la même couleur dans son titre, le sommaire et le champ. Le survol d'une rubrique du sommaire isole ses points.
+- **Sommaire.** Il affiche les kg et la part de chaque rubrique, et chaque ligne mène à la saisie.
+- **Saisie.** Les boutons − et + ajustent chaque nombre. Au clavier, les flèches haut et bas changent la valeur d'une unité.
+- **Ce que je peux réduire.** Les trois économies annuelles les plus fortes, calculées sur la saisie.
+- **Écrans.** À partir de 1000 px, le bilan reste visible à droite du formulaire. En dessous, le total reste collé en bas.
+
+<br clear="right">
+
 ## Modèle de calcul des équipements
 
 Pour chaque appareil, MyImpact enregistre :
