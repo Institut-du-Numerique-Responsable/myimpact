@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228m" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228m" defer></script>
+    <script src="../calculator.js?v=20261228p" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -332,12 +332,12 @@
             </header>
             <div class="section__main">
               <div class="input_part">
+                <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
+                  <legend class="question">Mis herramientas de videollamada</legend>
+                  <p id="visio_tool_help">Marque una o varias: las horas se reparten por igual. Sin selección, se aplica la mediana de las doce herramientas.</p>
+                </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
-                    <div>
-                      <label for="visio_tool" class="question">Herramienta de videollamada</label>
-                      <div class="answer"><select id="visio_tool"><option value="placeholder">Varias herramientas</option></select></div>
-                    </div>
                     <div class="visio-hours-wrapper">
                       <label for="visio_hours" class="question">Horas de videollamada por semana</label>
                       <div class="answer"><input type="number" id="visio_hours" min="0"></div>
@@ -365,14 +365,17 @@
             <header class="section__header">
               <h2 class="section__title">IA generativa</h2>
               <div class="section__intro">
-                <p>Una respuesta larga pesa más que una corta, y un modelo grande más que uno pequeño. Elija el asistente que más utiliza e indique su uso medio por día laborable.</p>
+                <p>Una respuesta larga pesa más que una corta, y un modelo grande más que uno pequeño. Marque los asistentes que utiliza e indique su uso medio por día laborable.</p>
                 <details class="more"><summary>Más información<span class="sr-only"> – IA generativa</span></summary><p>Las estimaciones proceden de <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Nueva pestaña">EcoLogits</a> y utilizan el mix eléctrico de los centros de datos del proveedor, independientemente de dónde se encuentre usted. El entrenamiento de los modelos y la red están excluidos. Para los modelos propietarios, EcoLogits estima el tamaño, de ahí el intervalo.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="ai_model">Asistente de IA más utilizado</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Elegir...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Elija un modelo para contar estos usos.</p></div>
+                <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
+                  <legend class="question">Mis asistentes de IA</legend>
+                  <p id="ai_model_help">Marque uno o varios: los usos se reparten por igual. El intervalo cubre cualquier otro reparto.</p>
+                </fieldset>
+                <p class="field-hint" id="ai_model_hint" role="status" hidden>Elija un modelo para contar estos usos.</p>
                 <label class="question" for="ai_chat">Conversaciones cortas al día (unos 400 tokens generados)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Informes de 5 páginas al día (unos 5.000 tokens)</label>
@@ -456,6 +459,18 @@
             <h2 class="summary__title" id="breakdown_title">Reparto por categoría</h2>
             <p id="breakdown_empty">Rellene una categoría para ver el reparto.</p>
             <ol class="breakdown" id="breakdown"></ol>
+            <div id="levers_block" hidden>
+              <h2 class="summary__title">Lo que puedo reducir</h2>
+              <ol class="levers" id="levers">
+                <li id="lever_lifetime" hidden><span>Conservar mis equipos 2 años más</span><strong id="lever_lifetime_value"></strong></li>
+                <li id="lever_camera" hidden><span>Apagar la cámara en las videollamadas</span><strong id="lever_camera_value"></strong></li>
+                <li id="lever_ai" hidden><span>Usar el modelo de IA más sobrio de la lista</span><strong id="lever_ai_value"></strong></li>
+                <li id="lever_attachments" hidden><span>Enviar un enlace en lugar de un adjunto</span><strong id="lever_attachments_value"></strong></li>
+                <li id="lever_hosting" hidden><span>Alojar mis datos en Francia</span><strong id="lever_hosting_value"></strong></li>
+                <li id="lever_train" hidden><span>Tomar el tren en lugar del coche</span><strong id="lever_train_value"></strong></li>
+              </ol>
+              <p>Ahorro anual, calculado a partir de sus datos.</p>
+            </div>
           </aside>
         </div>
       </div>

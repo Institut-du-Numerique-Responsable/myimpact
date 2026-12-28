@@ -118,7 +118,8 @@ calculator_pages.each do |relative|
   assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
   assert(content.include?(%(id="ai_model_hint" role="status" hidden)), "avertissement ai_model absent de #{relative}")
   assert(!content.match?(/visio_tool_hint|impact_visio_weekly|_quotidien"/), "ancien avertissement visio ou case hebdo, quotidien dans #{relative}")
-  %w[ai_model ai_chat ai_report ai_code].each do |id|
+  %w[visio_tool ai_model].each { |id| assert(content.match?(/<fieldset class="tools" id="#{id}"[^>]*>\s*<legend class="question">[^<]+<\/legend>/), "choix multiple #{id} absent ou sans légende dans #{relative}") }
+  %w[ai_chat ai_report ai_code].each do |id|
     assert(content.include?(%(for="#{id}")) && content.include?(%(id="#{id}")), "champ #{id} absent ou sans étiquette dans #{relative}")
   end
 end
@@ -262,6 +263,7 @@ calculator_pages.each do |relative|
   assert(content.include?('id="breakdown"') && content.include?('id="breakdown_block"'), "répartition par poste absente de #{relative}")
   assert(content[/<select id="storage_region".*?<\/select>/m].to_s.scan(/value="(\w+)"/).flatten == %w[fr ie us], "lieux d'hébergement du stockage absents de #{relative}")
   assert(content.include?('id="storage_min"') && content.include?('id="storage_max"'), "fourchette du stockage absente de #{relative}")
+  %w[lifetime camera ai attachments hosting train].each { |key| assert(content.include?(%(id="lever_#{key}" hidden)) && content.include?(%(id="lever_#{key}_value")), "levier #{key} absent de #{relative}") }
   # Total visible pendant la saisie, et chaque résultat nommé.
   assert(content.include?('id="total_bar"') && content.include?("data-remove-label="), "barre de total ou retrait d'équipement absent de #{relative}")
   assert(content.scan(/data-label="[^"]+"/).length == 8, "résultat sans intitulé dans #{relative}")

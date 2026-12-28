@@ -5,12 +5,12 @@
     <meta name="description" content="Messen Sie den CO2-Fußabdruck beruflicher digitaler Geräte und Nutzungen mit MyImpact, dem kostenlosen Rechner des europäischen INR- und ISIT-Netzwerks." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228m" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228m" defer></script>
+    <script src="../calculator.js?v=20261228p" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -330,12 +330,12 @@
             </header>
             <div class="section__main">
               <div class="input_part">
+                <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
+                  <legend class="question">Meine Videokonferenz-Tools</legend>
+                  <p id="visio_tool_help">Eines oder mehrere ankreuzen: Die Stunden werden gleichmäßig verteilt. Ohne Auswahl gilt der Median der zwölf Tools.</p>
+                </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
-                    <div>
-                      <label for="visio_tool" class="question">Videokonferenz-Tool</label>
-                      <div class="answer"><select id="visio_tool"><option value="placeholder">Mehrere Tools</option></select></div>
-                    </div>
                     <div class="visio-hours-wrapper">
                       <label for="visio_hours" class="question">Stunden Videokonferenz pro Woche</label>
                       <div class="answer"><input type="number" id="visio_hours" min="0"></div>
@@ -363,14 +363,17 @@
             <header class="section__header">
               <h2 class="section__title">Generative KI</h2>
               <div class="section__intro">
-                <p>Eine lange Antwort hat einen größeren Fußabdruck als eine kurze, ein großes Modell einen größeren als ein kleines. Wählen Sie den Assistenten, den Sie am häufigsten nutzen, und geben Sie Ihre durchschnittliche Nutzung pro Arbeitstag an.</p>
+                <p>Eine lange Antwort hat einen größeren Fußabdruck als eine kurze, ein großes Modell einen größeren als ein kleines. Kreuzen Sie die Assistenten an, die Sie nutzen, und geben Sie Ihre durchschnittliche Nutzung pro Arbeitstag an.</p>
                 <details class="more"><summary>Mehr erfahren<span class="sr-only"> – Generative KI</span></summary><p>Die Schätzungen stammen von <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Neuer Tab">EcoLogits</a> und verwenden den Strommix der Rechenzentren des Anbieters, unabhängig von Ihrem Standort. Das Training der Modelle und das Netzwerk sind nicht enthalten. Bei proprietären Modellen schätzt EcoLogits die Größe, daher die Spanne.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="ai_model">Meistgenutzter KI-Assistent</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Auswählen...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Wählen Sie ein Modell, um diese Nutzungen zu zählen.</p></div>
+                <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
+                  <legend class="question">Meine KI-Assistenten</legend>
+                  <p id="ai_model_help">Einen oder mehrere ankreuzen: Die Nutzungen werden gleichmäßig verteilt. Die Spanne deckt jede andere Verteilung ab.</p>
+                </fieldset>
+                <p class="field-hint" id="ai_model_hint" role="status" hidden>Wählen Sie ein Modell, um diese Nutzungen zu zählen.</p>
                 <label class="question" for="ai_chat">Kurze Unterhaltungen pro Tag (etwa 400 generierte Tokens)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Fünfseitige Berichte pro Tag (etwa 5.000 Tokens)</label>
@@ -454,6 +457,18 @@
             <h2 class="summary__title" id="breakdown_title">Aufteilung nach Bereich</h2>
             <p id="breakdown_empty">Füllen Sie einen Bereich aus, um die Aufteilung zu sehen.</p>
             <ol class="breakdown" id="breakdown"></ol>
+            <div id="levers_block" hidden>
+              <h2 class="summary__title">Was ich reduzieren kann</h2>
+              <ol class="levers" id="levers">
+                <li id="lever_lifetime" hidden><span>Meine Geräte 2 Jahre länger nutzen</span><strong id="lever_lifetime_value"></strong></li>
+                <li id="lever_camera" hidden><span>Kamera in Videokonferenzen ausschalten</span><strong id="lever_camera_value"></strong></li>
+                <li id="lever_ai" hidden><span>Das sparsamste KI-Modell der Liste nutzen</span><strong id="lever_ai_value"></strong></li>
+                <li id="lever_attachments" hidden><span>Einen Link statt eines Anhangs senden</span><strong id="lever_attachments_value"></strong></li>
+                <li id="lever_hosting" hidden><span>Meine Daten in Frankreich hosten</span><strong id="lever_hosting_value"></strong></li>
+                <li id="lever_train" hidden><span>Zug statt Auto nehmen</span><strong id="lever_train_value"></strong></li>
+              </ol>
+              <p>Einsparung pro Jahr, berechnet aus Ihren Angaben.</p>
+            </div>
           </aside>
         </div>
       </div>

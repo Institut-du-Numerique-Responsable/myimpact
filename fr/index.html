@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228m" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228m" defer></script>
+    <script src="../calculator.js?v=20261228p" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -348,16 +348,12 @@
             </header>
             <div class="section__main">
               <div class="input_part">
+                <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
+                  <legend class="question">Mes outils de visio</legend>
+                  <p id="visio_tool_help">Cochez-en un ou plusieurs : les heures se répartissent à parts égales. Sans choix, la médiane des douze outils s'applique.</p>
+                </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
-                    <div>
-                      <label class="question" for="visio_tool">Outil de visio</label>
-                      <div class="answer">
-                        <select id="visio_tool">
-                          <option value="placeholder">Plusieurs outils</option>
-                        </select>
-                      </div>
-                    </div>
                     <div class="visio-hours-wrapper">
                       <label class="question" for="visio_hours">Heures de visio par semaine</label>
                       <div class="answer">
@@ -393,14 +389,17 @@
             <header class="section__header">
               <h2 class="section__title">IA générative</h2>
               <div class="section__intro">
-                <p>Une réponse longue pèse plus qu’une réponse courte, et un grand modèle plus qu’un petit. Choisissez l’assistant que vous utilisez le plus, puis indiquez votre usage moyen par jour travaillé.</p>
+                <p>Une réponse longue pèse plus qu’une réponse courte, et un grand modèle plus qu’un petit. Cochez les assistants que vous utilisez, puis indiquez votre usage moyen par jour travaillé.</p>
                 <details class="more"><summary>En savoir plus<span class="sr-only"> – IA générative</span></summary><p>Les estimations viennent d’<a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Nouvel onglet">EcoLogits</a> et utilisent le mix électrique des centres de données du fournisseur, quelle que soit votre localisation. L’entraînement des modèles et le réseau sont exclus. Pour les modèles propriétaires, EcoLogits estime la taille, d’où la fourchette.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="ai_model">Assistant IA le plus utilisé</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Choisissez...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Choisissez un modèle pour compter ces usages.</p></div>
+                <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
+                  <legend class="question">Mes assistants IA</legend>
+                  <p id="ai_model_help">Cochez-en un ou plusieurs : les usages se répartissent à parts égales. La fourchette couvre toute autre répartition.</p>
+                </fieldset>
+                <p class="field-hint" id="ai_model_hint" role="status" hidden>Choisissez un modèle pour compter ces usages.</p>
                 <label class="question" for="ai_chat">Conversations courtes par jour (environ 400 tokens générés)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Rapports de 5 pages par jour (environ 5 000 tokens)</label>
@@ -511,6 +510,18 @@
             <h2 class="summary__title" id="breakdown_title">Répartition par poste</h2>
             <p id="breakdown_empty">Renseignez une rubrique pour voir la répartition.</p>
             <ol class="breakdown" id="breakdown"></ol>
+            <div id="levers_block" hidden>
+              <h2 class="summary__title">Ce que je peux réduire</h2>
+              <ol class="levers" id="levers">
+                <li id="lever_lifetime" hidden><span>Garder mes équipements 2 ans de plus</span><strong id="lever_lifetime_value"></strong></li>
+                <li id="lever_camera" hidden><span>Couper la caméra en visio</span><strong id="lever_camera_value"></strong></li>
+                <li id="lever_ai" hidden><span>Passer au modèle d'IA le plus sobre de la liste</span><strong id="lever_ai_value"></strong></li>
+                <li id="lever_attachments" hidden><span>Envoyer un lien plutôt qu'une pièce jointe</span><strong id="lever_attachments_value"></strong></li>
+                <li id="lever_hosting" hidden><span>Héberger mes données en France</span><strong id="lever_hosting_value"></strong></li>
+                <li id="lever_train" hidden><span>Prendre le train plutôt que la voiture</span><strong id="lever_train_value"></strong></li>
+              </ol>
+              <p>Économie par an, calculée sur votre saisie.</p>
+            </div>
           </aside>
         </div>
       </div>

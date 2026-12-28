@@ -151,3 +151,20 @@ select{padding-right:4.5rem;text-overflow:ellipsis}
 .qThree{flex:0 0 9rem;padding-left:1.5rem}
 #device .groupe__inner{flex-wrap:wrap}
 #device .qOne{flex:1 0 100%;padding-right:0;padding-bottom:1.2rem}
+/* Leviers chiffrés (2026-12-28) */
+#levers_block{margin-top:2rem}
+.levers{list-style:none;margin:0;padding:0}
+.levers li{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:baseline;padding:.7rem 0;font-size:1.4rem}
+.levers li[hidden]{display:none}
+.levers strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Outils de visio : choix multiple (2026-12-28) */
+.tools{grid-column:1/-1;border:0;margin:0 0 1.2rem;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:.8rem;max-width:none}
+#visio_tool{min-width:0}
+.tools legend{padding:0 0 .6rem}
+.tools p{flex:0 0 100%;margin:0 0 .4rem;font-size:1.4rem;color:#3f5360}
+.tools label{display:inline-flex;align-items:center;gap:.8rem;min-height:4rem;padding:0 1.2rem;background:#f5f8fb;border-radius:.5rem;font-size:1.5rem;cursor:pointer}
+.tools label:has(:checked){background:#dae5f0;color:#194f6e;font-weight:600}
+.tools input:not([type=radio]){-webkit-appearance:auto;-moz-appearance:auto;appearance:auto;width:1.8rem;height:1.8rem;margin:0;padding:0;accent-color:#194f6e}
+.tools+.field-hint{grid-column:1/-1;margin:0}
+.section__title{overflow-wrap:anywhere}
+@media only screen and (max-width:600px){#device .qThree{padding-left:0}}

@@ -98,10 +98,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function fillTools(select, tools) {
+  function fillTools(group, tools) {
     tools.forEach(function (tool) {
-      select.appendChild(new Option(tool.name, tool.key));
+      var label = document.createElement("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = tool.key;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(tool.name));
+      group.appendChild(label);
     });
+  }
+
+  function checkedTools(id, tools) {
+    var keys = Array.from(document.querySelectorAll("#" + id + " input:checked"), function (box) { return box.value; });
+    return tools.filter(function (tool) { return keys.indexOf(tool.key) >= 0; });
   }
 
   // Une quantité saisie sans outil choisi compte pour zéro : le dire.
@@ -171,6 +182,45 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Économies annuelles calculées sur la saisie ; les trois plus fortes s'affichent.
+  function updateLevers() {
+    var list = byId("levers");
+    if (!list) return;
+    var aiUse = function (model) {
+      return ["chat", "report", "code"].reduce(function (sum, task) {
+        return sum + positiveNumber(byId("ai_" + task).value) * (model[task][0] + model[task][1]) / 2;
+      }, 0) * 5 * numWeeks / 1000;
+    };
+    var lifetime = 0;
+    document.querySelectorAll(".groupe[data-device-id]").forEach(function (group) {
+      var years = Number(group.querySelector('[data-device-field="lifetime"]').value);
+      lifetime += readNumber("device_production_" + group.dataset.deviceId) * (1 / years - 1 / (years + 2));
+    });
+    var savings = {
+      lifetime: lifetime,
+      camera: byId("visio_camera").value === "on" ? readNumber("impact_visio_annuel") * (1 - 1 / 2.6) : 0,
+      ai: readNumber("impact_ai_annuel") - Math.min.apply(null, aiModels.map(aiUse)),
+      // Hypothèse : un e-mail avec lien pèse autant qu'un e-mail sans pièce jointe.
+      attachments: readNumber("impact_emails_with_attachments_annuel") * (1 - 4 / 35),
+      hosting: positiveNumber(byId("storage_google").value) * STORAGE[1].kwh *
+        (storageMixes[byId("storage_region").value] - storageMixes.fr),
+      train: positiveNumber(byId("deplacement_car").value) * (CO2kmvoiture - CO2kmtrain)
+    };
+    var shown = Object.keys(savings).filter(function (key) {
+      return savings[key] >= 1;
+    }).sort(function (a, b) {
+      return savings[b] - savings[a];
+    }).slice(0, 3);
+    Object.keys(savings).forEach(function (key) {
+      byId("lever_" + key).hidden = shown.indexOf(key) < 0;
+    });
+    shown.forEach(function (key) {
+      byId("lever_" + key + "_value").textContent = "−" + savings[key].toLocaleString(lang, { maximumFractionDigits: 0 }) + " kg";
+      list.appendChild(byId("lever_" + key));
+    });
+    byId("levers_block").hidden = shown.length === 0;
+  }
+
   function updateTotals() {
     var devices = 0;
     document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
@@ -193,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTotal("total_impact_deplacement", travel);
     setTotal("total_impact", total);
     setTotal("total_bar", total);
+    updateLevers();
     // 8,3 t : empreinte moyenne d'un habitant en France en 2025 (SDES, Insee) ;
     // 2 t : cible 2050.
     updatePie("p_carbon_footprint_per_resident", total / 1000 / 8.3 * 100);
@@ -248,13 +299,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateVisio() {
     var annual = 0;
-    var key = byId("visio_tool").value;
-    var tool = visioTools.filter(function (candidate) {
-      return candidate.key === key;
-    });
+    // Plusieurs outils cochés : les heures se répartissent à parts égales.
+    var tools = checkedTools("visio_tool", visioTools);
+    var usage = tools.length ? tools.reduce(function (sum, tool) { return sum + tool.usage; }, 0) / tools.length : VISIO_MEDIAN;
     var hours = byId("visio_hours").value;
     if (hours !== "") {
-      annual = positiveNumber(hours) * 60 * (tool.length ? tool[0].usage : VISIO_MEDIAN) / 1000 *
+      annual = positiveNumber(hours) * 60 * usage / 1000 *
         (byId("visio_camera").value === "on" ? VISIO_CAMERA : VISIO_AUDIO) * numWeeks;
     }
     setText("impact_visio_annuel", annual.toFixed(2));
@@ -284,26 +334,25 @@ document.addEventListener("DOMContentLoaded", function () {
     updateTotals();
   }
 
-  // Fourchette EcoLogits ; le total retient son milieu.
+  // Plusieurs modèles cochés : la valeur suppose des usages à parts égales. La
+  // fourchette va du modèle le plus bas au plus haut et couvre toute répartition.
   function updateAi() {
-    var low = 0;
-    var high = 0;
-    var model = aiModels.filter(function (candidate) {
-      return candidate.key === byId("ai_model").value;
-    })[0];
-    if (model) {
-      ["chat", "report", "code"].forEach(function (task) {
-        var kilosPerYear = positiveNumber(byId("ai_" + task).value) * 5 * numWeeks / 1000;
-        low += kilosPerYear * model[task][0];
-        high += kilosPerYear * model[task][1];
-      });
-    }
-    showHint("ai_model", !model && ["chat", "report", "code"].some(function (task) {
+    var tasks = ["chat", "report", "code"];
+    var models = checkedTools("ai_model", aiModels);
+    var bound = function (model, side) {
+      return tasks.reduce(function (sum, task) {
+        return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
+      }, 0) * 5 * numWeeks / 1000;
+    };
+    var lows = models.map(function (model) { return bound(model, 0); });
+    var highs = models.map(function (model) { return bound(model, 1); });
+    var sum = lows.concat(highs).reduce(function (a, b) { return a + b; }, 0);
+    showHint("ai_model", !models.length && tasks.some(function (task) {
       return positiveNumber(byId("ai_" + task).value) > 0;
     }));
-    setText("impact_ai_min", low.toFixed(2));
-    setText("impact_ai_max", high.toFixed(2));
-    setText("impact_ai_annuel", ((low + high) / 2).toFixed(2));
+    setText("impact_ai_min", (models.length ? Math.min.apply(null, lows) : 0).toFixed(2));
+    setText("impact_ai_max", (models.length ? Math.max.apply(null, highs) : 0).toFixed(2));
+    setText("impact_ai_annuel", (models.length ? sum / 2 / models.length : 0).toFixed(2));
     updateTotals();
   }
 
