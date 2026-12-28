@@ -8,6 +8,10 @@ Live website: [myimpact.isit-europe.org](https://myimpact.isit-europe.org)
 
 ![French MyImpact interface showing equipment selection, manufacturing and usage results, and web-usage inputs](img/myimpact-interface-fr.png)
 
+## Version 1.4.0
+
+Version 1.4.0 adds a generative AI section based on EcoLogits, aligns the car, train and generic equipment factors with the Impact CO₂ API, and documents how to integrate other open projects.
+
 ## Version 1.3.0
 
 Version 1.3.0 improves privacy, accessibility and input reliability, and extends the equipment catalogue with:
@@ -278,6 +282,7 @@ Written in French, for the team that maintains the site:
 | 1.1 | July 2022 | Updated indicators and new sections by athom |
 | 1.2 | 2026 | Updated sources, German/Spanish/Italian translations, privacy and SEO work by Guillaume Gallon / INR France |
 | 1.3 | 2026 | Consent, accessibility, validation, tests and additional equipment families |
+| 1.4 | 2026 | Generative AI section (EcoLogits), factors aligned with Impact CO₂, licence rules for integrated projects |
 
 MyImpact is maintained by:
 
