@@ -15,7 +15,7 @@ function element(id) {
     id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
     classList: { toggle(name, on) { this[name] = on; } },
     appendChild() {},
-    matches: () => id === "model" || id === "lifetime",
+    matches: () => id === "model" || id === "lifetime" || id === "quantity",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
     dispatchEvent(event) {
       event.target = event.currentTarget = this;
@@ -34,11 +34,12 @@ const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, 
 
 const model = byId("model");
 const lifetime = byId("lifetime");
+const quantity = byId("quantity");
 const group = {
   getAttribute: () => "1",
-  querySelector: (selector) => (selector.includes("model") ? model : lifetime)
+  querySelector: (selector) => (selector.includes("model") ? model : selector.includes("quantity") ? quantity : lifetime)
 };
-model.closest = lifetime.closest = () => group;
+model.closest = lifetime.closest = quantity.closest = () => group;
 model.value = "placeholder";
 lifetime.value = "3";
 byId("select_country").value = "fr";
@@ -83,6 +84,10 @@ function choose(type, prefix) {
   // Dell Latitude 7450 : 85,58 kg + 13,5 kWh/an × 0,031 × 3 ans, sur 3 ans.
   choose(1, "Dell Latitude 7450");
   near("device_total_1", 85.58 + 13.5 * 0.031 * 3);
+  near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
+  set("quantity", "2");
+  near("device_impact_annuel_1", 2 * (85.58 + 13.5 * 0.031 * 3) / 3);
+  set("quantity", "");
   near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
   // Le changement de pays recalcule l'équipement.
   set("select_country", "de");

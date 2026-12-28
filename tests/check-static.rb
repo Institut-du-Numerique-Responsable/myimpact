@@ -136,7 +136,7 @@ methodology_pages.each do |relative|
   end
 end
 assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
-assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId]]'), "identifiants d'équipement non uniques")
+assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId], ["quantity", "quantity_" + newId]]'), "identifiants d'équipement non uniques")
 assert(system("node", "--check", ROOT.join("calculator.js").to_s, out: File::NULL), "syntaxe du calculateur invalide")
 DEVICE_FILES.each do |relative|
   path = ROOT.join(relative)

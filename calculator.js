@@ -235,10 +235,14 @@ document.addEventListener("DOMContentLoaded", function () {
       lifetime = group.querySelector('[data-device-field="lifetime"]').value;
       usage = currentEnergyMix * device.usage * lifetime;
     }
-    setText("device_total_" + id, (usage + device.production).toFixed(2));
-    setText("device_production_" + id, device.production.toFixed(2));
+    // Champ vidé pendant la frappe : un seul appareil.
+    var count = positiveNumber(group.querySelector('[data-device-field="quantity"]').value) || 1;
+    var production = device.production * count;
+    usage *= count;
+    setText("device_total_" + id, (usage + production).toFixed(2));
+    setText("device_production_" + id, production.toFixed(2));
     setText("device_use_" + id, usage.toFixed(2));
-    setText("device_impact_annuel_" + id, Number(lifetime) === 0 ? "0.00" : ((usage + device.production) / lifetime).toFixed(2));
+    setText("device_impact_annuel_" + id, Number(lifetime) === 0 ? "0.00" : ((usage + production) / lifetime).toFixed(2));
     updateTotals();
   }
 
@@ -345,13 +349,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var copy = document.querySelector('.groupe[data-device-id="1"]').cloneNode(true);
     copy.setAttribute("data-device-id", newId);
-    [["model", "model_" + newId], ["lifetime", "lifetime_" + newId]].forEach(function (pair) {
+    [["model", "model_" + newId], ["lifetime", "lifetime_" + newId], ["quantity", "quantity_" + newId]].forEach(function (pair) {
       var field = copy.querySelector('[data-device-field="' + pair[0] + '"]');
       field.id = pair[1];
       field.setAttribute("name", pair[1]);
       var label = copy.querySelector('label[for="' + pair[0] + '"]');
       if (label) label.htmlFor = pair[1];
     });
+    copy.querySelector('[data-device-field="quantity"]').value = 1;
     var remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-device";
