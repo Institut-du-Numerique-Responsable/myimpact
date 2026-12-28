@@ -31,8 +31,8 @@
     <link rel="apple-touch-icon-precomposed" href="img/apple-touch-icon.png" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="tarteaucitron/tarteaucitron.js?v=20261218b"></script>
-    <script src="tarteaucitron/lang/tarteaucitron.en.min.js?v=20261218b"></script>
+    <script src="tarteaucitron/tarteaucitron.js?v=20261228a"></script>
+    <script src="tarteaucitron/lang/tarteaucitron.en.min.js?v=20261228a"></script>
     <script src="cookie-consent.js?v=20261218c"></script>
     <script type="application/ld+json">
 {
@@ -63,7 +63,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "MyImpact",
-          "item": "https://myimpact.isit-europe.org/about-sustainable-it.html"
+          "item": "https://myimpact.isit-europe.org/"
         },
         {
           "@type": "ListItem",
@@ -152,7 +152,7 @@
         </div>
         <div id="title">
           <h1>Notes and details of the sources used in the Sustainable IT Calculator engine</h1>
-          <div class="version">Version 1.3 — 2026 update by ggallon (<a href="https://institutnr.org" target="_blank">INR France</a>)</div>
+          <div class="version">Version 1.4 — 2026 update by ggallon (<a href="https://institutnr.org" target="_blank">INR France</a>)</div>
         </div>
         <div class="head-wrapper">
           <div id="header_text">
@@ -227,6 +227,32 @@
 
           <section class="section">
             <header class="section__header">
+              <h2 class="section__title">About generative AI</h2>
+              <div class="section__intro">
+                <p>MyImpact uses factors calculated with <a href="https://github.com/mlco2/ecologits" target="_blank" rel="noopener">EcoLogits 0.12.0</a> (<a href="https://doi.org/10.21105/joss.07471" target="_blank" rel="noopener">Rincé &amp; Banse, 2025</a>), an open-source library by GenAI Impact. They cover the electricity used by the servers to generate the answer and a share of the servers’ manufacturing. The three uses follow the scenarios of the <a href="https://calculator.ecologits.ai/" target="_blank" rel="noopener">EcoLogits calculator</a>.</p>
+                <div role="region" aria-label="About generative AI" tabindex="0" style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Model</th><th scope="col" style="padding:.5rem;text-align:right;">Conversation (400 tokens)</th><th scope="col" style="padding:.5rem;text-align:right;">Report (5,000 tokens)</th><th scope="col" style="padding:.5rem;text-align:right;">Code (100,000 tokens)</th></tr></thead>
+                  <tbody>
+                    <tr><td style="padding:.5rem;">GPT 6.2 Sol (OpenAI)</td><td style="padding:.5rem;text-align:right;">0.242 to 0.367</td><td style="padding:.5rem;text-align:right;">2.81 to 4.37</td><td style="padding:.5rem;text-align:right;">55.9 to 87</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">GPT 5.5 (OpenAI)</td><td style="padding:.5rem;text-align:right;">0.693 to 1.4</td><td style="padding:.5rem;text-align:right;">8.31 to 17.1</td><td style="padding:.5rem;text-align:right;">166 to 342</td></tr>
+                    <tr><td style="padding:.5rem;">Claude Opus 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">0.505 to 0.942</td><td style="padding:.5rem;text-align:right;">5.95 to 11.4</td><td style="padding:.5rem;text-align:right;">118 to 228</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Claude Sonnet 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">0.189 to 0.292</td><td style="padding:.5rem;text-align:right;">2.26 to 3.53</td><td style="padding:.5rem;text-align:right;">45 to 70.5</td></tr>
+                    <tr><td style="padding:.5rem;">Gemini 4 Carbon (Google)</td><td style="padding:.5rem;text-align:right;">1.47 to 3.19</td><td style="padding:.5rem;text-align:right;">17.1 to 38.5</td><td style="padding:.5rem;text-align:right;">340 to 768</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Gemini 3.8 Flash (Google)</td><td style="padding:.5rem;text-align:right;">0.561 to 0.943</td><td style="padding:.5rem;text-align:right;">6.58 to 11.4</td><td style="padding:.5rem;text-align:right;">131 to 226</td></tr>
+                    <tr><td style="padding:.5rem;">Mistral Large 4 (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0.091</td><td style="padding:.5rem;text-align:right;">1.06</td><td style="padding:.5rem;text-align:right;">21.1</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Mistral Medium (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0.0457</td><td style="padding:.5rem;text-align:right;">0.571</td><td style="padding:.5rem;text-align:right;">11.4</td></tr>
+                  </tbody>
+                </table>
+                </div>
+                <p>Values in g CO₂e per use, read on 28 December 2026. The annual result multiplies them by 230 working days; the total uses the middle of the range.</p>
+                <p>Limits: model training, network transfer and your own device are excluded. OpenAI, Anthropic and Google do not publish the size of these models, so EcoLogits estimates it. Do not use these figures to rank brands.</p>
+              </div>
+            </header>
+          </section>
+
+          <section class="section">
+            <header class="section__header">
               <h2 class="section__title">About cloud storage</h2>
               <div class="section__intro">
                 <p>The carbon footprint associated with data manipulation in the cloud is subject to studies with disparate results. We have chosen to use the figures from the Green Cloud Computing study (2021) based on the work of Umweltbundesamt (the German federal environment agency), which provides a rational approach to the subject and is used as a reference by DINUM.</p>
@@ -266,12 +292,13 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Mode of transport</th><th scope="col" style="padding:.5rem;text-align:right;">Value used (kg CO₂ eq. / km)</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Car (average)</td><td style="padding:.5rem;text-align:right;">0.227607 kg CO₂ eq. / km</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Train</td><td style="padding:.5rem;text-align:right;">0.00173 kg CO₂ eq. / km</td></tr>
+                    <tr><td style="padding:.5rem;">Car (average)</td><td style="padding:.5rem;text-align:right;">0.255652 kg CO₂ eq. / km</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Train (TGV)</td><td style="padding:.5rem;text-align:right;">0.00293 kg CO₂ eq. / km</td></tr>
                     <tr><td style="padding:.5rem;">Plane (short/medium haul)</td><td style="padding:.5rem;text-align:right;">0.184661 kg CO₂ eq. / km</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Bike / Walking</td><td style="padding:.5rem;text-align:right;">0 kg CO₂ eq. / km</td></tr>
                   </tbody>
                 </table>
+                <p>Values on 28 December 2026. The calculator refreshes them through the Impact CO₂ API on each visit; train uses the TGV (high-speed) factor.</p>
                 <p>Sources: <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" title="ADEME guide - New tab" target="_blank">ADEME</a>, <a href="https://impactco2.fr/outils/comparateur#simulateur" target="_blank" title="Impact CO₂ - New tab">Impact CO₂</a>.</p>
               </div>
             </header>

@@ -18,11 +18,11 @@ produisent le même résultat. Il fait quatre choses.
    table `GROUPS`, `x-default` compris.
 2. **Données structurées (JSON-LD)** — remplace le bloc de chaque page :
    - pages de calculatrice : `Organization`, `WebSite`, `WebApplication`
-     (avec les sources Boavizta et Impact CO₂ déclarées en `isBasedOn`),
+     (avec les sources Boavizta, Impact CO₂ et EcoLogits déclarées en `isBasedOn`),
      `WebPage` ;
    - pages de contenu : `WebPage` + `BreadcrumbList`.
 3. **`sitemap.xml`** — toutes les pages indexables, avec alternates et
-   `lastmod`. Les pages en `noindex` (mentions légales, cookies) sont exclues.
+   `lastmod` (date du dernier commit de la page). Les pages en `noindex` (mentions légales, cookies) sont exclues.
 4. **`llms-full.txt`** — méthodologie complète, extraite du texte des pages
    « Sources & détails » française et anglaise.
 
@@ -64,7 +64,7 @@ cette limite plutôt que de présenter le résultat comme une comptabilité carb
 
 ## Attribution
 
-Le contenu est sous droits réservés (voir `LICENSE`). La citation attendue
+Le contenu est sous CC BY 4.0 et le code sous EUPL-1.2 (voir `LICENSE`). La citation attendue
 figure dans `llms.txt`, dans `CITATION.cff`, en en-tête de `robots.txt` et dans
 le `creditText` des données structurées :
 

@@ -13,6 +13,7 @@ async function successCase() {
     ],
     transport: [
       { slug: "voiturethermique", ecv: 0.15 },
+      { slug: "tgv", ecv: 0.004 },
       { slug: "avion-moyencourrier", ecv: 0.19 },
       { slug: "avion-longcourrier", ecv: 0.18 }
     ]
@@ -24,6 +25,7 @@ async function successCase() {
     Array,
     Number,
     CO2kmvoiture: 0,
+    CO2kmtrain: 0,
     CO2kmavion: 0,
     impactCO2EquipmentDevices: { laptop: {}, smartphone: {} },
     fetch(url, options) {
@@ -46,6 +48,7 @@ async function successCase() {
   assert.equal(factors.planeMedium, 0.19);
   assert.equal(factors.planeLong, 0.18);
   assert.equal(context.CO2kmvoiture, 0.15);
+  assert.equal(context.CO2kmtrain, 0.004);
   assert.equal(context.CO2kmavion, 0.19);
   assert.equal(context.impactCO2EquipmentDevices.laptop.production, 183);
   assert.ok(Math.abs(context.impactCO2EquipmentDevices.laptop.usage - 30) < 1e-9);
@@ -66,14 +69,31 @@ async function fallbackCase() {
   const factors = await context.impactCO2Ready;
 
   assert.equal(factors.mealBeef, 4.97);
-  assert.equal(factors.car, 0.22760723514756942);
+  assert.equal(factors.car, 0.2556524832222503);
+  assert.equal(factors.train, 0.00293);
   assert.equal(factors.planeMedium, 0.184661);
   assert.equal(factors.planeLong, 0.177894);
   assert.equal(factors.laptop, 160.431222425);
   assert.equal(factors.smartphone, 57.3159736);
 }
 
-Promise.all([successCase(), fallbackCase()])
+// Une catégorie en panne ne fait pas perdre les facteurs des deux autres.
+async function partialFailureCase() {
+  const context = {
+    Promise, Error, Array, Number,
+    fetch: (url) => url.includes("alimentation")
+      ? Promise.resolve({ ok: false, status: 500 })
+      : Promise.resolve({ ok: true, json: () => Promise.resolve({ data: [{ slug: "voiturethermique", ecv: 0.15 }] }) })
+  };
+  context.window = context;
+  vm.runInNewContext(source, context);
+  const factors = await context.impactCO2Ready;
+
+  assert.equal(factors.mealBeef, 4.97);
+  assert.equal(factors.car, 0.15);
+}
+
+Promise.all([successCase(), fallbackCase(), partialFailureCase()])
   .then(() => console.log("OK : API Impact CO₂ et repli local contrôlés"))
   .catch((error) => {
     console.error(error);

@@ -121,21 +121,22 @@
 
   // Recent manufacturer examples. The calculator requires a manufacturing
   // footprint and annual electricity in kWh. A generic ADEME value is kept
-  // whenever a manufacturer report does not disclose one of these fields.
+  // whenever a manufacturer report does not disclose one of these fields, read
+  // through a getter so that it follows the API refresh.
   deviceTypes[1].devices.splice(
     1,
     0,
     {
       "name": "Apple MacBook Air 13-inch M4 (2025) — " + text.manufacturerProductionGenericUse,
       "production": 85.2,
-      "usage": 28.9616971154,
+      get "usage"() { return recentLaptop.usage; },
       "source": "Apple M4 MacBook Air Product Environmental Report, 2025; Impact CO₂/ADEME usage",
       "scope": "manufacturer-production-generic-use"
     },
     {
       "name": "Apple MacBook Air M2 256GB (2022) — " + text.manufacturerProductionGenericUse,
       "production": 101.43,
-      "usage": 28.9616971154,
+      get "usage"() { return recentLaptop.usage; },
       "source": "Boavizta environmental-footprint-data / Apple report, June 2022; Impact CO₂/ADEME usage",
       "scope": "boavizta-production-generic-use"
     },
@@ -169,7 +170,7 @@
     },
     {
       "name": "Lenovo ThinkPad X1 Carbon Gen 8 (2020) — " + text.genericFootprint,
-      "production": 182.3,
+      get "production"() { return recentLaptop.production; },
       "usage": 18.4,
       "source": "Lenovo PCF (2020) and ENERGY STAR TEC; Impact CO₂/ADEME manufacturing",
       "scope": "generic-production-manufacturer-use"
@@ -182,21 +183,21 @@
     {
       "name": "Apple iPhone 16 128GB (2024) — " + text.manufacturerProductionGenericUse,
       "production": 44.8,
-      "usage": 4.917,
+      get "usage"() { return recentSmartphone.usage; },
       "source": "Apple iPhone 16 Product Environmental Report, 2024; Impact CO₂/ADEME usage",
       "scope": "manufacturer-production-generic-use"
     },
     {
       "name": "Samsung Galaxy S25 (2025) — " + text.manufacturerProductionGenericUse,
       "production": 40.216,
-      "usage": 4.917,
+      get "usage"() { return recentSmartphone.usage; },
       "source": "Samsung Galaxy S25 Product Environmental Report, Europe, 2025; Impact CO₂/ADEME usage",
       "scope": "manufacturer-production-generic-use"
     },
     {
       "name": "OPPO Find X5 Pro (2022) — " + text.genericFootprint,
-      "production": 79.27,
-      "usage": 4.917,
+      get "production"() { return recentSmartphone.production; },
+      get "usage"() { return recentSmartphone.usage; },
       "source": "Impact CO₂/ADEME generic smartphone; OPPO model identification only",
       "scope": "generic-category-branded-example"
     }

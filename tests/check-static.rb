@@ -114,6 +114,19 @@ methodology_pages.each do |relative|
 end
 
 calculator = ROOT.join("calculator.js").read
+calculator_pages.each do |relative|
+  content = ROOT.join(relative).read
+  assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
+  %w[ai_model ai_chat ai_report ai_code].each do |id|
+    assert(content.include?(%(for="#{id}")) && content.include?(%(id="#{id}")), "champ #{id} absent ou sans étiquette dans #{relative}")
+  end
+end
+methodology_pages.each do |relative|
+  content = ROOT.join(relative).read
+  ROOT.join("ai-models.js").read.scan(/"name": "([^"]+)"/).flatten.each do |model|
+    assert(content.include?(model), "modèle #{model} absent des sources de #{relative}")
+  end
+end
 assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
 assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId]]'), "identifiants d'équipement non uniques")
 assert(system("node", "--check", ROOT.join("calculator.js").to_s, out: File::NULL), "syntaxe du calculateur invalide")
@@ -131,6 +144,7 @@ impact_co2 = ROOT.join("impactco2-equivalents.js").read
 end
 assert(impact_co2.include?('credentials: "omit"'), "identifiants indûment transmis à Impact CO₂")
 assert(system("node", ROOT.join("tests/check-impactco2.js").to_s, out: File::NULL), "intégration Impact CO₂ invalide")
+assert(system("node", ROOT.join("tests/check-calculator.js").to_s, out: File::NULL), "résultat du calculateur faux")
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.include?("impactco2-equivalents.js"), "API Impact CO₂ absente de #{relative}")
@@ -155,8 +169,21 @@ end
 
 assert(HTML_FILES.none? { |path| path.read.include?("Font Awesome Pro") }, "icône Font Awesome Pro encore présente")
 assert(ROOT.join("THIRD_PARTY_NOTICES.md").read.include?("Font Awesome Free 7.3.1"), "attribution Font Awesome Free absente")
+assert(ROOT.join("ai-models.js").read.include?("SPDX-License-Identifier: MPL-2.0"), "licence MPL-2.0 absente de ai-models.js")
+assert(ROOT.join("LICENSES/MPL-2.0.txt").file?, "texte de la MPL-2.0 absent")
+methodology_pages.each { |relative| assert(ROOT.join(relative).read.include?("10.21105/joss.07471"), "article EcoLogits non cité dans #{relative}") }
 assert(ROOT.join("fonts/OFL.txt").read.include?("SIL OPEN FONT LICENSE"), "licence Montserrat absente")
 assert(ROOT.join("README.md").read.include?("CC0 1.0 Universal"), "licence du README incohérente avec LICENSE")
+
+# Fil d'Ariane : « MyImpact » mène à l'accueil de la langue de la page.
+HTML_FILES.each do |path|
+  content = path.read
+  home = content[/"position": 1,\s*"name": "MyImpact",\s*"item": "([^"]+)"/, 1]
+  next unless home
+  lang = content[/<html lang="([a-z]+)"/, 1]
+  assert(home == "https://myimpact.isit-europe.org/#{lang == "en" ? "" : "#{lang}/"}", "fil d'Ariane faux dans #{path.relative_path_from(ROOT)} : #{home}")
+end
+calculator_pages.each { |relative| assert(!ROOT.join(relative).read.include?('href="#"'), "lien vide dans #{relative}") }
 
 presentation = ROOT.join("fr/presentation-myimpact.html").read
 assert(presentation.include?('rel="canonical"'), "URL canonique absente de la présentation")
@@ -167,7 +194,7 @@ stylesheet = ROOT.join("stylesheet-inr.css").read
 assert(stylesheet.include?(".block-unit"), "style des unités absent des libellés")
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
-  assert(content.scan('class="block-unit"').length == 10, "10 libellés avec unité attendus dans #{relative}")
+  assert(content.scan('class="block-unit"').length == 11, "11 libellés avec unité attendus dans #{relative}")
 end
 assert(stylesheet.include?('#total_impact::after'), "unités absentes des totaux")
 

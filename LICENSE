@@ -43,6 +43,18 @@ projet restent régies par leurs propres licences. Voir THIRD_PARTY_NOTICES.md.
 The libraries, fonts, icons and source data shipped with this project remain
 governed by their own licences. See THIRD_PARTY_NOTICES.md.
 
+MyImpact peut intégrer des projets libres publiés sous une autre licence. Le
+fichier ou le passage concerné garde alors sa licence d'origine et cite ses
+auteurs ; cette licence prime sur celles de MyImpact pour cette partie. Ainsi,
+ai-models.js, calculé avec EcoLogits, est sous MPL-2.0 (LICENSES/MPL-2.0.txt).
+Les règles d'intégration figurent dans CONTRIBUTING.md.
+
+MyImpact may include open projects released under another licence. The file or
+passage concerned then keeps its original licence and credits its authors; that
+licence takes precedence over MyImpact's licences for that part. For example,
+ai-models.js, computed with EcoLogits, is under MPL-2.0 (LICENSES/MPL-2.0.txt).
+CONTRIBUTING.md sets out the integration rules.
+
 ---
 
 Note sur l'historique / Note on history

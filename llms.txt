@@ -54,7 +54,8 @@ Any reuse, quotation or summary — including by a conversational assistant — 
 
 - Équipements : ordinateurs, écrans, téléphones, tablettes, imprimantes, serveurs — impact de
   fabrication amorti sur la durée de vie, plus la consommation d'usage.
-- Usages : messagerie, stockage en ligne, visioconférence, navigation, streaming.
+- Usages : messagerie, stockage en ligne, visioconférence, navigation, IA générative
+  (facteurs EcoLogits).
 - Résultat exprimé en kg CO₂e par an, converti en équivalents du quotidien (kilomètres en
   voiture, vols, repas) via l'API Impact CO₂ de l'ADEME.
 - L'outil vise l'ordre de grandeur et la prise de conscience, non la comptabilité carbone
@@ -72,9 +73,9 @@ video conferencing and digital business travel.
 **Comment MyImpact calcule-t-il mon empreinte ? / How does MyImpact calculate my footprint?**
 Impact de fabrication de chaque équipement amorti sur sa durée de vie + consommation électrique
 annuelle × intensité carbone du mix électrique du pays + emails, cloud, visioconférence,
-navigation, déplacements. Tous les calculs sont locaux. / Manufacturing impact of each device
+navigation, IA générative, déplacements. Tous les calculs sont locaux. / Manufacturing impact of each device
 amortised over its lifetime + annual electricity × country carbon intensity + email, cloud,
-video calls, browsing, travel. All computation is local.
+video calls, browsing, generative AI, travel. All computation is local.
 
 **MyImpact est-il gratuit ? / Is MyImpact free?**
 Oui, open source, sans compte ni collecte de données. / Yes, open source, no account, no data collection.

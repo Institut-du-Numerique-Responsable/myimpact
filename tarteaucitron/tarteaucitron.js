@@ -22,7 +22,7 @@ var tarteaucitronScriptsDiscover = document.getElementsByTagName('script'),
 
 
 var tarteaucitron = {
-    "version": "1.34.0",
+    "version": "1.40.0",
     "cdn": cdn,
     "user": {},
     "lang": {},
@@ -249,6 +249,7 @@ var tarteaucitron = {
                 "pianoConsentMode": true,
                 "pianoConsentModeEssential": false,
                 "bingConsentMode": true,
+                "piwikConsentMode": true,
                 "softConsentMode": false,
                 "dataLayer": false,
                 "serverSide": false,
@@ -523,10 +524,65 @@ var tarteaucitron = {
                 window.addEventListener('tac.root_available', function () {
                     if (typeof tarteaucitron_block !== 'undefined') {
                         tarteaucitron_block.unblock(/www\.googletagmanager\.com\/gtag\/js/);
+                        tarteaucitron_block.unblock(/www\.googletagmanager\.com\/gtag\/destination/);
                         tarteaucitron_block.unblock(/www\.googleadservices\.com\/pagead\/conversion/);
                         tarteaucitron_block.unblock(/AW-/);
                         tarteaucitron_block.unblock(/google-analytics\.com\/analytics\.js/);
                         tarteaucitron_block.unblock(/google-analytics\.com\/ga\.js/);
+                    }
+                });
+            }
+        }
+
+        // piwik consent mode
+        if (tarteaucitron.parameters.piwikConsentMode === true) {
+            if (typeof ppms !== 'undefined' && typeof ppms?.cm?.api === 'function') {
+                ppms.cm.api(
+                    'setInitialComplianceSettings',
+                    {
+                        consents: ['analytics']
+                    },
+                    console.log,
+                    console.error
+                );
+            }
+            document.addEventListener('piwikpro_consentModeOk', function () {
+                if (typeof ppms !== 'undefined' && typeof ppms?.cm?.api === 'function') {
+                    ppms.cm.api(
+                        "setComplianceSettings",
+                        {
+                            consents: {
+                                analytics: {
+                                    status: 1,
+                                },
+                            },
+                        },
+                        console.log,
+                        console.error
+                    );
+                }
+            }, { once: true });
+            document.addEventListener('piwikpro_consentModeKo', function () {
+                if (typeof ppms !== 'undefined' && typeof ppms?.cm?.api === 'function') {
+                    ppms.cm.api(
+                        'setComplianceSettings',
+                        {
+                            consents: {
+                                analytics: {
+                                    status: 0
+                                }
+                            }
+                        },
+                        console.log,
+                        console.error
+                    );
+                }
+            }, { once: true });
+
+            if (tarteaucitron.parameters.softConsentMode === false) {
+                window.addEventListener('tac.root_available', function () {
+                    if (typeof tarteaucitron_block !== 'undefined') {
+                        tarteaucitron_block.unblock(/\.piwik\.pro/);
                     }
                 });
             }
@@ -669,7 +725,7 @@ var tarteaucitron = {
                         '<li class="tarteaucitronLine" style="background:transparent">' +
                         '   <div class="tarteaucitronName">' +
                         '       <span class="tarteaucitronH3" role="heading" aria-level="3" id="tarteaucitronCookiesNumberBis">0 cookie</span>' +
-                        '      <button type="button" aria-expanded="false" class="tarteaucitron-toggle-group" id="tarteaucitron-toggle-group-cookies">' + tarteaucitron.lang.cookieDetail + '</button>' +
+                        '      <button type="button" aria-expanded="false" class="tarteaucitron-toggle-group" id="tarteaucitron-toggle-group-cookies">' + tarteaucitron.lang.cookieDetail + ' ' + window.location.hostname + '</button>' +
                         '    </div>' +
                         '</li>' +
                         '</ul>';
@@ -1052,10 +1108,10 @@ var tarteaucitron = {
                         tarteaucitron.userInterface.closePanel();
                     });
                     tarteaucitron.addClickEventToId("tarteaucitronPrivacyUrl", function () {
-                        document.location = tarteaucitron.parameters.privacyUrl;
+                        document.location = tarteaucitron.userInterface.cleanUrl(tarteaucitron.parameters.privacyUrl);
                     });
                     tarteaucitron.addClickEventToId("tarteaucitronPrivacyUrlDialog", function () {
-                        document.location = tarteaucitron.parameters.privacyUrl;
+                        document.location = tarteaucitron.userInterface.cleanUrl(tarteaucitron.parameters.privacyUrl);
                     });
                     tarteaucitron.addClickEventToId("tarteaucitronCookiesNumber", function () {
                         tarteaucitron.userInterface.toggleCookiesList();
@@ -1198,9 +1254,9 @@ var tarteaucitron = {
                 if (tarteaucitron.parameters.readmoreLink !== undefined && tarteaucitron.parameters.readmoreLink !== '') {
                     link = tarteaucitron.parameters.readmoreLink;
                 }
-                html += '       <a href="' + link + '" target="_blank" rel="noreferrer noopener nofollow" title="' + tarteaucitron.lang.more + ' : '+ tarteaucitron.lang.cookieDetail + ' ' + service.name + ' ' + tarteaucitron.lang.ourSite + ' ' + tarteaucitron.lang.newWindow +'" class="tarteaucitronReadmoreInfo">' + tarteaucitron.lang.more + '</a>';
+                html += '       <a href="' + tarteaucitron.userInterface.cleanUrl(link) + '" target="_blank" rel="noreferrer noopener nofollow" title="' + tarteaucitron.lang.more + ' : '+ tarteaucitron.lang.cookieDetail + ' ' + service.name + ' ' + tarteaucitron.lang.ourSite + ' ' + tarteaucitron.lang.newWindow +'" class="tarteaucitronReadmoreInfo">' + tarteaucitron.lang.more + '</a>';
                 html += '       <span class="tarteaucitronReadmoreSeparator"> - </span>';
-                html += '       <a href="' + service.uri + '" target="_blank" rel="noreferrer noopener" title="' + tarteaucitron.lang.source + ' ' + service.name + ' ' + tarteaucitron.lang.newWindow + '" class="tarteaucitronReadmoreOfficial">' + tarteaucitron.lang.source + '</a>';
+                html += '       <a href="' + tarteaucitron.userInterface.cleanUrl(service.uri) + '" target="_blank" rel="noreferrer noopener" title="' + tarteaucitron.lang.source + ' ' + service.name + ' ' + tarteaucitron.lang.newWindow + '" class="tarteaucitronReadmoreOfficial">' + tarteaucitron.lang.source + '</a>';
             }
 
             html += '   </div>';
@@ -1248,21 +1304,21 @@ var tarteaucitron = {
             if (tarteaucitron.launch[service.key] !== true) {
                 tarteaucitron.launch[service.key] = true;
                 tarteaucitron.sendEvent(service.key + '_consentModeOk');
-                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) { service.js(); }
+                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(service.key) !== -1))) { service.js(); }
                 tarteaucitron.sendEvent(service.key + '_loaded');
             }
             tarteaucitron.state[service.key] = true;
             tarteaucitron.userInterface.color(service.key, true);
         } else if (isDenied) {
             if (typeof service.fallback === 'function') {
-                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) { service.fallback(); }
+                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(service.key) !== -1))) { service.fallback(); }
             }
             tarteaucitron.state[service.key] = false;
             tarteaucitron.userInterface.color(service.key, false);
         } else if (!isResponded && isDNTRequested && tarteaucitron.handleBrowserDNTRequest) {
             tarteaucitron.cookie.create(service.key, 'false');
             if (typeof service.fallback === 'function') {
-                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) { service.fallback(); }
+                if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(service.key) !== -1))) { service.fallback(); }
             }
             tarteaucitron.state[service.key] = false;
             tarteaucitron.userInterface.color(service.key, false);
@@ -1273,7 +1329,7 @@ var tarteaucitron = {
                 tarteaucitron.sendEvent(service.key + '_consentModeOk');
             }
 
-            if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) {
+            if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + service.key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(service.key) !== -1))) {
                 if(true === state && typeof service.js === 'function') {
                     service.js();
                 } else if (typeof service.fallback === 'function') {
@@ -1367,7 +1423,9 @@ var tarteaucitron = {
                     }
 
                     if (property == "display" && value == "block" && id == "tarteaucitronAlertBig" && (tarteaucitron.parameters.orientation == "middle"|| tarteaucitron.parameters.orientation == "popup")) {
-                        tarteaucitron.userInterface.focusTrap('tarteaucitronAlertBig');
+                        setTimeout(function() {
+                            tarteaucitron.userInterface.focusTrap('tarteaucitronAlertBig');
+                        }, 150);
                     }
                 }
             }
@@ -1423,7 +1481,7 @@ var tarteaucitron = {
                         tarteaucitron.pro('!' + key + '=engage');
 
                         tarteaucitron.launch[key] = true;
-                        if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) { tarteaucitron.services[key].js(); }
+                        if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(key) !== -1))) { tarteaucitron.services[key].js(); }
                         tarteaucitron.sendEvent(key + '_loaded');
                     }
                     var itemStatusElem = document.getElementById('tacCurrentStatus'+key);
@@ -1442,12 +1500,21 @@ var tarteaucitron = {
         },
         "respond": function (el, status) {
             "use strict";
-            if (el.id === '') {
+            if (!el || typeof el.id !== 'string' || el.id === '') {
                 return;
             }
+
             var key = el.id.replace(new RegExp("(Eng[0-9]+|Allow|Deni)ed", "g"), '');
 
-            if (key.substring(0, 13) === 'tarteaucitron' || key === '') {return;}
+            if (key.substring(0, 13) === 'tarteaucitron' || key === '') {
+                return;
+            }
+
+            if (!Array.isArray(tarteaucitron.job) ||
+                tarteaucitron.job.indexOf(key) === -1 ||
+                !Object.prototype.hasOwnProperty.call(tarteaucitron.services, key)) {
+                return;
+            }
 
             // return if same state
             if (tarteaucitron.state[key] === status) {
@@ -1476,7 +1543,7 @@ var tarteaucitron = {
 
                     tarteaucitron.launch[key] = true;
                     tarteaucitron.sendEvent(key + '_consentModeOk');
-                    if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + key + "_") < 0) && tarteaucitron.parameters.serverSide !== true) { tarteaucitron.services[key].js(); }
+                    if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + key + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(key) !== -1))) { tarteaucitron.services[key].js(); }
                     tarteaucitron.sendEvent(key + '_loaded');
                 }
             }
@@ -1701,7 +1768,9 @@ var tarteaucitron = {
             if (document.getElementsByTagName('body')[0].classList !== undefined) {
                 document.getElementsByTagName('body')[0].classList.add('tarteaucitron-modal-open');
             }
-            tarteaucitron.userInterface.focusTrap('tarteaucitron');
+            setTimeout(function() {
+                tarteaucitron.userInterface.focusTrap('tarteaucitron');
+            }, 150);
             tarteaucitron.userInterface.jsSizing('main');
 
             //ie compatibility
@@ -1904,7 +1973,6 @@ var tarteaucitron = {
         "toggle": function (id, closeClass) {
             "use strict";
             var div = document.getElementById(id);
-
             if (div === null) {
                 return;
             }
@@ -1921,6 +1989,12 @@ var tarteaucitron = {
                 div.style.display = 'block';
             } else {
                 div.style.display = 'none';
+            }
+
+            // Recalculate the panel size
+            var elMain = document.getElementById('tarteaucitron');
+            if (elMain && elMain.style.display === 'block' && elMain.contains(div)) {
+                tarteaucitron.userInterface.jsSizing('main');
             }
         },
         "order": function (id) {
@@ -1948,26 +2022,32 @@ var tarteaucitron = {
                 });
             }
         },
-        "taclayoutPending": false,
+        "taclayoutPending": {},
         "jsSizing": function (type) {
             "use strict";
 
-            if (tarteaucitron.taclayoutPending) return;
-            tarteaucitron.taclayoutPending = true;
+            if (tarteaucitron.userInterface.taclayoutPending[type]) return;
+            tarteaucitron.userInterface.taclayoutPending[type] = true;
+
+            var servicesScrollTop = 0;
 
             if (type === 'box') {
                 var elCookiesNumber = document.getElementById('tarteaucitronCookiesNumber');
                 if (elCookiesNumber) tarteaucitron.userInterface.css('tarteaucitronCookiesNumber', 'padding', '0px 10px');
             } else if (type === 'main') {
                 var elServices = document.getElementById('tarteaucitronServices');
-                if (elServices) tarteaucitron.userInterface.css('tarteaucitronServices', 'height', 'auto');
+
+                if (elServices) {
+                    servicesScrollTop = elServices.scrollTop;
+                    tarteaucitron.userInterface.css('tarteaucitronServices', 'height', 'auto');
+                }
             } else if (type === 'cookie') {
                 var elCookiesList = document.getElementById('tarteaucitronCookiesList');
                 if (elCookiesList) tarteaucitron.userInterface.css('tarteaucitronCookiesList', 'height', 'auto');
             }
 
             window.requestAnimationFrame(function() {
-                tarteaucitron.taclayoutPending = false;
+                tarteaucitron.userInterface.taclayoutPending[type] = false;
 
                 var winH = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
                 var winW = window.innerWidth || document.documentElement.clientWidth;
@@ -1990,15 +2070,15 @@ var tarteaucitron = {
                         var hMain = elMain.offsetHeight;
                         var hClose = elClose.offsetHeight;
 
-                        tarteaucitron.userInterface.css('tarteaucitronServices', 'height', (hMain - hClose + 4) + 'px');
+                        tarteaucitron.userInterface.css('tarteaucitronServices', 'height', Math.max(0, hMain - hClose + 4) + 'px');
                         tarteaucitron.userInterface.css('tarteaucitronServices', 'overflow-x', 'auto');
 
-                        var mTop = (winW <= 767) ? 0 : ((winH - hMain) / 2) - 21;
-                        var elOffset = document.getElementById('tarteaucitronMainLineOffset');
-                        if (hMain < (winH / 2) && elOffset) {
-                            mTop -= elOffset.offsetHeight;
-                        }
-                        tarteaucitron.userInterface.css('tarteaucitron', 'top', Math.max(0, mTop) + 'px');
+                        var mTop = (winW <= 767) ? 0 : Math.max(0, ((winH - elMain.offsetHeight) / 2) - 15);
+
+                        tarteaucitron.userInterface.css('tarteaucitron', 'top', mTop + 'px');
+
+                        // Restore scroll position
+                        elServices.scrollTop = servicesScrollTop;
                     }
                 }
 
@@ -2018,6 +2098,20 @@ var tarteaucitron = {
                     }
                 }
             });
+        },
+        "cleanUrl": function (url) {
+            try {
+                const u = new URL(url, document.baseURI);
+
+                if (
+                    u.protocol === 'http:' ||
+                    u.protocol === 'https:'
+                ) {
+                    return u.href;
+                }
+            } catch(e) {}
+
+            return '';
         }
     },
     "cookie": {
@@ -2111,7 +2205,7 @@ var tarteaucitron = {
                     }
                 }
 
-                rgxpCookie = new RegExp("^(.*;)?\\s*" + arr[i] + "\\s*=\\s*[^;]+(.*)?$");
+                rgxpCookie = new RegExp("(?:^|;\\s*)" + arr[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "\\s*=");
 
                 if (document.cookie.match(rgxpCookie)) {
                     document.cookie = arr[i] + '=; expires=Thu, 01 Jan 2000 00:00:00 GMT; path=/;';
@@ -2588,7 +2682,7 @@ var tarteaucitron = {
         var attribute = elem.getAttribute('data-' + attr) || elem.getAttribute(attr) || elem.getAttribute(attr.startsWith('data-') ? attr.slice(5) : attr);
 
         // security: only allow real url on the url attr
-        if ((attr === 'url' || attr === 'data-url' || attr === 'data-src') && !/^https?:\/\/[^\s]+$/.test(elem.getAttribute(attr))) {
+        if ((attr === 'url' || attr === 'data-url' || attr === 'data-src') && !/^https?:\/\/[^\s]+$/.test(attribute)) {
             return "";
         }
 
@@ -2655,7 +2749,7 @@ var tarteaucitron = {
         if (tarteaucitron.added[id] !== true) {
             tarteaucitron.job.push(id);
         } else {
-            if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + id + "_") < 0) && tarteaucitron.parameters.serverSide !== true) {
+            if ((typeof tarteaucitronMagic === 'undefined' || tarteaucitronMagic.indexOf("_" + id + "_") < 0) && (tarteaucitron.parameters.serverSide !== true || (typeof tarteaucitronServerSideExclude !== 'undefined' && Array.isArray(tarteaucitronServerSideExclude) && tarteaucitronServerSideExclude.indexOf(id) !== -1))) {
                 if(tarteaucitron.state[id] === true && typeof tarteaucitron.services[id].js === 'function') {
                     tarteaucitron.services[id].js();
                 } else if (typeof tarteaucitron.services[id].fallback === 'function') {

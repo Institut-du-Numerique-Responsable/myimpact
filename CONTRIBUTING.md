@@ -17,6 +17,26 @@ Bug fixes, new features, translations, documentation and factor updates should f
 
 Do not commit secrets, analytics credentials, personal data or third-party assets whose redistribution terms are unclear.
 
+## Integrating third-party open projects
+
+MyImpact code is under EUPL-1.2 and its content under CC BY 4.0. You can integrate third-party work under these conditions:
+
+| Third-party licence | How to integrate it |
+|---|---|
+| MIT, BSD, Apache-2.0, CC0, CC BY 4.0 | Keep the copyright and licence notices. |
+| MPL-2.0 (EcoLogits library) | Keep the files separate, under MPL-2.0, with their notices. MyImpact files that use them stay under EUPL-1.2. |
+| CC BY-SA 4.0 (EcoLogits methodology and calculator) | Keep the work, and any adaptation of it, in a separate file or a marked passage under CC BY-SA 4.0. Never merge it into EUPL-1.2 code or CC BY 4.0 text. Citing it or linking to it creates no obligation. |
+| ODbL 1.0 (Boavizta) | Credit the source. Publish any adapted database under ODbL. |
+| GPL, AGPL, LGPL | Open an issue before integrating: the combined work may have to change licence. |
+| Non-commercial (NC), no-derivatives (ND), no licence or proprietary | Do not integrate without written permission from the authors. |
+
+For each integration:
+
+1. add the authors, version, licence and link to `THIRD_PARTY_NOTICES.md`;
+2. add the licence text to `LICENSES/` if the project does not ship it;
+3. state the licence at the top of a separate file;
+4. credit the project on the six "Sources & details" pages when its data feeds a result.
+
 ## Authorship and development tools
 
 The person signing a contribution remains responsible for its content, origin and licensing. Development and automation tools must not be listed as authors or co-authors. Commit authorship and `Signed-off-by` lines must identify the human contributor who reviewed and submits the work.

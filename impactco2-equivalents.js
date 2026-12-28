@@ -1,4 +1,4 @@
-/* globals CO2kmvoiture, CO2kmavion */
+/* globals CO2kmvoiture, CO2kmtrain, CO2kmavion */
 
 (function () {
   "use strict";
@@ -6,10 +6,11 @@
   var API_ROOT = "https://impactco2.fr/api/v1/thematiques/ecv/";
 
   // Impact CO₂/ADEME values used when the API is unavailable, copied from
-  // the API on 2026-12-18 (https://impactco2.fr/doc/api).
+  // the API on 2026-12-28 (https://impactco2.fr/doc/api).
   window.impactCO2Factors = {
     mealBeef: 4.97,
-    car: 0.22760723514756942,
+    car: 0.2556524832222503,
+    train: 0.00293,
     planeMedium: 0.184661,
     planeLong: 0.177894,
     laptop: 160.431222425,
@@ -40,9 +41,10 @@
       return response.json();
     }).then(function (payload) {
       return Array.isArray(payload.data) ? payload.data : [];
-    }).catch(function (err) {
+    }).catch(function () {
+      // Une catégorie en panne garde ses valeurs de repli, sans bloquer les autres.
       if (timeoutId) clearTimeout(timeoutId);
-      throw err;
+      return [];
     });
   }
 
@@ -60,6 +62,7 @@
     factors.laptop = findValue(digital, "ordinateurportable", factors.laptop);
     factors.smartphone = findValue(digital, "smartphone", factors.smartphone);
     factors.car = findValue(transport, "voiturethermique", factors.car);
+    factors.train = findValue(transport, "tgv", factors.train);
     factors.planeMedium = findValue(transport, "avion-moyencourrier", factors.planeMedium);
     factors.planeLong = findValue(transport, "avion-longcourrier", factors.planeLong);
 
@@ -78,6 +81,7 @@
     }
 
     if (typeof CO2kmvoiture !== "undefined") CO2kmvoiture = factors.car;
+    if (typeof CO2kmtrain !== "undefined") CO2kmtrain = factors.train;
     if (typeof CO2kmavion !== "undefined") CO2kmavion = factors.planeMedium;
 
     return factors;

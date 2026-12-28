@@ -8,22 +8,24 @@
     Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques,
     https://myimpact.isit-europe.org
 
-Généré le 2026-12-18. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir https://myimpact.isit-europe.org/legal-notice.html
+Mis à jour le 2026-12-28. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir https://myimpact.isit-europe.org/legal-notice.html
 
 ---
 
 # Sources & détails (FR) — https://myimpact.isit-europe.org/fr/a-propos-numerique-responsable.html
 
+Aller au contenu 
+
 EN 
 FR 
-NL 
+NL – Nederlands 
 DE 
 ES 
 IT 
 
 ## Notes & détails des sources utilisées dans le moteur de la Calculatrice NR
 
-Version 1.3 — Actualisation 2026 par ggallon ( INR France ) 
+Version 1.4 — Actualisation 2026 par ggallon ( INR France ) 
 
 La calculatrice NR s'appuie sur des données libres et ouvertes. L'objectif est de donner à chacune et chacun la possibilité de calculer son empreinte environnementale numérique dans le cadre de son activité professionnelle.
 
@@ -74,6 +76,25 @@ Sources :
 
 - UNSW Sydney — Étude énergétique visioconférence 
 
+### À propos de l’IA générative
+
+MyImpact utilise des facteurs calculés avec EcoLogits 0.12.0 ( Rincé & Banse, 2025 ), une bibliothèque libre de GenAI Impact. Ils couvrent l’électricité consommée par les serveurs pour générer la réponse et une part de la fabrication de ces serveurs. Les trois usages reprennent les scénarios de la calculatrice EcoLogits .
+
+Modèle Conversation (400 tokens) Rapport (5 000 tokens) Code (100 000 tokens) 
+
+GPT 6.2 Sol (OpenAI) 0,242 à 0,367 2,81 à 4,37 55,9 à 87 
+GPT 5.5 (OpenAI) 0,693 à 1,4 8,31 à 17,1 166 à 342 
+Claude Opus 5.5 (Anthropic) 0,505 à 0,942 5,95 à 11,4 118 à 228 
+Claude Sonnet 5.5 (Anthropic) 0,189 à 0,292 2,26 à 3,53 45 à 70,5 
+Gemini 4 Carbon (Google) 1,47 à 3,19 17,1 à 38,5 340 à 768 
+Gemini 3.8 Flash (Google) 0,561 à 0,943 6,58 à 11,4 131 à 226 
+Mistral Large 4 (Mistral AI) 0,091 1,06 21,1 
+Mistral Medium (Mistral AI) 0,0457 0,571 11,4 
+
+Valeurs en g CO₂ éq. par usage, relevées le 28 décembre 2026. Le résultat annuel les multiplie par 230 jours travaillés ; le total retient le milieu de la fourchette.
+
+Limites : l’entraînement des modèles, le réseau et votre propre équipement sont exclus. OpenAI, Anthropic et Google ne publient pas la taille de ces modèles : EcoLogits l’estime. N’utilisez pas ces chiffres pour classer les marques.
+
 ### À propos du stockage cloud
 
 L'empreinte estimable concernant la manipulation de données dans le cloud reste conditionnée aux études existantes avec des résultats disparates. Nous avons retenu les chiffres de l'étude Green Cloud Computing (2021), utilisée comme référence par la DINUM.
@@ -102,10 +123,12 @@ Les émissions liées aux déplacements professionnels sont calculées par kilom
 
 Mode de transport Valeur utilisée (kg CO₂ éq. / km) 
 
-Voiture (moyenne) 0,227607 kg CO₂ éq. / km 
-Train 0,00173 kg CO₂ éq. / km 
+Voiture (moyenne) 0,255652 kg CO₂ éq. / km 
+Train (TGV) 0,00293 kg CO₂ éq. / km 
 Avion (court/moyen courrier) 0,184661 kg CO₂ éq. / km 
 Vélo / Marche 0 kg CO₂ éq. / km 
+
+Valeurs au 28 décembre 2026. La calculatrice les actualise à chaque visite par l’API Impact CO₂ ; le train utilise le facteur du TGV.
 
 Sources : ADEME , Impact CO₂ .
 
@@ -171,16 +194,18 @@ Sources & détails | Mentions légales | Cookies | Accessibilité : non conforme
 
 # Sources & détails (EN) — https://myimpact.isit-europe.org/about-sustainable-it.html
 
+Skip to content 
+
 EN 
 FR 
-NL 
+NL – Nederlands 
 DE 
 ES 
 IT 
 
 ## Notes and details of the sources used in the Sustainable IT Calculator engine
 
-Version 1.3 — 2026 update by ggallon ( INR France ) 
+Version 1.4 — 2026 update by ggallon ( INR France ) 
 
 The Sustainable IT calculator is based on free and open data. The objective is to give everyone the possibility to calculate his or her digital environmental footprint in the context of his or her professional activity.
 
@@ -231,6 +256,25 @@ Sources:
 
 - UNSW Sydney — Video conferencing energy study 
 
+### About generative AI
+
+MyImpact uses factors calculated with EcoLogits 0.12.0 ( Rincé & Banse, 2025 ), an open-source library by GenAI Impact. They cover the electricity used by the servers to generate the answer and a share of the servers’ manufacturing. The three uses follow the scenarios of the EcoLogits calculator .
+
+Model Conversation (400 tokens) Report (5,000 tokens) Code (100,000 tokens) 
+
+GPT 6.2 Sol (OpenAI) 0.242 to 0.367 2.81 to 4.37 55.9 to 87 
+GPT 5.5 (OpenAI) 0.693 to 1.4 8.31 to 17.1 166 to 342 
+Claude Opus 5.5 (Anthropic) 0.505 to 0.942 5.95 to 11.4 118 to 228 
+Claude Sonnet 5.5 (Anthropic) 0.189 to 0.292 2.26 to 3.53 45 to 70.5 
+Gemini 4 Carbon (Google) 1.47 to 3.19 17.1 to 38.5 340 to 768 
+Gemini 3.8 Flash (Google) 0.561 to 0.943 6.58 to 11.4 131 to 226 
+Mistral Large 4 (Mistral AI) 0.091 1.06 21.1 
+Mistral Medium (Mistral AI) 0.0457 0.571 11.4 
+
+Values in g CO₂e per use, read on 28 December 2026. The annual result multiplies them by 230 working days; the total uses the middle of the range.
+
+Limits: model training, network transfer and your own device are excluded. OpenAI, Anthropic and Google do not publish the size of these models, so EcoLogits estimates it. Do not use these figures to rank brands.
+
 ### About cloud storage
 
 The carbon footprint associated with data manipulation in the cloud is subject to studies with disparate results. We have chosen to use the figures from the Green Cloud Computing study (2021) based on the work of Umweltbundesamt (the German federal environment agency), which provides a rational approach to the subject and is used as a reference by DINUM.
@@ -259,10 +303,12 @@ Business travel emissions are calculated per kilometre travelled, based on ADEME
 
 Mode of transport Value used (kg CO₂ eq. / km) 
 
-Car (average) 0.227607 kg CO₂ eq. / km 
-Train 0.00173 kg CO₂ eq. / km 
+Car (average) 0.255652 kg CO₂ eq. / km 
+Train (TGV) 0.00293 kg CO₂ eq. / km 
 Plane (short/medium haul) 0.184661 kg CO₂ eq. / km 
 Bike / Walking 0 kg CO₂ eq. / km 
+
+Values on 28 December 2026. The calculator refreshes them through the Impact CO₂ API on each visit; train uses the TGV (high-speed) factor.
 
 Sources: ADEME , Impact CO₂ .
 

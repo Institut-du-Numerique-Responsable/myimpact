@@ -30,6 +30,7 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 │
 ├── calculator.js              Logique de la calculatrice, commune aux 6 langues
 ├── devices-en.js              Équipements proposés, version anglaise (racine)
+├── ai-models.js               Impact des usages d'IA générative, généré
 ├── equipment-additions.js     Équipements récents et sources ajoutés à la liste
 ├── location-additions.js      Pays ajoutés au choix de localisation
 ├── impactco2-equivalents.js   Appel à l'API Impact CO₂ (ADEME)
@@ -46,6 +47,7 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 ├── CITATION.cff         Métadonnées de citation
 │
 ├── tools/build-seo.py   Générateur SEO (hreflang, JSON-LD, sitemap, llms-full)
+├── tools/build-ai-models.py   Générateur de ai-models.js (EcoLogits)
 ├── tests/               Contrôles statiques
 └── docs/                Cette documentation
 ```
@@ -64,8 +66,12 @@ Tout se passe dans le navigateur. Aucune réponse saisie n'est transmise.
 2. **Facteurs d'impact.** Chaque équipement porte deux facteurs : l'impact de
    **fabrication**, amorti sur la durée de vie déclarée, et la **consommation
    électrique** d'usage, multipliée par l'intensité carbone du mix électrique du
-   pays choisi. Ces valeurs sont figées dans `scripts-*.js` — elles ne sont pas
-   récupérées à distance.
+   pays choisi. Ces valeurs sont figées dans le `devices.js` de chaque
+   langue et dans `equipment-additions.js`. Seules les valeurs génériques ADEME
+   (portable et smartphone récents) suivent l'API Impact CO₂.
+   Pour l'**IA générative**, `ai-models.js` donne une fourchette par usage,
+   calculée avec EcoLogits. Le total en retient le milieu. Le mix électrique est
+   celui du fournisseur : le pays choisi ne change pas ce résultat.
 3. **Agrégation.** Les impacts sont additionnés et ramenés à une année, en
    kg CO₂e.
 4. **Équivalents.** `impactco2-equivalents.js` interroge l'API publique
@@ -92,9 +98,10 @@ sitemap — est **générée**, pas maintenue à la main : voir
 
 ## Mesure d'audience et consentement
 
-- **Matomo** auto-hébergé (`analytic.institutnr.org`), site n° 8.
+- **Matomo** auto-hébergé (`analytic.institutnr.org`), site n° 6 (`setSiteId` dans
+  `cookie-consent.js`).
 - **tarteaucitron** gère le consentement ; Matomo n'est activé qu'après accord,
-  via le service `matomocloud` configuré dans `cookie-consent.js`.
+  via le service `matomoinr` défini dans `cookie-consent.js`.
 - Aucune donnée n'est transmise à un tiers en dehors de Matomo et de l'appel
   Impact CO₂ décrit plus haut.
 

@@ -1,4 +1,4 @@
-/* globals deviceTypes */
+/* globals deviceTypes, aiModels */
 
 // Calculateur MyImpact, commun aux six langues, sans dépendance.
 // Chaque langue fournit ses équipements dans devices.js (devices-en.js à la
@@ -6,7 +6,7 @@
 // deviceTypes et countries avant DOMContentLoaded.
 //
 // Ces variables restent globales : impactco2-equivalents.js met à jour
-// CO2kmvoiture et CO2kmavion quand l'API Impact CO₂ répond.
+// CO2kmvoiture, CO2kmtrain et CO2kmavion quand l'API Impact CO₂ répond.
 var visioTools = [
     {"key": "google-meet", "name": "Google Meet", "usage": 0.16},
     {"key": "microsoft-teams", "name": "Microsoft Teams", "usage": 0.17},
@@ -36,7 +36,7 @@ var visioTools = [
   CO2GigaByteCloud = 0.2095,
   C02navigation_web = 10, // g CO2 eq / heure
   CO2kmvoiture = window.impactCO2Factors.car,
-  CO2kmtrain = 0.00173,
+  CO2kmtrain = window.impactCO2Factors.train,
   CO2kmavion = window.impactCO2Factors.planeMedium;
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -79,8 +79,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function fillVisioTools(select) {
-    visioTools.forEach(function (tool) {
+  function fillTools(select, tools) {
+    tools.forEach(function (tool) {
       select.appendChild(new Option(tool.name, tool.key));
     });
   }
@@ -108,7 +108,8 @@ document.addEventListener("DOMContentLoaded", function () {
       readNumber("impact_visio_annuel") +
       readNumber("impact_emails_without_attachments_annuel") +
       readNumber("impact_emails_with_attachments_annuel") +
-      readNumber("impact_surf_annuel");
+      readNumber("impact_surf_annuel") +
+      readNumber("impact_ai_annuel");
     var travel = readNumber("impact_plane_annuel") + readNumber("impact_train_annuel") + readNumber("impact_car_annuel");
     var total = digital + travel;
     var factors = window.impactCO2Factors;
@@ -208,6 +209,26 @@ document.addEventListener("DOMContentLoaded", function () {
     updateTotals();
   }
 
+  // Fourchette EcoLogits ; le total retient son milieu.
+  function updateAi() {
+    var low = 0;
+    var high = 0;
+    var model = aiModels.filter(function (candidate) {
+      return candidate.key === byId("ai_model").value;
+    })[0];
+    if (model) {
+      ["chat", "report", "code"].forEach(function (task) {
+        var kilosPerYear = positiveNumber(byId("ai_" + task).value) * 5 * numWeeks / 1000;
+        low += kilosPerYear * model[task][0];
+        high += kilosPerYear * model[task][1];
+      });
+    }
+    setText("impact_ai_min", low.toFixed(2));
+    setText("impact_ai_max", high.toFixed(2));
+    setText("impact_ai_annuel", ((low + high) / 2).toFixed(2));
+    updateTotals();
+  }
+
   function updateStorage() {
     var value = byId("storage_google").value;
     setText("storage_google_annuel", value !== "" ? (positiveNumber(value) * CO2GigaByteCloud).toFixed(2) : "0");
@@ -269,7 +290,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.querySelectorAll('[data-device-field="model"]').forEach(fillModels);
-  fillVisioTools(byId("visio_tool"));
+  fillTools(byId("visio_tool"), visioTools);
+  fillTools(byId("ai_model"), aiModels);
   document.addEventListener("change", function (event) {
     if (event.target.id === "select_country") updateCountry();
     if (event.target.matches("[data-device-field]")) updateDevice(event.target);
@@ -279,12 +301,16 @@ document.addEventListener("DOMContentLoaded", function () {
     window.impactCO2Ready.then(function () {
       updateCountry();
       fireChange(byId("deplacement_plane"));
+      fireChange(byId("deplacement_train"));
       fireChange(byId("deplacement_car"));
     });
   }
 
   ["visio_tool", "visio_hours", "visio_camera"].forEach(function (id) {
     byId(id).addEventListener("change", updateVisio);
+  });
+  ["ai_model", "ai_chat", "ai_report", "ai_code"].forEach(function (id) {
+    byId(id).addEventListener("change", updateAi);
   });
   byId("surf_hours").addEventListener("change", updateSurf);
   byId("storage_google").addEventListener("change", updateStorage);
