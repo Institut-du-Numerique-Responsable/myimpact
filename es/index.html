@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228d" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228d" defer></script>
+    <script src="../calculator.js?v=20261228e" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -482,7 +482,7 @@
                     <div class="pie"><div class="pie__value" id="p_carbon_footprint_per_resident"></div><div class="pie__segment" style="--bg: #fff; --offset: 0;"></div><div class="pie__segment" style="--bg: #0d3146;"></div></div>
                     <div class="results__chart__legend">
                       <div class="results__chart__legend__title">De la huella de carbono promedio de una persona en Francia</div>
-                      <div class="results__chart__legend__info">Media estimada de 9,9 toneladas de CO<sub>2</sub> eq. / habitante / año<br />(Fuente: SDES &amp; Carbone4)</div>
+                      <div class="results__chart__legend__info">Media estimada de 8,3 toneladas de CO<sub>2</sub> eq. / habitante / año<br />(Fuente: SDES &amp; Insee, 2025)</div>
                     </div>
                   </div>
                 </div>
@@ -496,6 +496,10 @@
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="results__grid__item -width-100" id="breakdown_block" hidden>
+              <h3 class="breakdown__title">Reparto por categoría</h3>
+              <ol class="breakdown" id="breakdown"></ol>
             </div>
             <div class="results__grid__item -width-100">
               <div class="results__equivalents">

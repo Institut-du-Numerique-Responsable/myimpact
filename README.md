@@ -137,12 +137,12 @@ Each factor is the average carbon intensity of the country in 2025, from [Electr
 | Email without attachment | 4 gCO₂e/message |
 | Email with attachment | 35 gCO₂e/message |
 | Cloud storage | 209.5 gCO₂e/GB/year |
-| Web browsing | 10 gCO₂e/hour |
+| Web browsing | 19.2 gCO₂e/hour |
 | Thermal car | 0.255652 kgCO₂e/km |
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 
-Video-conferencing factors vary by platform. Enabling the camera increases the usage estimate by a factor of 2.6; this concerns service usage and does not represent webcam manufacturing.
+Video-conferencing factors vary by platform. Each value is the average of three situations measured by Greenspector. The calculation multiplies it by 0.65 for audio only and by 1.70 with the camera on, a ratio of 2.6 between the two. These coefficients concern service usage and do not represent webcam manufacturing.
 
 ## Generative AI
 
@@ -175,6 +175,8 @@ MyImpact is a static website and does not expose an API key. Anonymous API reque
 Users can inspect the [Impact CO₂ carbon comparator](https://impactco2.fr/outils/comparateur#simulateur) and the [downloadable equivalent list](https://impactco2.fr/equivalents.csv). These comparisons are illustrative orders of magnitude, not avoided-emission claims.
 
 ## Sources and methodological references
+
+We reread these sources on 28 December 2026. [`docs/sources.md`](docs/sources.md), in French, gives the status of each factor, the three corrections made that day (average footprint in France, web browsing, video conferencing calculation), the remaining limits and the scientific publications consulted on arXiv and HAL.
 
 - [ADEME — Digital purchasing footprint calculator](https://agirpourlatransition.ademe.fr/particuliers/evaluer-son-impact/calculer-impact-achats/calculez-empreinte-carbone-achats-numeriques)
 - [ADEME — La face cachée du numérique](https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html)
@@ -290,6 +292,7 @@ Written in French, for the team that maintains the site:
 | [`docs/architecture.md`](docs/architecture.md) | File layout, calculation flow, analytics, security headers and CSP |
 | [`docs/deploiement.md`](docs/deploiement.md) | Publishing to production, post-deployment checks, rollback, prod/repository comparison |
 | [`docs/seo.md`](docs/seo.md) | SEO generator, files for answer engines, attribution, IndexNow |
+| [`docs/sources.md`](docs/sources.md) | Source register, in French: value, file, source and status of each factor, known gaps |
 | [`docs/maintenance.md`](docs/maintenance.md) | Third-party library updates, impact factors, adding a language, legal notices, schedule |
 
 ## Contributors and history

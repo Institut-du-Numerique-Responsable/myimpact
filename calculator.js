@@ -23,7 +23,13 @@ var visioTools = [
   ],
   numWeeks = 46,
   CO2GigaByteCloud = 0.2095,
-  C02navigation_web = 10, // g CO2 eq / heure
+  // Nos Gestes Climat : moyenne de deux scénarios de l'étude ADEME-Arcom 2024.
+  C02navigation_web = 19.2, // g CO2 eq / heure
+  // Greenspector 2021, moyennes d'une minute : 0,237 g sur trois situations,
+  // 0,403 g avec caméra et 2,6 fois moins en audio seul. Les valeurs par outil
+  // sont des moyennes des trois situations : ces rapports les ramènent à chacune.
+  VISIO_CAMERA = 0.403 / 0.237,
+  VISIO_AUDIO = 0.403 / 2.6 / 0.237,
   CO2kmvoiture = window.impactCO2Factors.car,
   CO2kmtrain = window.impactCO2Factors.train,
   CO2kmavion = window.impactCO2Factors.planeMedium;
@@ -38,14 +44,33 @@ document.addEventListener("DOMContentLoaded", function () {
     return document.getElementById(id);
   }
 
-  function setText(id, text) {
+  var lang = document.documentElement.lang || "en";
+
+  // Un nombre s'affiche selon la langue de la page (« 1 234,5 » en français).
+  // data-raw garde la valeur que les totaux relisent.
+  function setText(id, text, digits) {
     var element = byId(id);
-    if (element) element.textContent = text;
+    if (!element) return;
+    if (text === "" || isNaN(text)) {
+      element.textContent = text;
+      return;
+    }
+    if (digits === undefined) digits = (String(text).split(".")[1] || "").length;
+    element.dataset.raw = text;
+    element.textContent = Number(text).toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function rawNumber(element) {
+    return element ? Number(element.dataset.raw || element.textContent) : 0;
   }
 
   function readNumber(id) {
-    var element = byId(id);
-    return element ? Number(element.textContent) : 0;
+    return rawNumber(byId(id));
+  }
+
+  // Au-delà de 100 kg, les décimales n'apportent rien.
+  function setTotal(id, value) {
+    setText(id, value.toFixed(2), value >= 100 ? 0 : 2);
   }
 
   function positiveNumber(value) {
@@ -80,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updatePie(id, percent) {
-    setText(id, percent.toFixed(1) + "%");
+    setText(id, (percent / 100).toLocaleString(lang, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }));
     var segments = document.querySelectorAll("#" + id + " ~ .pie__segment");
     if (segments.length < 2) return;
     var first = Math.min(Number(percent.toFixed()), 100);
@@ -108,28 +133,59 @@ document.addEventListener("DOMContentLoaded", function () {
     byId("total_equivalent").hidden = !(readNumber("total_impact") > 0);
   }
 
+  // Répartition par rubrique, la plus lourde en premier. Chaque ligne reprend
+  // le titre de sa rubrique : aucun libellé à traduire.
+  function updateBreakdown(parts, total) {
+    var list = byId("breakdown");
+    if (!list) return;
+    byId("breakdown_block").hidden = !(total > 0);
+    list.textContent = "";
+    Object.keys(parts).filter(function (id) {
+      return parts[id] > 0;
+    }).sort(function (a, b) {
+      return parts[b] - parts[a];
+    }).forEach(function (id) {
+      var row = document.createElement("li");
+      var name = document.createElement("span");
+      var bar = document.createElement("span");
+      var value = document.createElement("span");
+      name.textContent = document.querySelector("#" + id + " .section__title").textContent;
+      bar.className = "breakdown__bar";
+      bar.style.setProperty("--share", String(parts[id] / total));
+      value.textContent = parts[id].toLocaleString(lang, { maximumFractionDigits: parts[id] >= 100 ? 0 : 1 }) +
+        " kg CO₂e · " + (parts[id] / total).toLocaleString(lang, { style: "percent" });
+      row.appendChild(name);
+      row.appendChild(bar);
+      row.appendChild(value);
+      list.appendChild(row);
+    });
+  }
+
   function updateTotals() {
     var devices = 0;
     document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
-      devices += Number(element.textContent);
+      devices += rawNumber(element);
     });
-    var digital = devices +
-      readNumber("storage_google_annuel") +
-      readNumber("impact_visio_annuel") +
-      readNumber("impact_emails_without_attachments_annuel") +
-      readNumber("impact_emails_with_attachments_annuel") +
-      readNumber("impact_surf_annuel") +
-      readNumber("impact_ai_annuel");
     var travel = readNumber("impact_plane_annuel") + readNumber("impact_train_annuel") + readNumber("impact_car_annuel");
+    var parts = {
+      "device": devices,
+      "online": readNumber("impact_visio_annuel") + readNumber("impact_surf_annuel"),
+      "ai": readNumber("impact_ai_annuel"),
+      "cloud": readNumber("storage_google_annuel"),
+      "emails": readNumber("impact_emails_without_attachments_annuel") + readNumber("impact_emails_with_attachments_annuel"),
+      "business-trips": travel
+    };
+    var digital = parts.device + parts.online + parts.ai + parts.cloud + parts.emails;
     var total = digital + travel;
     var factors = window.impactCO2Factors;
 
-    setText("total_impact_numerique", digital.toFixed(2));
-    setText("total_impact_deplacement", travel.toFixed(2));
-    setText("total_impact", total.toFixed(2));
-    setText("total_bar", total.toFixed(2));
-    // 9,9 t : empreinte moyenne d'un habitant en France ; 2 t : cible 2050.
-    updatePie("p_carbon_footprint_per_resident", total / 1000 / 9.9 * 100);
+    setTotal("total_impact_numerique", digital);
+    setTotal("total_impact_deplacement", travel);
+    setTotal("total_impact", total);
+    setTotal("total_bar", total);
+    // 8,3 t : empreinte moyenne d'un habitant en France en 2025 (SDES, Insee) ;
+    // 2 t : cible 2050.
+    updatePie("p_carbon_footprint_per_resident", total / 1000 / 8.3 * 100);
     updatePie("p_target_2050", total / 1000 / 2 * 100);
 
     setText("impact_eq_beef_meal", countOf(total / factors.mealBeef));
@@ -143,6 +199,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("impact_eq_laptop", countOf(total / factors.laptop));
     setText("impact_eq_smartphone", countOf(total / factors.smartphone));
     updateEquivalent();
+    updateBreakdown(parts, total);
   }
 
   function updateCountry() {
@@ -184,8 +241,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     var hours = byId("visio_hours").value;
     if (tool.length > 0 && hours !== "") {
-      weekly = positiveNumber(hours) * 60 * tool[0].usage / 1000;
-      if (byId("visio_camera").value === "on") weekly = weekly * 2.6;
+      weekly = positiveNumber(hours) * 60 * tool[0].usage / 1000 *
+        (byId("visio_camera").value === "on" ? VISIO_CAMERA : VISIO_AUDIO);
       annual = weekly * numWeeks;
     }
     showHint("visio_tool", tool.length === 0 && positiveNumber(hours) > 0);

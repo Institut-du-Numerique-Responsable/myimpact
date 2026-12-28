@@ -5,12 +5,12 @@
     <meta name="description" content="Misura l’impronta carbonica di dispositivi e usi digitali professionali con MyImpact, la calcolatrice gratuita della rete europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228d" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228d" defer></script>
+    <script src="../calculator.js?v=20261228e" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -480,7 +480,7 @@
                     <div class="pie"><div class="pie__value" id="p_carbon_footprint_per_resident"></div><div class="pie__segment" style="--bg: #fff; --offset: 0;"></div><div class="pie__segment" style="--bg: #0d3146;"></div></div>
                     <div class="results__chart__legend">
                       <div class="results__chart__legend__title">Dell'impronta carbonica media di una persona in Francia</div>
-                      <div class="results__chart__legend__info">Media stimata di 9,9 tonnellate di CO<sub>2</sub> eq. / abitante / anno<br />(Fonte: SDES &amp; Carbone4)</div>
+                      <div class="results__chart__legend__info">Media stimata di 8,3 tonnellate di CO<sub>2</sub> eq. / abitante / anno<br />(Fonte: SDES &amp; Insee, 2025)</div>
                     </div>
                   </div>
                 </div>
@@ -494,6 +494,10 @@
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="results__grid__item -width-100" id="breakdown_block" hidden>
+              <h3 class="breakdown__title">Ripartizione per voce</h3>
+              <ol class="breakdown" id="breakdown"></ol>
             </div>
             <div class="results__grid__item -width-100">
               <div class="results__equivalents">

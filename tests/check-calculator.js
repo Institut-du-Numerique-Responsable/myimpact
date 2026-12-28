@@ -28,7 +28,7 @@ const set = (id, value) => {
   byId(id).value = value;
   byId(id).dispatchEvent({ type: "change" });
 };
-const read = (id) => Number(byId(id).textContent);
+const read = (id) => Number(byId(id).dataset.raw || byId(id).textContent);
 const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, `${id} : ${read(id)} au lieu de ${expected}`);
 
 const model = byId("model");
@@ -101,12 +101,20 @@ function choose(type, prefix) {
   assert.equal(byId("visio_tool_hint").hidden, false);
   set("visio_tool", "zoom");
   assert.equal(byId("visio_tool_hint").hidden, true);
-  near("impact_visio_annuel", 5 * 60 * 0.22 / 1000 * 2.6 * 46);
+  // Caméra allumée : 0,403 / 0,237 ; éteinte : 2,6 fois moins.
+  const visio = 5 * 60 * 0.22 / 1000 * 0.403 / 0.237 * 46;
+  near("impact_visio_annuel", visio);
+  byId("visio_camera").value = "off";
+  set("visio_tool", "zoom");
+  near("impact_visio_annuel", visio / 2.6);
+  byId("visio_camera").value = "on";
+  set("visio_tool", "zoom");
   set("surf_hours", "10");
-  near("impact_surf_annuel", 4.6);
+  near("impact_surf_annuel", 10 * 19.2 / 1000 * 46);
   set("storage_google", "100");
   near("storage_google_annuel", 20.95);
-  near("total_impact_numerique", 9.2 + 16.1 + 7.89 + 4.6 + 20.95);
+  const digital = 9.2 + 16.1 + visio + 8.832 + 20.95;
+  near("total_impact_numerique", digital);
 
   // IA : 20 conversations et 1 rapport par jour, 230 jours, milieu de la fourchette.
   const model55 = context.aiModels.find((candidate) => candidate.key === "gpt-5.5");
@@ -120,7 +128,7 @@ function choose(type, prefix) {
   near("impact_ai_min", (20 * 0.6929 + 8.31) * 230 / 1000);
   near("impact_ai_max", (20 * 1.399 + 17.14) * 230 / 1000);
   near("impact_ai_annuel", 7.74);
-  near("total_impact_numerique", 58.74 + 7.74);
+  near("total_impact_numerique", digital + 7.74);
   set("ai_code", "-1");
   near("impact_ai_annuel", 7.74);
   set("ai_model", "placeholder");
@@ -130,9 +138,14 @@ function choose(type, prefix) {
   near("impact_car_annuel", 255.65);
   set("deplacement_train", "1000");
   near("impact_train_annuel", 2.93);
+  // Répartition : quatre rubriques non nulles (web, cloud, e-mails, déplacements).
+  const rows = [];
+  byId("breakdown").appendChild = (row) => rows.push(row);
   set("deplacement_plane", "1000");
   near("impact_plane_annuel", 184.66);
-  near("total_impact", 58.74 + 255.65 + 2.93 + 184.66);
+  near("total_impact", digital + 255.65 + 2.93 + 184.66);
+  assert.equal(rows.length, 4);
+  assert.equal(byId("breakdown_block").hidden, false);
 
   assert.equal(read("total_bar"), read("total_impact"));
   assert.equal(byId("total_equivalent").hidden, false);

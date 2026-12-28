@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Sources &amp; calculation details" />
     <meta name="twitter:description" content="Notes and details of the sources and calculation values used in the MyImpact Sustainable IT carbon footprint calculator." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228d" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228e" />
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="img/android-chrome-192x192.png" sizes="192x192" />
@@ -215,6 +215,7 @@
               <h2 class="section__title">About video conferencing</h2>
               <div class="section__intro">
                 <p>Free and open data are still relatively unavailable for video conferencing tools. The calculator is based on data published by Greenspector (2021), covering 12 major platforms.</p>
+                <p>Greenspector measured each tool on a smartphone, for one minute, with audio only, with the camera on and with screen sharing. The calculator starts from the average of these three situations for each tool. It multiplies that average by 0.65 for audio only and by 1.70 with the camera on: these are the average ratios of the study (0.155 g, 0.403 g and 0.237 g per minute).</p>
                 <p>The figure used remains an approximation that will need to be refined over time as new data becomes available.</p>
                 <p>Sources:</p>
                 <ul>
@@ -272,11 +273,11 @@
             <header class="section__header">
               <h2 class="section__title">About web browsing</h2>
               <div class="section__intro">
-                <p>ADEME data allows us to estimate the energy cost of browsing the Internet. This figure, updated in the second half of 2022 by ADEME, has enabled us to readjust the calculation proposed by our calculator to better estimate the carbon cost of one hour of Internet browsing.</p>
+                <p>Nos Gestes Climat uses the average of two scenarios from the ADEME and Arcom study of October 2024, on a smartphone and a mobile network: 8.69 g CO₂ eq. per hour for music streaming and 29.66 g for high-definition video. Nos Gestes Climat calls this average a strong assumption.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Activity</th><th scope="col" style="padding:.5rem;text-align:right;">Value used</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Web browsing</td><td style="padding:.5rem;text-align:right;">10 g CO₂ eq. / hour</td></tr>
+                    <tr><td style="padding:.5rem;">Web browsing</td><td style="padding:.5rem;text-align:right;">19.2 g CO₂ eq. / hour</td></tr>
                   </tbody>
                 </table>
                 <p>Source: <a href="https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet" target="_blank" title="nosgestesclimat.fr — Internet carbon footprint documentation - New tab">nosgestesclimat.fr — Internet carbon footprint documentation</a>.</p>
@@ -342,6 +343,19 @@
             </header>
           </section>
 
+          <section class="section">
+            <header class="section__header">
+              <h2 class="section__title">Source verification</h2>
+              <div class="section__intro">
+                <p>We reread the source of each factor on 28 December 2026 and corrected three gaps: the average footprint in France (8.3 t CO₂ eq. per person in 2025, instead of 9.9 t), web browsing (19.2 g per hour, instead of 10 g) and the video conferencing calculation, which overestimated this item by about 50%.</p>
+                <p>Three limits remain:</p>
+                <p><strong>Emails.</strong> The ADEME guide we cite does not contain the 4 g and 35 g values. They seem to come from another ADEME guide, published in 2022, which we could not open. A 2026 scientific paper considers these orders of magnitude too high for an email without an attachment.</p>
+                <p><strong>Video conferencing.</strong> The measurement was made on a smartphone and partly counts the device, which the equipment section already covers.</p>
+                <p><strong>2 t target for 2050.</strong> The Paris Agreement sets no quota per person. This value is a common order of magnitude in France.</p>
+                <p>The <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact/blob/main/docs/sources.md" target="_blank" rel="noopener" title="Source register on GitHub, in French - New tab">source register</a> (in French) gives the file, source and status of each value, and lists what we could not check.</p>
+              </div>
+            </header>
+          </section>
           <section class="section">
             <header class="section__header">
               <h2 class="section__title">Principle of continuous improvement</h2>

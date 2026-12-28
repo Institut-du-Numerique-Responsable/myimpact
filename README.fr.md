@@ -137,12 +137,12 @@ Chaque facteur est l'intensité carbone moyenne du pays en 2025, d'après [Elect
 | Email sans pièce jointe | 4 gCO₂e/message |
 | Email avec pièce jointe | 35 gCO₂e/message |
 | Stockage cloud | 209.5 gCO₂e/Go/an |
-| Navigation web | 10 gCO₂e/heure |
+| Navigation web | 19.2 gCO₂e/heure |
 | Voiture thermique | 0.255652 kgCO₂e/km |
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Vol moyen-courrier | 0.184661 kgCO₂e/km |
 
-Les facteurs de visioconférence varient selon la plateforme. Activer la caméra multiplie l'estimation d'usage par 2,6 ; ce coefficient porte sur l'usage du service et ne représente pas la fabrication de la webcam.
+Les facteurs de visioconférence varient selon la plateforme. Chaque valeur est la moyenne de trois situations mesurées par Greenspector. Le calcul la multiplie par 0,65 en audio seul et par 1,70 avec caméra, soit un rapport de 2,6 entre les deux. Ces coefficients portent sur l'usage du service et ne représentent pas la fabrication de la webcam.
 
 ## IA générative
 
@@ -175,6 +175,8 @@ MyImpact est un site statique et n'expose aucune clé d'API. Les requêtes anony
 Les utilisateurs peuvent consulter le [comparateur carbone Impact CO₂](https://impactco2.fr/outils/comparateur#simulateur) et la [liste téléchargeable des équivalences](https://impactco2.fr/equivalents.csv). Ces comparaisons sont des ordres de grandeur illustratifs, et non des allégations d'émissions évitées.
 
 ## Sources et références méthodologiques
+
+Nous avons relu ces sources le 28 décembre 2026. [`docs/sources.md`](docs/sources.md) donne le statut de chaque facteur, les trois corrections du jour (empreinte moyenne en France, navigation web, calcul de la visioconférence), les limites qui restent et les publications scientifiques consultées sur arXiv et HAL.
 
 - [ADEME — Calculatrice de l'empreinte des achats numériques](https://agirpourlatransition.ademe.fr/particuliers/evaluer-son-impact/calculer-impact-achats/calculez-empreinte-carbone-achats-numeriques)
 - [ADEME — La face cachée du numérique](https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html)
@@ -290,6 +292,7 @@ Rédigée en français, pour l'équipe qui maintient le site :
 | [`docs/architecture.md`](docs/architecture.md) | Organisation des fichiers, déroulé du calcul, mesure d'audience, en-têtes de sécurité et CSP |
 | [`docs/deploiement.md`](docs/deploiement.md) | Mise en production, contrôles après déploiement, retour arrière, comparaison prod/dépôt |
 | [`docs/seo.md`](docs/seo.md) | Générateur SEO, fichiers pour les moteurs de réponse, attribution, IndexNow |
+| [`docs/sources.md`](docs/sources.md) | Registre des sources : valeur, fichier, source et statut de chaque facteur, écarts connus |
 | [`docs/maintenance.md`](docs/maintenance.md) | Mises à jour des bibliothèques tierces, facteurs d'impact, ajout d'une langue, mentions légales, calendrier |
 
 ## Contributeurs et historique
