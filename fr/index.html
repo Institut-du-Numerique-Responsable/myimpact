@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228q" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228r" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228r" defer></script>
+    <script src="../calculator.js?v=20261228s" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -235,87 +235,114 @@
               <p>Les données sont principalement issues du centre de ressources sur les bilans de gaz à effet de serre de l'<a href="https://base-empreinte.ademe.fr/" target="_blank" rel="noopener" title="ADEME - Nouvel onglet">ADEME</a>, le programme <a href="https://www.energystar.gov/" target="_blank" rel="noopener" title="ENERGY STAR - Nouvel onglet">ENERGY STAR</a> et l'outil en ligne NUTS, datalake regroupant les données des fabricants autour des émissions de GES.</p>
             </details>
           </div>
-          <nav class="direct-access" aria-label="Sommaire">
-            <details class="more"><summary>Sommaire</summary>
-            <ul class="direct-access__list">
-              <li><a class="direct-access__link" href="#device">Équipements</a></li>
-              <li><a class="direct-access__link" href="#online">Usages web</a></li>
-              <li><a class="direct-access__link" href="#ai">IA générative</a></li>
-              <li><a class="direct-access__link" href="#cloud">Stockage Cloud</a></li>
-              <li><a class="direct-access__link" href="#emails">Envoi d'emails</a></li>
-              <li><a class="direct-access__link" href="#business-trips">Déplacements Pro</a></li>
-              <li><a class="direct-access__link" href="#total_impact_section">Mon impact en kg eq. CO<sub>2</sub> / an</a></li>
-            </ul>
-            </details>
-          </nav>
         </div>
       </div>
     </header>
     <main id="main">
     <div id="page">
       <div id="content">
-        <div class="background-image"></div>
         <div id="data">
+          <aside class="summary" id="breakdown_block" aria-labelledby="breakdown_title">
+            <div class="total-bar">
+              <p>Mon impact total <span class="total-bar__value"><strong id="total_bar">0</strong> kg CO₂e / an</span></p>
+              <p class="total-bar__equivalent" id="total_equivalent" hidden>= <span id="total_equivalent_text"></span> <button type="button" id="next_equivalent">Autre exemple</button></p>
+              <a href="#total_impact_section">Voir le détail</a>
+            </div>
+            <div class="summary__map">
+              <h2 class="summary__title" id="breakdown_title">Répartition par poste</h2>
+              <p id="breakdown_empty">Renseignez une rubrique pour voir la répartition.</p>
+              <svg class="dots" id="dots" viewBox="0 0 20 10" aria-hidden="true" focusable="false"></svg>
+              <p class="dots__caption">Un point vaut <span id="dot_unit">10</span> kg CO₂e. Le trait marque 2 tonnes par an, l’objectif 2050 par personne.</p>
+              <ul class="breakdown" id="breakdown">
+                <li><a class="part" href="#device">Équipements<span class="part__value" id="part_device"></span><span class="part__share" id="share_device"></span></a></li>
+                <li><a class="part" href="#online">Usages web<span class="part__value" id="part_online"></span><span class="part__share" id="share_online"></span></a></li>
+                <li><a class="part" href="#ai">IA générative<span class="part__value" id="part_ai"></span><span class="part__share" id="share_ai"></span></a></li>
+                <li><a class="part" href="#cloud">Stockage Cloud<span class="part__value" id="part_cloud"></span><span class="part__share" id="share_cloud"></span></a></li>
+                <li><a class="part" href="#emails">Envoi d'emails<span class="part__value" id="part_emails"></span><span class="part__share" id="share_emails"></span></a></li>
+                <li><a class="part" href="#business-trips">Déplacements Pro<span class="part__value" id="part_business-trips"></span><span class="part__share" id="share_business-trips"></span></a></li>
+              </ul>
+            </div>
+            <div id="levers_block" hidden>
+              <h2 class="summary__title">Ce que je peux réduire</h2>
+              <ol class="levers" id="levers">
+                <li id="lever_lifetime" hidden><span>Garder mes équipements 2 ans de plus</span><strong id="lever_lifetime_value"></strong></li>
+                <li id="lever_camera" hidden><span>Couper la caméra en visio</span><strong id="lever_camera_value"></strong></li>
+                <li id="lever_ai" hidden><span>Passer au modèle d'IA le plus sobre de la liste</span><strong id="lever_ai_value"></strong></li>
+                <li id="lever_attachments" hidden><span>Envoyer un lien plutôt qu'une pièce jointe</span><strong id="lever_attachments_value"></strong></li>
+                <li id="lever_hosting" hidden><span>Héberger mes données en France</span><strong id="lever_hosting_value"></strong></li>
+                <li id="lever_train" hidden><span>Prendre le train plutôt que la voiture</span><strong id="lever_train_value"></strong></li>
+              </ol>
+              <p>Économie par an, calculée sur votre saisie.</p>
+            </div>
+          </aside>
           <section id="device" class="section">
             <header class="section__header">
               <h2 class="section__title">Équipements</h2>
               <div class="section__intro">
-                <p>La fabrication des équipements représente une très grande majorité de l’empreinte du numérique. Les besoins moyens en matière et ressources pour la fabrication d’un équipement bureautique représentent plus de 70% du bilan environnemental de son cycle de vie sur une durée moyenne d’utilisation de 5 ans. (<a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="Source : ADEME - Nouvel onglet">Source : ADEME</a>)</p>
+                <p>La fabrication des équipements représente une très grande majorité de l’empreinte du numérique. Les besoins moyens en matière et ressources pour la fabrication d’un équipement bureautique représentent plus de 70% du bilan environnemental de son cycle de vie sur une durée moyenne d’utilisation de 5 ans. (<a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="Source : ADEME - Nouvel onglet">Source : ADEME</a>)</p>
                 <details class="more"><summary>En savoir plus<span class="sr-only"> – Équipements</span></summary><p>L'impact lié à la fabrication est une équivalence en kgCO2 donné par le constructeur selon le modèle.<br />La durée d'utilisation permet de vous rendre compte de l'impact total lié à votre usage avec cet équipement et de calculer une moyenne par an en incluant l'impact lié à la fabrication.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="select_country">Ma localisation</label>
-                <div class="answer">
-                  <select name="select_country" id="select_country">
-                    <option value="fr" selected="selected">France</option>
-                    <option value="be">Belgique</option>
-                    <option value="ch">Suisse</option>
-                    <option value="de">Allemagne</option>
-                    <option value="at">Autriche</option>
-                    <option value="es">Espagne</option>
-                    <option value="it">Italie</option>
-                    <option value="nl">Pays-Bas</option>
-                    <option value="lu">Luxembourg</option>
-                    <option value="ma">Maroc</option>
-                    <option value="tn">Tunisie</option>
-                    <option value="gb">Royaume-Uni</option>
-                    <option value="pl">Pologne</option>
-                    <option value="ro">Roumanie</option>
-                    <option value="pt">Portugal</option>
-                  </select>
+                <div class="field">
+                  <label class="question" for="select_country">Ma localisation</label>
+                  <div class="answer">
+                    <select name="select_country" id="select_country">
+                      <option value="fr" selected="selected">France</option>
+                      <option value="be">Belgique</option>
+                      <option value="ch">Suisse</option>
+                      <option value="de">Allemagne</option>
+                      <option value="at">Autriche</option>
+                      <option value="es">Espagne</option>
+                      <option value="it">Italie</option>
+                      <option value="nl">Pays-Bas</option>
+                      <option value="lu">Luxembourg</option>
+                      <option value="ma">Maroc</option>
+                      <option value="tn">Tunisie</option>
+                      <option value="gb">Royaume-Uni</option>
+                      <option value="pl">Pologne</option>
+                      <option value="ro">Roumanie</option>
+                      <option value="pt">Portugal</option>
+                    </select>
+                  </div>
                 </div>
                 <fieldset class="groupe" data-device-id="1">
                   <legend class="device-title">Mon équipement n°1</legend>
                   <div class="groupe__inner">
                     <div class="qOne">
-                      <label class="question" for="model">Modèle</label>
-                      <div class="answer">
-                        <select data-device-field="model" name="model" id="model"><option value="placeholder">Choisissez...</option></select>
+                      <div class="field">
+                        <label class="question" for="model">Modèle</label>
+                        <div class="answer">
+                          <select data-device-field="model" name="model" id="model"><option value="placeholder">Choisissez...</option></select>
+                        </div>
                       </div>
                     </div>
                     <div class="qTwo">
-                      <label class="question" for="lifetime">Durée d'utilisation (années)</label>
-                      <div class="answer">
-                        <select data-device-field="lifetime" id="lifetime" name="lifetime">
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3" selected=selected>3</option>
-                          <option value="4">4</option>
-                          <option value="5">5</option>
-                          <option value="6">6</option>
-                        </select>
+                      <div class="field">
+                        <label class="question" for="lifetime">Durée d'utilisation (années)</label>
+                        <div class="answer">
+                          <select data-device-field="lifetime" id="lifetime" name="lifetime">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3" selected=selected>3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                          </select>
+                        </div>
                       </div>
                     </div>
                     <div class="qThree">
-                      <label class="question" for="quantity">Quantité</label>
-                      <div class="answer"><input type="number" data-device-field="quantity" id="quantity" name="quantity" min="1" value="1"></div>
+                      <div class="field">
+                        <label class="question" for="quantity">Quantité</label>
+                        <div class="answer"><input type="number" inputmode="decimal" data-device-field="quantity" id="quantity" name="quantity" min="1" value="1"></div>
+                      </div>
                     </div>
                   </div>
                 </fieldset>
                 <button class="add-device" data-remove-label="Retirer" type="button">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="40%" style="margin-right: 1rem;" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></svg>
                   Ajouter un équipement
                 </button>
               </div>
@@ -343,7 +370,7 @@
             <header class="section__header">
               <h2 class="section__title">Usages web</h2>
               <div class="section__intro">
-                <p>Aujourd'hui, la consommation de vidéo représente plus de 60% de la bande passante mondiale<br />(<a href="https://theshiftproject.org/lean-ict/" target="_blank" title="Source : The Shift Project - Nouvel onglet">Source : The Shift Project</a>).</p>
+                <p>Aujourd'hui, la consommation de vidéo représente plus de 60% de la bande passante mondiale<br />(<a href="https://theshiftproject.org/lean-ict/" target="_blank" title="Source : The Shift Project - Nouvel onglet">Source : The Shift Project</a>).</p>
               </div>
             </header>
             <div class="section__main">
@@ -356,25 +383,31 @@
                 <div class="groupe">
                   <div class="groupe__inner">
                     <div class="visio-hours-wrapper">
-                      <label class="question" for="visio_hours">Heures de visio par semaine</label>
-                      <div class="answer">
-                        <input type="number" id="visio_hours" name="visio_hours" min="0">
+                      <div class="field">
+                        <label class="question" for="visio_hours">Heures de visio par semaine</label>
+                        <div class="answer">
+                          <input type="number" inputmode="decimal" id="visio_hours" name="visio_hours" min="0">
+                        </div>
                       </div>
                     </div>
                     <div>
-                      <label class="question" for="visio_camera">Caméra le plus souvent...</label>
-                      <div class="answer">
-                        <select id="visio_camera" name="visio_camera">
-                          <option value="on">Allumée</option>
-                          <option value="off">Éteinte</option>
-                        </select>
+                      <div class="field">
+                        <label class="question" for="visio_camera">Caméra le plus souvent...</label>
+                        <div class="answer">
+                          <select id="visio_camera" name="visio_camera">
+                            <option value="on">Allumée</option>
+                            <option value="off">Éteinte</option>
+                          </select>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <label class="question" for="surf_hours">Heures de navigation web par semaine (veille, édition de fichiers collaboratifs en ligne & recherches Internet, etc.)</label>
-                <div class="answer">
-                  <input type="number" id="surf_hours" name="surf_hours" min="0">
+                <div class="field">
+                  <label class="question" for="surf_hours">Heures de navigation web par semaine (veille, édition de fichiers collaboratifs en ligne & recherches Internet, etc.)</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="surf_hours" name="surf_hours" min="0">
+                  </div>
                 </div>
               </div>
               <div class="boxes">
@@ -402,18 +435,24 @@
                   <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Choisissez un modèle pour compter ces usages.</p>
-                <label class="question" for="ai_chat">Conversations courtes par jour (environ 400 tokens générés)</label>
-                <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
-                <label class="question" for="ai_report">Rapports de 5 pages par jour (environ 5 000 tokens)</label>
-                <div class="answer"><input type="number" id="ai_report" name="ai_report" min="0"></div>
-                <label class="question" for="ai_code">Tâches de code par jour (environ 100 000 tokens)</label>
-                <div class="answer"><input type="number" id="ai_code" name="ai_code" min="0"></div>
+                <div class="field">
+                  <label class="question" for="ai_chat">Conversations courtes par jour (environ 400 tokens générés)</label>
+                  <div class="answer"><input type="number" inputmode="decimal" id="ai_chat" name="ai_chat" min="0"></div>
+                </div>
+                <div class="field">
+                  <label class="question" for="ai_report">Rapports de 5 pages par jour (environ 5 000 tokens)</label>
+                  <div class="answer"><input type="number" inputmode="decimal" id="ai_report" name="ai_report" min="0"></div>
+                </div>
+                <div class="field">
+                  <label class="question" for="ai_code">Tâches de code par jour (environ 100 000 tokens)</label>
+                  <div class="answer"><input type="number" inputmode="decimal" id="ai_code" name="ai_code" min="0"></div>
+                </div>
               </div>
               <div class="boxes">
                 <div class="box">
                   <h3>ANNUEL <span class="block-unit">(kg CO₂e)</span></h3>
                   <div id="impact_ai_annuel">0</div>
-                  <p style="padding-top:1rem;font-size:1.4rem;">Fourchette : <span id="impact_ai_min">0</span> à <span id="impact_ai_max">0</span></p>
+                  <p class="range">Fourchette : <span id="impact_ai_min">0</span> à <span id="impact_ai_max">0</span></p>
                 </div>
               </div>
             </div>
@@ -428,16 +467,20 @@
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="storage_google">Mon stockage Cloud en Go</label>
-                <div class="answer"><input type="number" name="storage_google" id="storage_google" min="0"></div>
-                <label class="question" for="storage_region">Mes données sont hébergées</label>
-                <div class="answer"><select id="storage_region" name="storage_region"><option value="fr">en France</option><option value="ie" selected>en Europe, hors France</option><option value="us">aux États-Unis</option></select></div>
+                <div class="field">
+                  <label class="question" for="storage_google">Mon stockage Cloud en Go</label>
+                  <div class="answer"><input type="number" inputmode="decimal" name="storage_google" id="storage_google" data-step="50" min="0"></div>
+                </div>
+                <div class="field">
+                  <label class="question" for="storage_region">Mes données sont hébergées</label>
+                  <div class="answer"><select id="storage_region" name="storage_region"><option value="fr">en France</option><option value="ie" selected>en Europe, hors France</option><option value="us">aux États-Unis</option></select></div>
+                </div>
               </div>
               <div class="boxes">
                 <div class="box">
                   <h3>ANNUEL <span class="block-unit">(kg CO₂e)</span></h3>
                   <div id="storage_google_annuel"></div>
-                  <p style="padding-top:1rem;font-size:1.4rem;">Fourchette : <span id="storage_min">0</span> à <span id="storage_max">0</span></p>
+                  <p class="range">Fourchette : <span id="storage_min">0</span> à <span id="storage_max">0</span></p>
                 </div>
               </div>
             </div>
@@ -452,13 +495,17 @@
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="num_emails_without_attachments">Nombre d'emails envoyés par jour (SANS pièce-jointe)</label>
-                <div class="answer">
-                  <input type="number" id="num_emails_without_attachments" name="num_emails_without_attachments" min="0">
+                <div class="field">
+                  <label class="question" for="num_emails_without_attachments">Nombre d'emails envoyés par jour (SANS pièce-jointe)</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="num_emails_without_attachments" data-step="5" name="num_emails_without_attachments" min="0">
+                  </div>
                 </div>
-                <label class="question" for="num_emails_with_attachments">Nombre d'emails envoyés par jour (AVEC pièce-jointe)</label>
-                <div class="answer">
-                  <input type="number" id="num_emails_with_attachments" name="num_emails_with_attachments" min="0">
+                <div class="field">
+                  <label class="question" for="num_emails_with_attachments">Nombre d'emails envoyés par jour (AVEC pièce-jointe)</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="num_emails_with_attachments" data-step="1" name="num_emails_with_attachments" min="0">
+                  </div>
                 </div>
               </div>
               <div class="boxes">
@@ -480,21 +527,29 @@
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="deplacement_plane">Nombre de kilomètres parcourus en avion / an</label>
-                <div class="answer">
-                  <input type="number" id="deplacement_plane" min="0" name="deplacement_plane">
+                <div class="field">
+                  <label class="question" for="deplacement_plane">Nombre de kilomètres parcourus en avion / an</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="deplacement_plane" data-step="100" min="0" name="deplacement_plane">
+                  </div>
                 </div>
-                <label class="question" for="deplacement_train">Nombre de kilomètres parcourus en train / an</label>
-                <div class="answer">
-                  <input type="number" id="deplacement_train" min="0" name="deplacement_train">
+                <div class="field">
+                  <label class="question" for="deplacement_train">Nombre de kilomètres parcourus en train / an</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="deplacement_train" data-step="100" min="0" name="deplacement_train">
+                  </div>
                 </div>
-                <label class="question" for="deplacement_car">Nombre de kilomètres parcourus en voiture / an</label>
-                <div class="answer">
-                  <input type="number" id="deplacement_car" min="0" name="deplacement_car">
+                <div class="field">
+                  <label class="question" for="deplacement_car">Nombre de kilomètres parcourus en voiture / an</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" id="deplacement_car" data-step="100" min="0" name="deplacement_car">
+                  </div>
                 </div>
-                <label class="question" for="number_trajet">Nombre de kilomètres parcourus en vélo ou à pied / an</label>
-                <div class="answer">
-                  <input type="number" min="0" name="number_trajet" id="number_trajet">
+                <div class="field">
+                  <label class="question" for="number_trajet">Nombre de kilomètres parcourus en vélo ou à pied / an</label>
+                  <div class="answer">
+                    <input type="number" inputmode="decimal" min="0" name="number_trajet" id="number_trajet" data-step="100">
+                  </div>
                 </div>
               </div>
               <div class="boxes">
@@ -508,29 +563,7 @@
               </div>
             </div>
           </section>
-          <aside class="summary" id="breakdown_block" aria-labelledby="breakdown_title">
-            <h2 class="summary__title" id="breakdown_title">Répartition par poste</h2>
-            <p id="breakdown_empty">Renseignez une rubrique pour voir la répartition.</p>
-            <ol class="breakdown" id="breakdown"></ol>
-            <div id="levers_block" hidden>
-              <h2 class="summary__title">Ce que je peux réduire</h2>
-              <ol class="levers" id="levers">
-                <li id="lever_lifetime" hidden><span>Garder mes équipements 2 ans de plus</span><strong id="lever_lifetime_value"></strong></li>
-                <li id="lever_camera" hidden><span>Couper la caméra en visio</span><strong id="lever_camera_value"></strong></li>
-                <li id="lever_ai" hidden><span>Passer au modèle d'IA le plus sobre de la liste</span><strong id="lever_ai_value"></strong></li>
-                <li id="lever_attachments" hidden><span>Envoyer un lien plutôt qu'une pièce jointe</span><strong id="lever_attachments_value"></strong></li>
-                <li id="lever_hosting" hidden><span>Héberger mes données en France</span><strong id="lever_hosting_value"></strong></li>
-                <li id="lever_train" hidden><span>Prendre le train plutôt que la voiture</span><strong id="lever_train_value"></strong></li>
-              </ol>
-              <p>Économie par an, calculée sur votre saisie.</p>
-            </div>
-          </aside>
         </div>
-      </div>
-      <div class="total-bar">
-        <p>Mon impact total <span class="total-bar__value"><strong id="total_bar">0</strong> kg CO₂e / an</span></p>
-        <p class="total-bar__equivalent" id="total_equivalent" hidden>= <span id="total_equivalent_text"></span> <button type="button" id="next_equivalent">Autre exemple</button></p>
-        <a href="#total_impact_section">Voir le détail</a>
       </div>
     </div>
     <div class="footer">
@@ -558,13 +591,10 @@
                 </div>
               </div>
               <div class="results__total" role="status" aria-live="polite">
-                <div class="results__variable -theme-white">
+                <div class="results__variable">
                   <div class="results__variable__content">
                     <div class="results__variable__value" id="total_impact"></div>
                     <div class="results__variable__name">Mon impact total par an</div>
-                  </div>
-                  <div class="results__variable__icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" width="50%" aria-hidden="true" focusable="false"><path d="M512.4 240l-176 0c-17.7 0-32-14.3-32-32l0-176c0-17.7 14.4-32.2 31.9-29.9 107 14.2 191.8 99 206 206 2.3 17.5-12.2 31.9-29.9 31.9zM222.6 37.2c18.1-3.8 33.8 11 33.8 29.5l0 197.3c0 5.6 2 11 5.5 15.3L394 438.7c11.7 14.1 9.2 35.4-6.9 44.1-34.1 18.6-73.2 29.2-114.7 29.2-132.5 0-240-107.5-240-240 0-115.5 81.5-211.9 190.2-234.8zM477.8 288l64 0c18.5 0 33.3 15.7 29.5 33.8-10.2 48.4-35 91.4-69.6 124.2-12.3 11.7-31.6 9.2-42.4-3.9L374.9 340.4c-17.3-20.9-2.4-52.4 24.6-52.4l78.2 0z"/></svg>
                   </div>
                 </div>
               </div>
@@ -573,26 +603,18 @@
               <div class="results__charts">
                 <div class="results__charts__item">
                   <div class="results__chart">
-                    <div class="pie">
-                      <div class="pie__value" id="p_carbon_footprint_per_resident"></div>
-                      <div class="pie__segment" style="--bg: #fff; --offset: 0;"></div>
-                      <div class="pie__segment" style="--bg: #0d3146;"></div>
-                    </div>
+                    <div class="gauge"><span class="gauge__value" id="p_carbon_footprint_per_resident"></span></div>
                     <div class="results__chart__legend">
-                      <div class="results__chart__legend__title">De la moyenne de l'empreinte<br />carbone d’un Français</div>
+                      <div class="results__chart__legend__title">De la moyenne de l'empreinte carbone d’un Français</div>
                       <div class="results__chart__legend__info">Moy. estimée à 8,3 tonnes de CO<sub>2</sub> eq. / habitant / an<br />(<a href="https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1990-2025" target="_blank" rel="noopener" title="Source SDES &amp; Insee, 2025 - Nouvel onglet">Source SDES &amp; Insee, 2025</a>)</div>
                     </div>
                   </div>
                 </div>
                 <div class="results__charts__item">
                   <div class="results__chart">
-                    <div class="pie">
-                      <div class="pie__value" id="p_target_2050"></div>
-                      <div class="pie__segment" style="--bg: #fff; --offset: 0;"></div>
-                      <div class="pie__segment" style="--bg: #0d3146;"></div>
-                    </div>
+                    <div class="gauge"><span class="gauge__value" id="p_target_2050"></span></div>
                     <div class="results__chart__legend">
-                      <div class="results__chart__legend__title">Du quota à respecter en 2050<br />pour être conforme à l'<a href="https://unfccc.int/fr/processus-et-reunions/l-accord-de-paris/l-accord-de-paris" target="_blank" title="Accord de Paris - Nouvel onglet">Accord de Paris</a></div>
+                      <div class="results__chart__legend__title">Du quota à respecter en 2050 pour être conforme à l'<a href="https://unfccc.int/fr/processus-et-reunions/l-accord-de-paris/l-accord-de-paris" target="_blank" title="Accord de Paris - Nouvel onglet">Accord de Paris</a></div>
                       <div class="results__chart__legend__info">Fixé à 2 tonnes de CO<sub>2</sub> eq. / an<br />par habitant en France</div>
                     </div>
                   </div>
@@ -606,7 +628,7 @@
                   <div class="results__equivalents__intro">On vous donne quelques exemples...<br />Source : <a href="https://impactco2.fr/outils/comparateur#simulateur" target="_blank" title="Impact CO 2 - Nouvel onglet">Impact CO<sub>2</sub></a><br /> *Impact total = numérique + déplacements</div>
                 </div>
                 <div class="results__equivalents__item">
-                  <div class="results__variable -theme-rose">
+                  <div class="results__variable">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_beef_meal"></div>
                       <div class="results__variable__name">repas contenant de la viande bovine</div>
@@ -617,7 +639,7 @@
                   </div>
                 </div>
                 <div class="results__equivalents__item">
-                  <div class="results__variable -theme-indigo">
+                  <div class="results__variable">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_car_km"></div>
                       <div class="results__variable__name">km de voiture parcourus <br /><span id="impact_eq_lille_marseille"></span> trajets Lille / Marseille</div>
@@ -628,7 +650,7 @@
                   </div>
                 </div>
                 <div class="results__equivalents__item">
-                  <div class="results__variable -theme-blue">
+                  <div class="results__variable">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_plane_km"></div>
                       <div class="results__variable__name">km en avion parcourus <br /><span id="impact_eq_ar_paris_nyc"></span> AR Paris / New-York</div>
@@ -639,7 +661,7 @@
                   </div>
                 </div>
                 <div class="results__equivalents__item">
-                  <div class="results__variable -theme-emerald">
+                  <div class="results__variable">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_laptop"></div>
                       <div class="results__variable__name">ordinateurs portables fabriqués</div>
@@ -650,7 +672,7 @@
                   </div>
                 </div>
                 <div class="results__equivalents__item">
-                  <div class="results__variable -theme-yellow">
+                  <div class="results__variable">
                     <div class="results__variable__content">
                       <div class="results__variable__value" id="impact_eq_smartphone"></div>
                       <div class="results__variable__name">smartphones fabriqués</div>

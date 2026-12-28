@@ -74,6 +74,10 @@ Tout se passe dans le navigateur. Aucune réponse saisie n'est transmise.
    celui du fournisseur : le pays choisi ne change pas ce résultat.
 3. **Agrégation.** Les impacts sont additionnés et ramenés à une année, en
    kg CO₂e.
+   Le champ de 200 points montre ce total : un point vaut 10 kg, puis 50 ou
+   100 kg quand le total déborde, et le trait marque les 2 t de l'objectif 2050.
+   Chaque rubrique garde la même couleur dans son titre, le sommaire et le
+   champ (variables `--device`, `--online`… de `stylesheet-inr.css`).
 4. **Équivalents.** `impactco2-equivalents.js` interroge l'API publique
    **Impact CO₂** de l'ADEME pour convertir le total en repères du quotidien
    (kilomètres en voiture, vols, repas). En cas d'indisponibilité de l'API, des

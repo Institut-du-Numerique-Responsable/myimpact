@@ -12,9 +12,9 @@ const documentListeners = {};
 function element(id) {
   const listeners = {};
   return {
-    id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
-    classList: { toggle(name, on) { this[name] = on; } },
-    appendChild() {}, insertBefore() {}, setAttribute() {},
+    id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty(name, value) { this[name] = value; } }, attributes: {},
+    parentElement: { style: { setProperty() {} } }, classList: { toggle(name, on) { this[name] = on; } },
+    appendChild() {}, insertBefore() {}, setAttribute(name, value) { this.attributes[name] = value; },
     matches: () => id === "model" || id === "lifetime" || id === "quantity",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
     dispatchEvent(event) {
@@ -33,6 +33,7 @@ const read = (id) => Number(byId(id).dataset.raw || byId(id).textContent);
 const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, `${id} : ${read(id)} au lieu de ${expected}`);
 
 const created = [];
+const dots = [];
 // Règle le curseur de rang donné parmi ceux de la dernière répartition construite.
 const slide = (count, rank, value) => {
   const range = created.filter((item) => item.type === "range").slice(-count)[rank];
@@ -59,7 +60,7 @@ byId("select_country").value = "fr";
 const context = {
   document: {
     documentElement: { lang: "en" }, readyState: "loading",
-    getElementById: byId, createElement: () => created[created.push(element()) - 1], createTextNode: (text) => text,
+    getElementById: byId, createElementNS: () => dots[dots.push(element()) - 1], createElement: () => created[created.push(element()) - 1], createTextNode: (text) => text,
     querySelector: byId,
     querySelectorAll: (selector) => {
       const tools = selector.match(/^#(\w+) input:checked$/);
@@ -185,13 +186,18 @@ function choose(type, prefix) {
   assert.equal(byId("levers_block").hidden, false);
   set("deplacement_train", "1000");
   near("impact_train_annuel", 2.93);
-  // Répartition : quatre rubriques non nulles (web, cloud, e-mails, déplacements).
-  const rows = [];
-  byId("breakdown").appendChild = (row) => rows.push(row);
   set("deplacement_plane", "1000");
   near("impact_plane_annuel", 184.66);
   near("total_impact", digital + 255.65 + 2.93 + 184.66);
-  assert.equal(rows.length, 4);
+  // Répartition : chaque rubrique affiche ses kg, et l'aire des points les suit.
+  assert.equal(byId("part_business-trips").textContent, "443 kg");
+  assert.equal(byId("part_device").textContent, "0 kg");
+  const filled = () => dots.filter((dot) => / -/.test(dot.attributes.class));
+  assert.equal(dots.length, 201);
+  assert.equal(byId("dot_unit").textContent, "10");
+  assert.equal(filled().filter((dot) => dot.attributes.class === "dot -business-trips").length, 45);
+  const area = filled().reduce((sum, dot) => sum + dot.style["--size"] ** 2, 0) * 10;
+  assert.ok(Math.abs(area - read("total_impact")) < 1, `aire des points : ${area}`);
   assert.equal(byId("breakdown_empty").hidden, true);
   assert.equal(byId("equivalents_block").hidden, false);
   assert.equal(byId("cloud").classList["is-empty"], false);
@@ -201,6 +207,12 @@ function choose(type, prefix) {
   assert.equal(byId("total_equivalent_text").textContent, byId("impact_eq_car_km").textContent + " km");
   byId("next_equivalent").dispatchEvent({ type: "click" });
   assert.equal(byId("total_equivalent_text").textContent, byId("impact_eq_beef_meal").textContent + " km");
+
+  // Au-delà de 2 t, le point change de valeur et le trait descend.
+  set("deplacement_plane", "20000");
+  assert.equal(byId("dot_unit").textContent, "50");
+  assert.equal(dots[200].attributes.y1, 8);
+  set("deplacement_plane", "1000");
 
   // Une saisie négative ne réduit pas le total.
   set("deplacement_car", "-1000");

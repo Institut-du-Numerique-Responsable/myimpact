@@ -15,7 +15,7 @@ La calculatrice exprime les résultats en kilogrammes d'équivalent dioxyde de c
 
 Site en ligne : [myimpact.isit-europe.org](https://myimpact.isit-europe.org)
 
-![Interface française de MyImpact montrant le choix des équipements, les résultats de fabrication et d'usage, et la saisie des usages web](img/myimpact-interface-fr.png)
+![Interface française de MyImpact montrant la saisie des équipements, le total annuel et sa répartition en points de couleur](img/myimpact-interface-fr.png)
 
 ## Version 1.4.0
 

@@ -260,6 +260,8 @@ calculator_pages.each do |relative|
   # Étiquette calculée sur place : aucune iframe ne reçoit les saisies.
   assert(content.include?('id="total_equivalent"') && !content.include?("<iframe"), "équivalent absent ou iframe dans #{relative}")
   assert(content[/<footer.*/m].scan('class="partners__logo"').length == 2, "logos INR et ISIT absents du pied de page de #{relative}")
+  %w[device online ai cloud emails business-trips].each { |id| assert(content.include?(%(class="part" href="##{id}")) && content.include?(%(id="part_#{id}")) && content.include?(%(<section id="#{id}")), "rubrique #{id} absente du sommaire de #{relative}") }
+  assert(content.include?('id="dots"') && content.include?('id="dot_unit"'), "champ de points absent de #{relative}")
   assert(content.include?('id="breakdown"') && content.include?('id="breakdown_block"'), "répartition par poste absente de #{relative}")
   assert(content[/<select id="storage_region".*?<\/select>/m].to_s.scan(/value="(\w+)"/).flatten == %w[fr ie us], "lieux d'hébergement du stockage absents de #{relative}")
   assert(content.include?('id="storage_min"') && content.include?('id="storage_max"'), "fourchette du stockage absente de #{relative}")

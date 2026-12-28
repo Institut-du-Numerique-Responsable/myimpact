@@ -73,9 +73,9 @@ document.addEventListener("DOMContentLoaded", function () {
     return rawNumber(byId(id));
   }
 
-  // Au-delà de 100 kg, les décimales n'apportent rien.
+  // À zéro ou au-delà de 100 kg, les décimales n'apportent rien.
   function setTotal(id, value) {
-    setText(id, value.toFixed(2), value >= 100 ? 0 : 2);
+    setText(id, value.toFixed(2), value >= 100 || value === 0 ? 0 : 2);
   }
 
   function positiveNumber(value) {
@@ -224,17 +224,9 @@ document.addEventListener("DOMContentLoaded", function () {
     byId(id + "_hint").hidden = !missing;
   }
 
-  function updatePie(id, percent) {
+  function updateGauge(id, percent) {
     setText(id, (percent / 100).toLocaleString(lang, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }));
-    var segments = document.querySelectorAll("#" + id + " ~ .pie__segment");
-    if (segments.length < 2) return;
-    var first = Math.min(Number(percent.toFixed()), 100);
-    var second = 100 - first;
-    segments[0].style.setProperty("--value", String(first));
-    segments[0].style.setProperty("--over50", first > 50 ? "1" : "0");
-    segments[1].style.setProperty("--value", String(second));
-    segments[1].style.setProperty("--offset", String(first));
-    segments[1].style.setProperty("--over50", second > 50 ? "1" : "0");
+    byId(id).parentElement.style.setProperty("--share", String(Math.min(percent / 100, 1)));
   }
 
   // Une décimale sous 10 : « 0 » masquerait l'ordre de grandeur.
@@ -253,43 +245,72 @@ document.addEventListener("DOMContentLoaded", function () {
     byId("total_equivalent").hidden = !(readNumber("total_impact") > 0);
   }
 
-  // Répartition par rubrique, la plus lourde en premier. Chaque ligne reprend
-  // le titre de sa rubrique : aucun libellé à traduire.
+  // Champ de 200 points, rempli de bas en haut : l'aire colorée suit les kg.
+  // Une rubrique finit souvent sur un point partiel, dessiné plus petit.
+  var DOT_COUNT = 200;
+  var DOT_COLUMNS = 20;
+  var TARGET_2050 = 2000;
+  var dots = [];
+  var dotsLine;
+
+  function svgNode(name) {
+    return document.createElementNS("http://www.w3.org/2000/svg", name);
+  }
+
+  function buildDots() {
+    for (var i = 0; i < DOT_COUNT; i += 1) {
+      var dot = svgNode("circle");
+      dot.setAttribute("cx", i % DOT_COLUMNS + 0.5);
+      dot.setAttribute("cy", DOT_COUNT / DOT_COLUMNS - Math.floor(i / DOT_COLUMNS) - 0.5);
+      byId("dots").appendChild(dot);
+      dots.push(dot);
+    }
+    dotsLine = svgNode("line");
+    dotsLine.setAttribute("x2", DOT_COLUMNS);
+    byId("dots").appendChild(dotsLine);
+  }
+
+  function dotsFor(parts, unit) {
+    var cells = [];
+    Object.keys(parts).forEach(function (id) {
+      for (var left = parts[id] / unit; left > 0.005 && cells.length <= DOT_COUNT; left -= 1) {
+        cells.push({part: id, area: Math.min(left, 1)});
+      }
+    });
+    return cells;
+  }
+
+  function paintDots(parts) {
+    // Ces paliers placent le trait des 2 t entre deux rangées.
+    // shortcut: au-delà de 20 t le champ reste plein, ajouter un palier si ce cas devient courant.
+    var unit = [10, 50, 100].filter(function (kg) { return dotsFor(parts, kg).length <= DOT_COUNT; })[0] || 100;
+    var cells = dotsFor(parts, unit);
+    setText("dot_unit", unit);
+    dots.forEach(function (dot, index) {
+      var cell = cells[index];
+      dot.setAttribute("class", cell ? "dot -" + cell.part : "dot");
+      dot.style.setProperty("--size", String(cell ? Math.max(Math.sqrt(cell.area), 0.3) : 0.2));
+    });
+    var y = (DOT_COUNT - TARGET_2050 / unit) / DOT_COLUMNS;
+    dotsLine.setAttribute("y1", y);
+    dotsLine.setAttribute("y2", y);
+  }
+
   function updateBreakdown(parts, total) {
-    var list = byId("breakdown");
-    if (!list) return;
     byId("breakdown_empty").hidden = total > 0;
     byId("equivalents_block").hidden = !(total > 0);
-    list.textContent = "";
-    Object.keys(parts).filter(function (id) {
-      return parts[id] > 0;
-    }).sort(function (a, b) {
-      return parts[b] - parts[a];
-    }).forEach(function (id) {
-      var row = document.createElement("li");
-      var name = document.createElement("span");
-      var bar = document.createElement("span");
-      var value = document.createElement("span");
-      name.textContent = document.querySelector("#" + id + " .section__title").textContent;
-      bar.className = "breakdown__bar";
-      bar.style.setProperty("--share", String(parts[id] / total));
-      value.textContent = parts[id].toLocaleString(lang, { maximumFractionDigits: parts[id] >= 100 ? 0 : 1 }) +
-        " kg · " + (parts[id] / total).toLocaleString(lang, { style: "percent" });
-      row.appendChild(name);
-      row.appendChild(bar);
-      row.appendChild(value);
-      list.appendChild(row);
-    });
-    // Une rubrique sans résultat masque ses cases à zéro.
     Object.keys(parts).forEach(function (id) {
+      byId("part_" + id).textContent = parts[id].toLocaleString(lang, { maximumFractionDigits: parts[id] >= 100 ? 0 : 1 }) + " kg";
+      byId("share_" + id).textContent = total > 0 ? (parts[id] / total).toLocaleString(lang, { style: "percent" }) : "";
+      // Une rubrique sans résultat masque ses cases à zéro.
       byId(id).classList.toggle("is-empty", !(parts[id] > 0));
     });
+    paintDots(parts);
   }
 
   // Économies annuelles calculées sur la saisie ; les trois plus fortes s'affichent.
   function updateLevers() {
     var list = byId("levers");
-    if (!list) return;
     var aiUse = function (model) {
       return ["chat", "report", "code"].reduce(function (sum, task) {
         return sum + positiveNumber(byId("ai_" + task).value) * (model[task][0] + model[task][1]) / 2;
@@ -350,8 +371,8 @@ document.addEventListener("DOMContentLoaded", function () {
     updateLevers();
     // 8,3 t : empreinte moyenne d'un habitant en France en 2025 (SDES, Insee) ;
     // 2 t : cible 2050.
-    updatePie("p_carbon_footprint_per_resident", total / 1000 / 8.3 * 100);
-    updatePie("p_target_2050", total / 1000 / 2 * 100);
+    updateGauge("p_carbon_footprint_per_resident", total / 1000 / 8.3 * 100);
+    updateGauge("p_target_2050", total / 1000 / 2 * 100);
 
     setText("impact_eq_beef_meal", countOf(total / factors.mealBeef));
     setText("impact_eq_car_km", (total / factors.car).toFixed());
@@ -475,6 +496,35 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
+  // Boutons − et + autour de chaque nombre. Au clavier, les flèches du champ
+  // font déjà ce travail : les boutons restent hors de l'ordre de tabulation.
+  function addSteppers() {
+    document.querySelectorAll('input[type="number"]').forEach(function (input) {
+      var label = document.querySelector('label[for="' + input.id + '"]').textContent.trim();
+      [-1, 1].forEach(function (direction) {
+        var step = direction * (Number(input.dataset.step) || 1);
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "step";
+        button.tabIndex = -1;
+        button.dataset.add = step;
+        button.textContent = direction < 0 ? "−" : "+";
+        button.setAttribute("aria-label", (direction < 0 ? "−" : "+") + Math.abs(step) + " " + label);
+        input.parentElement.insertBefore(button, direction < 0 ? input : null);
+      });
+      input.parentElement.classList.add("-stepper");
+    });
+  }
+
+  function stepNumber(button) {
+    var input = button.parentElement.querySelector("input");
+    var step = Number(button.dataset.add);
+    // Arrondi au centième : 0,1 + 0,2 ne doit pas afficher 0,30000000000000004.
+    var next = Math.round((positiveNumber(input.value) + step) * 100) / 100;
+    input.value = Math.max(Number(input.min) || 0, next);
+    fireChange(input);
+  }
+
   var deviceCells = ["device_production_", "device_use_", "device_total_", "device_impact_annuel_"];
 
   // Numéros affichés sans trou après un retrait ; les id, eux, ne changent pas.
@@ -534,6 +584,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  buildDots();
+  addSteppers();
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest(".step");
+    if (button) stepNumber(button);
+  });
   document.querySelectorAll('[data-device-field="model"]').forEach(fillModels);
   fillTools(byId("visio_tool"), visioTools);
   fillTools(byId("ai_model"), aiModels);

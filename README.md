@@ -15,7 +15,7 @@ The calculator reports results in kilograms of carbon-dioxide equivalent (`kgCOâ
 
 Live website: [myimpact.isit-europe.org](https://myimpact.isit-europe.org)
 
-![French MyImpact interface showing equipment selection, manufacturing and usage results, and web-usage inputs](img/myimpact-interface-fr.png)
+![French MyImpact interface showing equipment inputs, the yearly total and its breakdown as coloured dots](img/myimpact-interface-fr.png)
 
 ## Version 1.4.0
 
