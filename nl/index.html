@@ -191,7 +191,7 @@
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261228b" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228g" defer></script>
+    <script src="../calculator.js?v=20261228l" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -345,15 +345,15 @@
                 <div class="groupe">
                   <div class="groupe__inner">
                     <div>
-                      <label class="question" for="visio_tool">Meest gebruikte videotool</label>
+                      <label class="question" for="visio_tool">Videotool</label>
                       <div class="answer">
                         <select id="visio_tool">
-                          <option value="placeholder">Kies er een...</option>
-                        </select><p class="field-hint" id="visio_tool_hint" role="status" hidden>Kies een tool om deze uren mee te tellen.</p>
+                          <option value="placeholder">Meerdere tools</option>
+                        </select>
                       </div>
                     </div>
                     <div class="visio-hours-wrapper">
-                      <label class="question" for="visio_hours">Uren per week</label>
+                      <label class="question" for="visio_hours">Uren videobellen per week</label>
                       <div class="answer">
                         <input type="number" id="visio_hours" name="visio_hours" min="0">
                       </div>
@@ -375,11 +375,6 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box">
-                  <h3>Wekelijks <span class="block-unit">(kg CO₂e)</span></h3>
-                  <div data-label="Videogesprek" id="impact_visio_weekly">0</div>
-                  <div data-label="Web" id="impact_surf_weekly">0</div>
-                </div>
                 <div class="box">
                   <h3>Jaarlijks <span class="block-unit">(kg CO₂e)</span></h3>
                   <div data-label="Videogesprek" id="impact_visio_annuel">0</div>
@@ -460,11 +455,6 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box">
-                  <h3>Dagelijks <span class="block-unit">(kg CO₂e)</span></h3>
-                  <div data-label="Zonder bijlage" id="impact_emails_without_attachments_quotidien">0</div>
-                  <div data-label="Met bijlage" id="impact_emails_with_attachments_quotidien">0</div>
-                </div>
                 <div class="box">
                   <h3>Jaarlijks <span class="block-unit">(kg CO₂e)</span></h3>
                   <div data-label="Zonder bijlage" id="impact_emails_without_attachments_annuel">0</div>

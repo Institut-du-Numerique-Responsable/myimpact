@@ -98,10 +98,10 @@ function choose(type, prefix) {
   near("impact_emails_with_attachments_annuel", 16.1);
   byId("visio_hours").value = "5";
   byId("visio_camera").value = "on";
+  // Sans outil précisé : médiane des douze outils.
   set("visio_tool", "placeholder");
-  assert.equal(byId("visio_tool_hint").hidden, false);
+  near("impact_visio_annuel", 5 * 60 * 0.215 / 1000 * 0.403 / 0.237 * 46);
   set("visio_tool", "zoom");
-  assert.equal(byId("visio_tool_hint").hidden, true);
   // Caméra allumée : 0,403 / 0,237 ; éteinte : 2,6 fois moins.
   const visio = 5 * 60 * 0.22 / 1000 * 0.403 / 0.237 * 46;
   near("impact_visio_annuel", visio);

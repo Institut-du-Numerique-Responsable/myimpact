@@ -10,7 +10,7 @@
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228g" defer></script>
+    <script src="../calculator.js?v=20261228l" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -331,11 +331,11 @@
                 <div class="groupe">
                   <div class="groupe__inner">
                     <div>
-                      <label for="visio_tool" class="question">Herramienta de videoconferencia más utilizada</label>
-                      <div class="answer"><select id="visio_tool"><option value="placeholder">Elegir...</option></select><p class="field-hint" id="visio_tool_hint" role="status" hidden>Elija una herramienta para contar estas horas.</p></div>
+                      <label for="visio_tool" class="question">Herramienta de videollamada</label>
+                      <div class="answer"><select id="visio_tool"><option value="placeholder">Varias herramientas</option></select></div>
                     </div>
                     <div class="visio-hours-wrapper">
-                      <label for="visio_hours" class="question">Horas por semana</label>
+                      <label for="visio_hours" class="question">Horas de videollamada por semana</label>
                       <div class="answer"><input type="number" id="visio_hours" min="0"></div>
                     </div>
                     <div>
@@ -353,7 +353,6 @@
                 <div class="answer"><input type="number" id="surf_hours" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>SEMANAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Videollamada" id="impact_visio_weekly">0</div><div data-label="Web" id="impact_surf_weekly">0</div></div>
                 <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Videollamada" id="impact_visio_annuel">0</div><div data-label="Web" id="impact_surf_annuel">0</div></div>
               </div>
             </div>
@@ -421,7 +420,6 @@
                 <div class="answer"><input type="number" id="num_emails_with_attachments" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>DIARIO <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Sin adjunto" id="impact_emails_without_attachments_quotidien">0</div><div data-label="Con adjunto" id="impact_emails_with_attachments_quotidien">0</div></div>
                 <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Sin adjunto" id="impact_emails_without_attachments_annuel">0</div><div data-label="Con adjunto" id="impact_emails_with_attachments_annuel">0</div></div>
               </div>
             </div>

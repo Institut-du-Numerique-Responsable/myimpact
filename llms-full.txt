@@ -68,7 +68,7 @@ Source : ADEME — La face cachée du numérique .
 
 Les données libres et ouvertes sont encore relativement peu disponibles. La calculatrice se base sur les données publiées par Greenspector (2021), couvrant 12 plateformes majeures.
 
-Greenspector a mesuré chaque outil sur un smartphone, pendant une minute, en audio seul, avec caméra et avec partage d’écran. La calculatrice part de la moyenne de ces trois situations pour chaque outil. Elle la multiplie par 0,65 en audio seul et par 1,70 avec caméra : ce sont les rapports moyens de l’étude (0,155 g, 0,403 g et 0,237 g par minute).
+Greenspector a mesuré chaque outil sur un smartphone, pendant une minute, en audio seul, avec caméra et avec partage d’écran. La calculatrice part de la moyenne de ces trois situations pour chaque outil. Elle la multiplie par 0,65 en audio seul et par 1,70 avec caméra : ce sont les rapports moyens de l’étude (0,155 g, 0,403 g et 0,237 g par minute). Sans outil précisé, le calcul retient la médiane des douze outils, 0,215 g par minute.
 
 Le chiffre utilisé reste une approche qu'il conviendra d'affiner au fil du temps.
 
@@ -274,7 +274,7 @@ Source: ADEME — La face cachée du numérique .
 
 Free and open data are still relatively unavailable for video conferencing tools. The calculator is based on data published by Greenspector (2021), covering 12 major platforms.
 
-Greenspector measured each tool on a smartphone, for one minute, with audio only, with the camera on and with screen sharing. The calculator starts from the average of these three situations for each tool. It multiplies that average by 0.65 for audio only and by 1.70 with the camera on: these are the average ratios of the study (0.155 g, 0.403 g and 0.237 g per minute).
+Greenspector measured each tool on a smartphone, for one minute, with audio only, with the camera on and with screen sharing. The calculator starts from the average of these three situations for each tool. It multiplies that average by 0.65 for audio only and by 1.70 with the camera on: these are the average ratios of the study (0.155 g, 0.403 g and 0.237 g per minute). When no tool is specified, the calculation uses the median of the twelve tools, 0.215 g per minute.
 
 The figure used remains an approximation that will need to be refined over time as new data becomes available.
 

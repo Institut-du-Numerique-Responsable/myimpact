@@ -142,7 +142,7 @@ Each factor is the average carbon intensity of the country in 2025, from [Electr
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 
-Video-conferencing factors vary by platform. Each value is the average of three situations measured by Greenspector. The calculation multiplies it by 0.65 for audio only and by 1.70 with the camera on, a ratio of 2.6 between the two. These coefficients concern service usage and do not represent webcam manufacturing.
+Video-conferencing factors vary by platform. When no tool is specified, the calculation uses the median of the twelve tools, 0.215 g per minute. Each value is the average of three situations measured by Greenspector. The calculation multiplies it by 0.65 for audio only and by 1.70 with the camera on, a ratio of 2.6 between the two. These coefficients concern service usage and do not represent webcam manufacturing.
 
 ## Generative AI
 
