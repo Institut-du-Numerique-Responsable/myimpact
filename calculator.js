@@ -308,14 +308,26 @@ document.addEventListener("DOMContentLoaded", function () {
     paintDots(parts);
   }
 
+  // Usages d'IA d'une année avec un seul modèle, en kg ; side : 0 minimum, 1 maximum.
+  function aiYear(model, side) {
+    return ["chat", "report", "code"].reduce(function (sum, task) {
+      return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
+    }, 0) * 5 * numWeeks / 1000;
+  }
+
+  // Annonce vocale du total une seconde après la dernière frappe.
+  var announceTimer;
+
+  function announceTotal() {
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(function () {
+      byId("total_announce").textContent = document.querySelector(".total-bar p").textContent;
+    }, 1000);
+  }
+
   // Économies annuelles calculées sur la saisie ; les trois plus fortes s'affichent.
   function updateLevers() {
     var list = byId("levers");
-    var aiUse = function (model) {
-      return ["chat", "report", "code"].reduce(function (sum, task) {
-        return sum + positiveNumber(byId("ai_" + task).value) * (model[task][0] + model[task][1]) / 2;
-      }, 0) * 5 * numWeeks / 1000;
-    };
     var lifetime = 0;
     document.querySelectorAll(".groupe[data-device-id]").forEach(function (group) {
       var years = Number(group.querySelector('[data-device-field="lifetime"]').value);
@@ -324,7 +336,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var savings = {
       lifetime: lifetime,
       camera: byId("visio_camera").value === "on" ? readNumber("impact_visio_annuel") * (1 - 1 / 2.6) : 0,
-      ai: readNumber("impact_ai_annuel") - Math.min.apply(null, aiModels.map(aiUse)),
+      ai: readNumber("impact_ai_annuel") - Math.min.apply(null, aiModels.map(function (model) {
+        return (aiYear(model, 0) + aiYear(model, 1)) / 2;
+      })),
       // Hypothèse : un e-mail avec lien pèse autant qu'un e-mail sans pièce jointe.
       attachments: readNumber("impact_emails_with_attachments_annuel") * (1 - 4 / 35),
       hosting: positiveNumber(byId("storage_google").value) * STORAGE[1].kwh *
@@ -386,6 +400,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("impact_eq_smartphone", countOf(total / factors.smartphone));
     updateEquivalent();
     updateBreakdown(parts, total);
+    announceTotal();
   }
 
   function updateCountry() {
@@ -412,7 +427,8 @@ document.addEventListener("DOMContentLoaded", function () {
       usage = currentEnergyMix * device.usage * lifetime;
     }
     // Champ vidé pendant la frappe : un seul appareil.
-    var count = positiveNumber(group.querySelector('[data-device-field="quantity"]').value) || 1;
+    var quantity = group.querySelector('[data-device-field="quantity"]').value;
+    var count = quantity === "" ? 1 : Math.round(positiveNumber(quantity));
     var production = device.production * count;
     usage *= count;
     setText("device_total_" + id, (usage + production).toFixed(2));
@@ -463,11 +479,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var tasks = ["chat", "report", "code"];
     var models = checkedTools("ai_model", aiModels);
     var bounds = [0, 1].map(function (side) {
-      return weighted("ai_model", models, function (model) {
-        return tasks.reduce(function (sum, task) {
-          return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
-        }, 0) * 5 * numWeeks / 1000;
-      });
+      return weighted("ai_model", models, function (model) { return aiYear(model, side); });
     });
     showHint("ai_model", !models.length && tasks.some(function (task) {
       return positiveNumber(byId("ai_" + task).value) > 0;
@@ -602,15 +614,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (event.target.matches('input[type="number"]')) fireChange(event.target);
   });
   numberDevices();
-  updateCountry();
-  if (window.impactCO2Ready) {
-    window.impactCO2Ready.then(function () {
-      updateCountry();
-      fireChange(byId("deplacement_plane"));
-      fireChange(byId("deplacement_train"));
-      fireChange(byId("deplacement_car"));
-    });
-  }
 
   ["visio_tool", "visio_hours", "visio_camera"].forEach(function (id) {
     byId(id).addEventListener("change", updateVisio);
@@ -632,7 +635,15 @@ document.addEventListener("DOMContentLoaded", function () {
     updateEquivalent();
   });
 
-  ["storage_google", "deplacement_plane", "deplacement_train", "deplacement_car"].forEach(function (id) {
-    fireChange(byId(id));
-  });
+  function recalculateAll() {
+    ["select_country", "visio_hours", "surf_hours", "ai_chat", "storage_google", "num_emails_without_attachments",
+      "num_emails_with_attachments", "deplacement_plane", "deplacement_train", "deplacement_car"].forEach(function (id) {
+      fireChange(byId(id));
+    });
+  }
+
+  recalculateAll();
+  // Retour arrière ou rechargement : le navigateur remet les saisies après ce premier calcul.
+  window.addEventListener("pageshow", recalculateAll);
+  if (window.impactCO2Ready) window.impactCO2Ready.then(recalculateAll);
 });

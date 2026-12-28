@@ -11,3 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: ruby tests/check-static.rb
+      # Pages à jour avec le générateur ; sitemap et llms-full portent des dates.
+      - run: python3 tools/build-seo.py && git diff --exit-code -- '*.html'

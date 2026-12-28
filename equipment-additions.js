@@ -100,14 +100,14 @@
   // category; these are not Apple model-specific product declarations.
   var recentLaptop = {
     "name": text.recentLaptop,
-    "production": 151.201,
+    "production": window.impactCO2Factors.laptop,
     "usage": 27.0162400962,
     "source": "Impact CO₂ API / ADEME — ordinateurportable, detail=1",
     "scope": "generic-category"
   };
   var recentSmartphone = {
     "name": text.recentSmartphone,
-    "production": 55.401,
+    "production": window.impactCO2Factors.smartphone,
     "usage": 8.07672,
     "source": "Impact CO₂ API / ADEME — smartphone, detail=1",
     "scope": "generic-category"
