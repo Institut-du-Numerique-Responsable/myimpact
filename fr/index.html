@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228q" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228p" defer></script>
+    <script src="../calculator.js?v=20261228r" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -350,7 +350,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
                   <legend class="question">Mes outils de visio</legend>
-                  <p id="visio_tool_help">Cochez-en un ou plusieurs : les heures se répartissent à parts égales. Sans choix, la médiane des douze outils s'applique.</p>
+                  <p id="visio_tool_help">Cochez-en un ou plusieurs, puis réglez la part de chacun dans vos heures. Sans choix, la médiane des douze outils s'applique.</p>
+                  <div class="split" id="visio_tool_split" hidden></div>
                 </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
@@ -397,7 +398,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
                   <legend class="question">Mes assistants IA</legend>
-                  <p id="ai_model_help">Cochez-en un ou plusieurs : les usages se répartissent à parts égales. La fourchette couvre toute autre répartition.</p>
+                  <p id="ai_model_help">Cochez-en un ou plusieurs, puis réglez la part de chacun dans vos usages.</p>
+                  <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Choisissez un modèle pour compter ces usages.</p>
                 <label class="question" for="ai_chat">Conversations courtes par jour (environ 400 tokens générés)</label>

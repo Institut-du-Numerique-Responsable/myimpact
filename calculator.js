@@ -106,13 +106,117 @@ document.addEventListener("DOMContentLoaded", function () {
       box.value = tool.key;
       label.appendChild(box);
       label.appendChild(document.createTextNode(tool.name));
-      group.appendChild(label);
+      group.insertBefore(label, byId(group.id + "_split"));
     });
   }
 
+  // Part de chaque choix coché, en % entiers dont la somme fait toujours 100.
+  var splits = {"visio_tool": {}, "ai_model": {}};
+  var splitColors = {"visio_tool": {}, "ai_model": {}};
+  // Huit teintes distinguables ; au-delà, gris. Le nom et le % restent affichés.
+  var SPLIT_COLORS = ["#0369a1", "#b98200", "#be123c", "#0d9488", "#6d5ae6", "#c2570c", "#0e7fc0", "#a3348f"];
+
+  // Partage total entre keys selon leurs parts actuelles, ou à égalité si elles sont nulles.
+  function spread(shares, keys, total) {
+    var sum = keys.reduce(function (acc, key) { return acc + shares[key]; }, 0);
+    var run = 0;
+    var given = 0;
+    keys.forEach(function (key) {
+      run += sum ? shares[key] / sum : 1 / keys.length;
+      var next = Math.round(run * total);
+      shares[key] = next - given;
+      given = next;
+    });
+  }
+
+  function paintSplit(id) {
+    var box = byId(id + "_split");
+    var from = 0;
+    var stops = [];
+    (box.rows || []).forEach(function (row) {
+      var share = splits[id][row.key];
+      var text = (share / 100).toLocaleString(lang, { style: "percent" });
+      row.range.value = share;
+      row.range.setAttribute("aria-valuetext", text);
+      row.value.textContent = text;
+      if (share > 0) {
+        stops.push("#fff " + from + "% " + (from + 0.6) + "%", row.color + " " + (from + 0.6) + "% " + (from + share) + "%");
+      }
+      from += share;
+    });
+    if (box.pie) box.pie.style.background = "conic-gradient(" + stops.join(",") + ")";
+  }
+
+  function buildSplit(id, tools) {
+    var box = byId(id + "_split");
+    var shares = splits[id];
+    var colors = splitColors[id];
+    Object.keys(colors).forEach(function (key) {
+      if (!(key in shares)) delete colors[key];
+    });
+    box.textContent = "";
+    box.hidden = tools.length < 2;
+    box.pie = document.createElement("div");
+    box.pie.className = "split__pie";
+    box.appendChild(box.pie);
+    var list = document.createElement("div");
+    list.className = "split__rows";
+    box.appendChild(list);
+    box.rows = tools.map(function (tool) {
+      if (!colors[tool.key]) {
+        var used = Object.keys(colors).map(function (key) { return colors[key]; });
+        colors[tool.key] = SPLIT_COLORS.filter(function (color) { return used.indexOf(color) < 0; })[0] || "#6b7280";
+      }
+      var row = {key: tool.key, color: colors[tool.key]};
+      var line = document.createElement("div");
+      var name = document.createElement("span");
+      row.range = document.createElement("input");
+      row.value = document.createElement("span");
+      line.className = "split__row";
+      line.style.setProperty("--color", row.color);
+      name.textContent = tool.name.replace(/ \(.*\)$/, "");
+      row.range.type = "range";
+      row.range.min = 0;
+      row.range.max = 100;
+      row.range.setAttribute("aria-label", tool.name);
+      row.range.addEventListener("input", function () {
+        var others = Object.keys(shares).filter(function (key) { return key !== tool.key; });
+        shares[tool.key] = Number(row.range.value);
+        spread(shares, others, 100 - shares[tool.key]);
+        paintSplit(id);
+        fireChange(byId(id));
+      });
+      [name, row.range, row.value].forEach(function (part) { line.appendChild(part); });
+      list.appendChild(line);
+      return row;
+    });
+    paintSplit(id);
+  }
+
+  // Choix cochés. Un ajout prend une part égale, un retrait rend la sienne aux autres.
   function checkedTools(id, tools) {
+    var shares = splits[id];
     var keys = Array.from(document.querySelectorAll("#" + id + " input:checked"), function (box) { return box.value; });
-    return tools.filter(function (tool) { return keys.indexOf(tool.key) >= 0; });
+    var picked = tools.filter(function (tool) { return keys.indexOf(tool.key) >= 0; });
+    var fresh = keys.filter(function (key) { return !(key in shares); });
+    if (fresh.length || Object.keys(shares).length !== keys.length) {
+      Object.keys(shares).forEach(function (key) {
+        if (keys.indexOf(key) < 0) delete shares[key];
+      });
+      var kept = Object.keys(shares);
+      var keptTotal = Math.round(100 * kept.length / keys.length);
+      spread(shares, kept, keptTotal);
+      fresh.forEach(function (key) { shares[key] = 0; });
+      spread(shares, fresh, 100 - keptTotal);
+      buildSplit(id, picked);
+    }
+    return picked;
+  }
+
+  function weighted(id, tools, valueOf) {
+    return tools.reduce(function (sum, tool) {
+      return sum + valueOf(tool) * splits[id][tool.key] / 100;
+    }, 0);
   }
 
   // Une quantité saisie sans outil choisi compte pour zéro : le dire.
@@ -299,9 +403,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateVisio() {
     var annual = 0;
-    // Plusieurs outils cochés : les heures se répartissent à parts égales.
     var tools = checkedTools("visio_tool", visioTools);
-    var usage = tools.length ? tools.reduce(function (sum, tool) { return sum + tool.usage; }, 0) / tools.length : VISIO_MEDIAN;
+    var usage = tools.length ? weighted("visio_tool", tools, function (tool) { return tool.usage; }) : VISIO_MEDIAN;
     var hours = byId("visio_hours").value;
     if (hours !== "") {
       annual = positiveNumber(hours) * 60 * usage / 1000 *
@@ -334,25 +437,23 @@ document.addEventListener("DOMContentLoaded", function () {
     updateTotals();
   }
 
-  // Plusieurs modèles cochés : la valeur suppose des usages à parts égales. La
-  // fourchette va du modèle le plus bas au plus haut et couvre toute répartition.
+  // Fourchette EcoLogits, pondérée par la part de chaque modèle ; le total retient son milieu.
   function updateAi() {
     var tasks = ["chat", "report", "code"];
     var models = checkedTools("ai_model", aiModels);
-    var bound = function (model, side) {
-      return tasks.reduce(function (sum, task) {
-        return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
-      }, 0) * 5 * numWeeks / 1000;
-    };
-    var lows = models.map(function (model) { return bound(model, 0); });
-    var highs = models.map(function (model) { return bound(model, 1); });
-    var sum = lows.concat(highs).reduce(function (a, b) { return a + b; }, 0);
+    var bounds = [0, 1].map(function (side) {
+      return weighted("ai_model", models, function (model) {
+        return tasks.reduce(function (sum, task) {
+          return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
+        }, 0) * 5 * numWeeks / 1000;
+      });
+    });
     showHint("ai_model", !models.length && tasks.some(function (task) {
       return positiveNumber(byId("ai_" + task).value) > 0;
     }));
-    setText("impact_ai_min", (models.length ? Math.min.apply(null, lows) : 0).toFixed(2));
-    setText("impact_ai_max", (models.length ? Math.max.apply(null, highs) : 0).toFixed(2));
-    setText("impact_ai_annuel", (models.length ? sum / 2 / models.length : 0).toFixed(2));
+    setText("impact_ai_min", bounds[0].toFixed(2));
+    setText("impact_ai_max", bounds[1].toFixed(2));
+    setText("impact_ai_annuel", ((bounds[0] + bounds[1]) / 2).toFixed(2));
     updateTotals();
   }
 

@@ -14,7 +14,7 @@ function element(id) {
   return {
     id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
     classList: { toggle(name, on) { this[name] = on; } },
-    appendChild() {},
+    appendChild() {}, insertBefore() {}, setAttribute() {},
     matches: () => id === "model" || id === "lifetime" || id === "quantity",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
     dispatchEvent(event) {
@@ -32,6 +32,13 @@ const set = (id, value) => {
 const read = (id) => Number(byId(id).dataset.raw || byId(id).textContent);
 const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, `${id} : ${read(id)} au lieu de ${expected}`);
 
+const created = [];
+// Règle le curseur de rang donné parmi ceux de la dernière répartition construite.
+const slide = (count, rank, value) => {
+  const range = created.filter((item) => item.type === "range").slice(-count)[rank];
+  range.value = String(value);
+  range.dispatchEvent({ type: "input" });
+};
 const checked = { visio_tool: [], ai_model: [] };
 const pick = (id, ...tools) => {
   checked[id] = tools;
@@ -52,7 +59,7 @@ byId("select_country").value = "fr";
 const context = {
   document: {
     documentElement: { lang: "en" }, readyState: "loading",
-    getElementById: byId, createElement: element, createTextNode: (text) => text,
+    getElementById: byId, createElement: () => created[created.push(element()) - 1], createTextNode: (text) => text,
     querySelector: byId,
     querySelectorAll: (selector) => {
       const tools = selector.match(/^#(\w+) input:checked$/);
@@ -116,6 +123,9 @@ function choose(type, prefix) {
   // Deux outils : moyenne de Teams (0,17) et Webex (0,21).
   pick("visio_tool", "microsoft-teams", "cisco-webex");
   near("impact_visio_annuel", 5 * 60 * 0.19 / 1000 * 0.403 / 0.237 * 46);
+  // Teams à 80 % : Webex prend les 20 % restants.
+  slide(2, 0, 80);
+  near("impact_visio_annuel", 5 * 60 * (0.8 * 0.17 + 0.2 * 0.21) / 1000 * 0.403 / 0.237 * 46);
   pick("visio_tool", "zoom");
   // Caméra allumée : 0,403 / 0,237 ; éteinte : 2,6 fois moins.
   const visio = 5 * 60 * 0.22 / 1000 * 0.403 / 0.237 * 46;
@@ -156,13 +166,14 @@ function choose(type, prefix) {
   near("total_impact_numerique", digital + 7.74);
   set("ai_code", "-1");
   near("impact_ai_annuel", 7.74);
-  // Deux modèles : moyenne des milieux, fourchette du plus bas au plus haut.
+  // Deux modèles à parts égales, puis 80 / 20.
   const other = context.aiModels.find((candidate) => candidate.key === "claude-opus-5-5");
   const yearly = (candidate, side) => (20 * candidate.chat[side] + candidate.report[side]) * 230 / 1000;
   pick("ai_model", "gpt-5.5", "claude-opus-5-5");
-  near("impact_ai_annuel", [model55, other].reduce((sum, m) => sum + yearly(m, 0) + yearly(m, 1), 0) / 4);
-  near("impact_ai_min", Math.min(yearly(model55, 0), yearly(other, 0)));
-  near("impact_ai_max", Math.max(yearly(model55, 1), yearly(other, 1)));
+  near("impact_ai_min", (yearly(model55, 0) + yearly(other, 0)) / 2);
+  slide(2, 0, 80);
+  near("impact_ai_min", 0.8 * yearly(model55, 0) + 0.2 * yearly(other, 0));
+  near("impact_ai_max", 0.8 * yearly(model55, 1) + 0.2 * yearly(other, 1));
   pick("ai_model");
   near("impact_ai_annuel", 0);
 
