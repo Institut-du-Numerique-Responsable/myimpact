@@ -13,6 +13,7 @@ function element(id) {
   const listeners = {};
   return {
     id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
+    classList: { toggle(name, on) { this[name] = on; } },
     appendChild() {},
     matches: () => id === "model" || id === "lifetime",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
@@ -154,7 +155,9 @@ function choose(type, prefix) {
   near("impact_plane_annuel", 184.66);
   near("total_impact", digital + 255.65 + 2.93 + 184.66);
   assert.equal(rows.length, 4);
-  assert.equal(byId("breakdown_block").hidden, false);
+  assert.equal(byId("breakdown_empty").hidden, true);
+  assert.equal(byId("equivalents_block").hidden, false);
+  assert.equal(byId("cloud").classList["is-empty"], false);
 
   assert.equal(read("total_bar"), read("total_impact"));
   assert.equal(byId("total_equivalent").hidden, false);
