@@ -32,6 +32,11 @@ const set = (id, value) => {
 const read = (id) => Number(byId(id).dataset.raw || byId(id).textContent);
 const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, `${id} : ${read(id)} au lieu de ${expected}`);
 
+const checked = { visio_tool: [], ai_model: [] };
+const pick = (id, ...tools) => {
+  checked[id] = tools;
+  byId(id).dispatchEvent({ type: "change" });
+};
 const model = byId("model");
 const lifetime = byId("lifetime");
 const quantity = byId("quantity");
@@ -47,9 +52,11 @@ byId("select_country").value = "fr";
 const context = {
   document: {
     documentElement: { lang: "en" }, readyState: "loading",
-    getElementById: byId, createElement: element,
+    getElementById: byId, createElement: element, createTextNode: (text) => text,
     querySelector: byId,
     querySelectorAll: (selector) => {
+      const tools = selector.match(/^#(\w+) input:checked$/);
+      if (tools) return checked[tools[1]].map((value) => ({ value }));
       if (selector.includes('"model"')) return [model];
       if (selector.includes("device_impact_annuel_")) return [byId("device_impact_annuel_1")];
       return [];
@@ -104,17 +111,20 @@ function choose(type, prefix) {
   byId("visio_hours").value = "5";
   byId("visio_camera").value = "on";
   // Sans outil précisé : médiane des douze outils.
-  set("visio_tool", "placeholder");
+  pick("visio_tool");
   near("impact_visio_annuel", 5 * 60 * 0.215 / 1000 * 0.403 / 0.237 * 46);
-  set("visio_tool", "zoom");
+  // Deux outils : moyenne de Teams (0,17) et Webex (0,21).
+  pick("visio_tool", "microsoft-teams", "cisco-webex");
+  near("impact_visio_annuel", 5 * 60 * 0.19 / 1000 * 0.403 / 0.237 * 46);
+  pick("visio_tool", "zoom");
   // Caméra allumée : 0,403 / 0,237 ; éteinte : 2,6 fois moins.
   const visio = 5 * 60 * 0.22 / 1000 * 0.403 / 0.237 * 46;
   near("impact_visio_annuel", visio);
   byId("visio_camera").value = "off";
-  set("visio_tool", "zoom");
+  pick("visio_tool", "zoom");
   near("impact_visio_annuel", visio / 2.6);
   byId("visio_camera").value = "on";
-  set("visio_tool", "zoom");
+  pick("visio_tool", "zoom");
   set("surf_hours", "10");
   near("impact_surf_annuel", 10 * 19.2 / 1000 * 46);
   set("storage_google", "100");
@@ -136,9 +146,9 @@ function choose(type, prefix) {
   assert.deepEqual([...model55.chat, ...model55.report], [0.6929, 1.399, 8.31, 17.14]);
   byId("ai_chat").value = "20";
   byId("ai_report").value = "1";
-  set("ai_model", "placeholder");
+  pick("ai_model");
   assert.equal(byId("ai_model_hint").hidden, false);
-  set("ai_model", "gpt-5.5");
+  pick("ai_model", "gpt-5.5");
   assert.equal(byId("ai_model_hint").hidden, true);
   near("impact_ai_min", (20 * 0.6929 + 8.31) * 230 / 1000);
   near("impact_ai_max", (20 * 1.399 + 17.14) * 230 / 1000);
@@ -146,7 +156,14 @@ function choose(type, prefix) {
   near("total_impact_numerique", digital + 7.74);
   set("ai_code", "-1");
   near("impact_ai_annuel", 7.74);
-  set("ai_model", "placeholder");
+  // Deux modèles : moyenne des milieux, fourchette du plus bas au plus haut.
+  const other = context.aiModels.find((candidate) => candidate.key === "claude-opus-5-5");
+  const yearly = (candidate, side) => (20 * candidate.chat[side] + candidate.report[side]) * 230 / 1000;
+  pick("ai_model", "gpt-5.5", "claude-opus-5-5");
+  near("impact_ai_annuel", [model55, other].reduce((sum, m) => sum + yearly(m, 0) + yearly(m, 1), 0) / 4);
+  near("impact_ai_min", Math.min(yearly(model55, 0), yearly(other, 0)));
+  near("impact_ai_max", Math.max(yearly(model55, 1), yearly(other, 1)));
+  pick("ai_model");
   near("impact_ai_annuel", 0);
 
   set("deplacement_car", "1000");

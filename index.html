@@ -201,12 +201,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228n" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228p" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices-en.js?v=20261218c" defer></script>
     <script src="ai-models.js?v=20261228a" defer></script>
-    <script src="calculator.js?v=20261228n" defer></script>
+    <script src="calculator.js?v=20261228p" defer></script>
     <script src="equipment-additions.js?v=20261228b" defer></script>
     <script src="electricity-mixes.js?v=20261228f" defer></script>
      
@@ -361,16 +361,12 @@
             </header>
             <div class="section__main">
               <div class="input_part">
+                <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
+                  <legend class="question">Video call tools I use</legend>
+                  <p id="visio_tool_help">Tick one or more: hours are split equally between them. If none is ticked, the median of the twelve tools applies.</p>
+                </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
-                    <div>
-                      <label for="visio_tool" class="question">Video call tool</label>
-                      <div class="answer">
-                        <select id="visio_tool">
-                          <option value="placeholder">Several tools</option>
-                        </select>
-                      </div>
-                    </div>
                     <div class="visio-hours-wrapper">
                       <label for="visio_hours" class="question">Hours of video calls per week</label>
                       <div class="answer">
@@ -406,14 +402,17 @@
             <header class="section__header">
               <h2 class="section__title">Generative AI</h2>
               <div class="section__intro">
-                <p>A long answer has a larger footprint than a short one, and a large model a larger one than a small model. Choose the assistant you use most, then enter your average use per working day.</p>
+                <p>A long answer has a larger footprint than a short one, and a large model a larger one than a small model. Tick the assistants you use, then enter your average use per working day.</p>
                 <details class="more"><summary>Learn more<span class="sr-only"> – Generative AI</span></summary><p>Estimates come from <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - New tab">EcoLogits</a> and use the electricity mix of the provider’s data centres, whatever your location. Model training and network transfer are excluded. For proprietary models, EcoLogits estimates the size, hence the range.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="ai_model">Most used AI assistant</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Choose...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Choose a model to count these uses.</p></div>
+                <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
+                  <legend class="question">AI assistants I use</legend>
+                  <p id="ai_model_help">Tick one or more: your uses are split equally between them. The range covers any other split.</p>
+                </fieldset>
+                <p class="field-hint" id="ai_model_hint" role="status" hidden>Choose a model to count these uses.</p>
                 <label class="question" for="ai_chat">Short conversations per day (about 400 tokens generated)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Five-page reports per day (about 5,000 tokens)</label>

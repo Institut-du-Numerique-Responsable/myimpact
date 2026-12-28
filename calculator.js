@@ -98,10 +98,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function fillTools(select, tools) {
+  function fillTools(group, tools) {
     tools.forEach(function (tool) {
-      select.appendChild(new Option(tool.name, tool.key));
+      var label = document.createElement("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = tool.key;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(tool.name));
+      group.appendChild(label);
     });
+  }
+
+  function checkedTools(id, tools) {
+    var keys = Array.from(document.querySelectorAll("#" + id + " input:checked"), function (box) { return box.value; });
+    return tools.filter(function (tool) { return keys.indexOf(tool.key) >= 0; });
   }
 
   // Une quantité saisie sans outil choisi compte pour zéro : le dire.
@@ -288,13 +299,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateVisio() {
     var annual = 0;
-    var key = byId("visio_tool").value;
-    var tool = visioTools.filter(function (candidate) {
-      return candidate.key === key;
-    });
+    // Plusieurs outils cochés : les heures se répartissent à parts égales.
+    var tools = checkedTools("visio_tool", visioTools);
+    var usage = tools.length ? tools.reduce(function (sum, tool) { return sum + tool.usage; }, 0) / tools.length : VISIO_MEDIAN;
     var hours = byId("visio_hours").value;
     if (hours !== "") {
-      annual = positiveNumber(hours) * 60 * (tool.length ? tool[0].usage : VISIO_MEDIAN) / 1000 *
+      annual = positiveNumber(hours) * 60 * usage / 1000 *
         (byId("visio_camera").value === "on" ? VISIO_CAMERA : VISIO_AUDIO) * numWeeks;
     }
     setText("impact_visio_annuel", annual.toFixed(2));
@@ -324,26 +334,25 @@ document.addEventListener("DOMContentLoaded", function () {
     updateTotals();
   }
 
-  // Fourchette EcoLogits ; le total retient son milieu.
+  // Plusieurs modèles cochés : la valeur suppose des usages à parts égales. La
+  // fourchette va du modèle le plus bas au plus haut et couvre toute répartition.
   function updateAi() {
-    var low = 0;
-    var high = 0;
-    var model = aiModels.filter(function (candidate) {
-      return candidate.key === byId("ai_model").value;
-    })[0];
-    if (model) {
-      ["chat", "report", "code"].forEach(function (task) {
-        var kilosPerYear = positiveNumber(byId("ai_" + task).value) * 5 * numWeeks / 1000;
-        low += kilosPerYear * model[task][0];
-        high += kilosPerYear * model[task][1];
-      });
-    }
-    showHint("ai_model", !model && ["chat", "report", "code"].some(function (task) {
+    var tasks = ["chat", "report", "code"];
+    var models = checkedTools("ai_model", aiModels);
+    var bound = function (model, side) {
+      return tasks.reduce(function (sum, task) {
+        return sum + positiveNumber(byId("ai_" + task).value) * model[task][side];
+      }, 0) * 5 * numWeeks / 1000;
+    };
+    var lows = models.map(function (model) { return bound(model, 0); });
+    var highs = models.map(function (model) { return bound(model, 1); });
+    var sum = lows.concat(highs).reduce(function (a, b) { return a + b; }, 0);
+    showHint("ai_model", !models.length && tasks.some(function (task) {
       return positiveNumber(byId("ai_" + task).value) > 0;
     }));
-    setText("impact_ai_min", low.toFixed(2));
-    setText("impact_ai_max", high.toFixed(2));
-    setText("impact_ai_annuel", ((low + high) / 2).toFixed(2));
+    setText("impact_ai_min", (models.length ? Math.min.apply(null, lows) : 0).toFixed(2));
+    setText("impact_ai_max", (models.length ? Math.max.apply(null, highs) : 0).toFixed(2));
+    setText("impact_ai_annuel", (models.length ? sum / 2 / models.length : 0).toFixed(2));
     updateTotals();
   }
 

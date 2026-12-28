@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228n" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261228b" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228n" defer></script>
+    <script src="../calculator.js?v=20261228p" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -346,16 +346,12 @@
             </header>
             <div class="section__main">
               <div class="input_part">
+                <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
+                  <legend class="question">Mijn videotools</legend>
+                  <p id="visio_tool_help">Vink er een of meer aan: de uren worden gelijk verdeeld. Zonder keuze geldt de mediaan van de twaalf tools.</p>
+                </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
-                    <div>
-                      <label class="question" for="visio_tool">Videotool</label>
-                      <div class="answer">
-                        <select id="visio_tool">
-                          <option value="placeholder">Meerdere tools</option>
-                        </select>
-                      </div>
-                    </div>
                     <div class="visio-hours-wrapper">
                       <label class="question" for="visio_hours">Uren videobellen per week</label>
                       <div class="answer">
@@ -391,14 +387,17 @@
             <header class="section__header">
               <h2 class="section__title">Generatieve AI</h2>
               <div class="section__intro">
-                <p>Een lang antwoord heeft een grotere voetafdruk dan een kort antwoord, en een groot model een grotere dan een klein model. Kies de assistent die u het meest gebruikt en vul uw gemiddelde gebruik per werkdag in.</p>
+                <p>Een lang antwoord heeft een grotere voetafdruk dan een kort antwoord, en een groot model een grotere dan een klein model. Vink de assistenten aan die u gebruikt en vul uw gemiddelde gebruik per werkdag in.</p>
                 <details class="more"><summary>Meer weten<span class="sr-only"> – Generatieve AI</span></summary><p>De schattingen komen van <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Nieuw tabblad">EcoLogits</a> en gebruiken de elektriciteitsmix van de datacenters van de aanbieder, ongeacht uw locatie. De training van modellen en het netwerk zijn niet inbegrepen. Voor propriëtaire modellen schat EcoLogits de grootte, vandaar de spreiding.</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
-                <label class="question" for="ai_model">Meest gebruikte AI-assistent</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Kies er een...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Kies een model om dit gebruik mee te tellen.</p></div>
+                <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
+                  <legend class="question">Mijn AI-assistenten</legend>
+                  <p id="ai_model_help">Vink er een of meer aan: het gebruik wordt gelijk verdeeld. De bandbreedte dekt elke andere verdeling.</p>
+                </fieldset>
+                <p class="field-hint" id="ai_model_hint" role="status" hidden>Kies een model om dit gebruik mee te tellen.</p>
                 <label class="question" for="ai_chat">Korte gesprekken per dag (ongeveer 400 gegenereerde tokens)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Rapporten van 5 pagina’s per dag (ongeveer 5.000 tokens)</label>

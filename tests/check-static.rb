@@ -118,7 +118,8 @@ calculator_pages.each do |relative|
   assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
   assert(content.include?(%(id="ai_model_hint" role="status" hidden)), "avertissement ai_model absent de #{relative}")
   assert(!content.match?(/visio_tool_hint|impact_visio_weekly|_quotidien"/), "ancien avertissement visio ou case hebdo, quotidien dans #{relative}")
-  %w[ai_model ai_chat ai_report ai_code].each do |id|
+  %w[visio_tool ai_model].each { |id| assert(content.match?(/<fieldset class="tools" id="#{id}"[^>]*>\s*<legend class="question">[^<]+<\/legend>/), "choix multiple #{id} absent ou sans légende dans #{relative}") }
+  %w[ai_chat ai_report ai_code].each do |id|
     assert(content.include?(%(for="#{id}")) && content.include?(%(id="#{id}")), "champ #{id} absent ou sans étiquette dans #{relative}")
   end
 end

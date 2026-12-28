@@ -16,6 +16,8 @@ Trois statuts :
 | E-mail sans pièce jointe | 4 g CO₂e | `calculator.js` | ADEME | Écart de citation, voir 1 |
 | E-mail avec pièce jointe | 35 g CO₂e | `calculator.js` | ADEME | Écart de citation, voir 1 |
 | Visioconférence, par minute | 0,16 à 0,42 g CO₂e selon l'outil | `calculator.js` | [Greenspector, 2021](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/) | Trois valeurs sur douze confirmées, voir 2 |
+| IA générative, plusieurs modèles cochés | Moyenne simple des modèles cochés ; fourchette du plus bas au plus haut | `calculator.js` | Calcul MyImpact : usages répartis à parts égales | Hypothèse du 28 décembre 2026 |
+| Visioconférence, plusieurs outils cochés | Moyenne simple des outils cochés | `calculator.js` | Calcul MyImpact : heures réparties à parts égales | Hypothèse du 28 décembre 2026 |
 | Visioconférence, outil non précisé | 0,215 g CO₂e par minute, médiane des douze outils | `calculator.js` | Calcul MyImpact sur les valeurs Greenspector | Choix de méthode du 28 décembre 2026 |
 | Visioconférence, situation | × 0,65 en audio seul, × 1,70 avec caméra | `calculator.js` | Greenspector, 2021 | Corrigé, voir 2 |
 | Navigation web | 19,2 g CO₂e par heure | `calculator.js` | [Nos Gestes Climat](https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet) | Corrigé, voir 3 |
