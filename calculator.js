@@ -31,7 +31,7 @@ var visioTools = [
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
-  var numOfDevices = 1;
+  var lastDeviceId = 1;
   var currentEnergyMix;
 
   function byId(id) {
@@ -92,6 +92,11 @@ document.addEventListener("DOMContentLoaded", function () {
     segments[1].style.setProperty("--over50", second > 50 ? "1" : "0");
   }
 
+  // Une décimale sous 10 : « 0 » masquerait l'ordre de grandeur.
+  function countOf(value) {
+    return value.toFixed(value > 0 && value < 10 ? 1 : 0);
+  }
+
   function updateTotals() {
     var devices = 0;
     document.querySelectorAll('[id^="device_impact_annuel_"]').forEach(function (element) {
@@ -111,11 +116,12 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("total_impact_numerique", digital.toFixed(2));
     setText("total_impact_deplacement", travel.toFixed(2));
     setText("total_impact", total.toFixed(2));
+    setText("total_bar", total.toFixed(2));
     // 9,9 t : empreinte moyenne d'un habitant en France ; 2 t : cible 2050.
     updatePie("p_carbon_footprint_per_resident", total / 1000 / 9.9 * 100);
     updatePie("p_target_2050", total / 1000 / 2 * 100);
 
-    setText("impact_eq_beef_meal", (total / factors.mealBeef).toFixed());
+    setText("impact_eq_beef_meal", countOf(total / factors.mealBeef));
     setText("impact_eq_car_km", (total / factors.car).toFixed());
     // Trajet de référence selon la langue : Paris–Bruxelles (309 km) ou
     // Lille–Marseille (1 000 km).
@@ -123,8 +129,8 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("impact_eq_lille_marseille", (total / factors.car / 1000).toFixed(1));
     setText("impact_eq_plane_km", (total / factors.planeMedium).toFixed());
     setText("impact_eq_ar_paris_nyc", (total / factors.planeLong / 5800 / 2).toFixed(1));
-    setText("impact_eq_laptop", (total / factors.laptop).toFixed());
-    setText("impact_eq_smartphone", (total / factors.smartphone).toFixed());
+    setText("impact_eq_laptop", countOf(total / factors.laptop));
+    setText("impact_eq_smartphone", countOf(total / factors.smartphone));
   }
 
   function updateCountry() {
@@ -242,16 +248,29 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
+  var deviceCells = ["device_production_", "device_use_", "device_total_", "device_impact_annuel_"];
+
+  // Numéros affichés sans trou après un retrait ; les id, eux, ne changent pas.
+  function numberDevices() {
+    document.querySelectorAll(".groupe[data-device-id]").forEach(function (group, index) {
+      var title = group.querySelector(".device-title");
+      title.textContent = title.textContent.replace(/\d+\s*$/, index + 1);
+      deviceCells.forEach(function (prefix) {
+        byId(prefix + group.dataset.deviceId).dataset.label = title.textContent.match(/\S+\s?\d+$/)[0];
+      });
+    });
+  }
+
   function addDevice() {
-    var newId = numOfDevices + 1;
-    ["device_production_", "device_use_", "device_total_", "device_impact_annuel_"].forEach(function (prefix) {
+    var addButton = this;
+    var newId = lastDeviceId += 1;
+    deviceCells.forEach(function (prefix) {
       var cell = document.createElement("div");
       cell.id = prefix + newId;
-      byId(prefix + numOfDevices).insertAdjacentElement("afterend", cell);
+      byId(prefix + 1).parentElement.appendChild(cell);
     });
 
-    var first = document.querySelector('.groupe[data-device-id="1"]');
-    var copy = first.cloneNode(true);
+    var copy = document.querySelector('.groupe[data-device-id="1"]').cloneNode(true);
     copy.setAttribute("data-device-id", newId);
     [["model", "model_" + newId], ["lifetime", "lifetime_" + newId]].forEach(function (pair) {
       var field = copy.querySelector('[data-device-field="' + pair[0] + '"]');
@@ -260,25 +279,25 @@ document.addEventListener("DOMContentLoaded", function () {
       var label = copy.querySelector('label[for="' + pair[0] + '"]');
       if (label) label.htmlFor = pair[1];
     });
-    copy.querySelector(".device-title").textContent =
-      first.querySelector(".device-title").textContent.replace(/\d+\s*$/, newId);
-    this.before(copy);
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-device";
+    remove.textContent = addButton.dataset.removeLabel;
+    remove.addEventListener("click", function () {
+      deviceCells.forEach(function (prefix) { byId(prefix + newId).remove(); });
+      copy.remove();
+      numberDevices();
+      updateTotals();
+      addButton.focus();
+    });
+    copy.appendChild(remove);
+    addButton.before(copy);
+    numberDevices();
 
     var model = copy.querySelector('[data-device-field="model"]');
     fireChange(model);
     model.focus();
-    numOfDevices = newId;
   }
-
-  // « Lire la suite » : déplie le panneau qui précède le bouton.
-  document.querySelectorAll(".collapsible").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var panel = button.previousElementSibling;
-      button.classList.toggle("active");
-      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
-      panel.style.maxHeight = panel.style.maxHeight ? "" : panel.scrollHeight + "px";
-    });
-  });
 
   // Le choix explicite de l'anglais empêche la redirection automatique de /.
   document.querySelectorAll("[data-lang-choice]").forEach(function (link) {
@@ -294,6 +313,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (event.target.id === "select_country") updateCountry();
     if (event.target.matches("[data-device-field]")) updateDevice(event.target);
   });
+  // Résultat mis à jour pendant la frappe, sans attendre la sortie du champ.
+  document.addEventListener("input", function (event) {
+    if (event.target.matches('input[type="number"]')) fireChange(event.target);
+  });
+  numberDevices();
   updateCountry();
   if (window.impactCO2Ready) {
     window.impactCO2Ready.then(function () {

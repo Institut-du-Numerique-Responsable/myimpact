@@ -255,6 +255,9 @@ HTML_FILES.each do |path|
 end
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
+  # Total visible pendant la saisie, et chaque résultat nommé.
+  assert(content.include?('id="total_bar"') && content.include?("data-remove-label="), "barre de total ou retrait d'équipement absent de #{relative}")
+  assert(content.scan(/data-label="[^"]+"/).length == 12, "résultat sans intitulé dans #{relative}")
   assert(content.match?(/<select data-device-field="model"[^>]*><option value="placeholder">/), "choix d'équipement sans option par défaut dans #{relative}")
   assert(content.include?('data-lang-choice="en"'), "choix de l'anglais non mémorisé dans #{relative}")
 end

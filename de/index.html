@@ -5,12 +5,12 @@
     <meta name="description" content="Messen Sie den CO2-Fußabdruck beruflicher digitaler Geräte und Nutzungen mit MyImpact, dem kostenlosen Rechner des europäischen INR- und ISIT-Netzwerks." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228c" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228b" defer></script>
+    <script src="../calculator.js?v=20261228c" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -214,7 +214,7 @@
             <a class="switch-language" href="../" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
             <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
             <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
-            <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
+            <a class="switch-language" href="../de/" hreflang="de" aria-current="true" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
             <a class="switch-language" href="../es/" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a>
             <a class="switch-language" href="../it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a>
           </div>
@@ -226,11 +226,10 @@
         <div class="head-wrapper">
           <div id="header_text">
             <p>Unsere Nutzung digitaler Technologie nimmt ständig zu, sowohl im privaten als auch im beruflichen Bereich. Unsere Auswirkungen sind schwer zu quantifizieren, weil sie immateriell sind. Es gibt jedoch mittlerweile viele Messinstrumente, die diesen Prozess erleichtern.</p>
-            <div class="panel" id="intro-details">
+            <details class="more"><summary>Mehr erfahren</summary>
               <p>Um Licht auf die Auswirkungen unseres übermäßigen Konsums digitaler Technologie zu werfen, hat das ISIT einen Rechner entwickelt, mit dem wir einfach unseren beruflichen digitalen Einfluss berechnen können. Die Architektur des Rechners v1.0 wurde dem INR von Decathlon zur Verfügung gestellt. Version 1.1 wurde im Juli 2022 mit aktualisierten Indikatoren und neuen Abschnitten veröffentlicht. Version 1.2 (2026) aktualisiert alle Emissionsfaktoren und fügt 3 neue Sprachen hinzu (DE, ES, IT). Die Versionen 1.3 und 1.4 (2026) ergänzen aktuelle Geräte, sechs Länder und generative KI. Quellcode und Änderungsanfragen: <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact" target="_blank">GitHub</a>.</p>
               <p>Die Daten stammen hauptsächlich aus dem Treibhausgas-Ressourcenzentrum der ADEME, dem ENERGY STAR-Programm und dem Online-Tool NUTS, einem Datalake mit Herstellerdaten zu THG-Emissionen.</p>
-            </div>
-            <button type="button" class="collapsible" aria-expanded="false" aria-controls="intro-details">Mehr erfahren</button>
+            </details>
           </div>
           <nav class="direct-access">
             <h2 class="direct-access__title">Inhaltsverzeichnis</h2>
@@ -257,7 +256,7 @@
               <h2 class="section__title">Geräte</h2>
               <div class="section__intro">
                 <p>Die Herstellung von Geräten macht den Großteil des digitalen Fußabdrucks aus. Der durchschnittliche Material- und Ressourcenbedarf für die Herstellung von Bürogeräten macht bei einer durchschnittlichen Nutzungsdauer von 5 Jahren mehr als 70% der Umweltbilanz ihres Lebenszyklus aus (<a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="Quelle ADEME - Neuer Tab">Quelle ADEME</a>).</p>
-                <p>Die mit der Herstellung verbundenen Auswirkungen sind ein kgCO2-Äquivalent, das vom Hersteller je nach Modell angegeben wird. Die Nutzungsdauer ermöglicht es, die Gesamtauswirkungen der Nutzung dieses Geräts zu berücksichtigen und einen Jahresdurchschnitt zu berechnen, einschließlich der mit der Herstellung verbundenen Auswirkungen.</p>
+                <details class="more"><summary>Mehr erfahren<span class="sr-only"> – Geräte</span></summary><p>Die mit der Herstellung verbundenen Auswirkungen sind ein kgCO2-Äquivalent, das vom Hersteller je nach Modell angegeben wird. Die Nutzungsdauer ermöglicht es, die Gesamtauswirkungen der Nutzung dieses Geräts zu berücksichtigen und einen Jahresdurchschnitt zu berechnen, einschließlich der mit der Herstellung verbundenen Auswirkungen.</p></details>
               </div>
             </header>
             <div class="section__main">
@@ -304,7 +303,7 @@
                     </div>
                   </div>
                 </fieldset>
-                <button class="add-device" type="button">
+                <button class="add-device" data-remove-label="Entfernen" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="40%" style="margin-right: 1rem;" fill="currentColor" aria-hidden="true" focusable="false"><path d="M432 256c0 17.69-14.33 32.01-32 32.01H256v144c0 17.69-14.33 31.99-32 31.99s-32-14.3-32-31.99v-144H48c-17.67 0-32-14.32-32-32.01s14.33-31.99 32-31.99H192v-144c0-17.69 14.33-32.01 32-32.01s32 14.32 32 32.01v144h144C417.7 224 432 238.3 432 256z"/></svg>
                   Gerät hinzufügen
                 </button>
@@ -351,8 +350,8 @@
                 <div class="answer"><input type="number" id="surf_hours" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>WÖCHENTLICH <span class="block-unit">(kg CO₂e)</span></h3><div id="impact_visio_weekly">0</div><div id="impact_surf_weekly">0</div></div>
-                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div id="impact_visio_annuel">0</div><div id="impact_surf_annuel">0</div></div>
+                <div class="box"><h3>WÖCHENTLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Video" id="impact_visio_weekly">0</div><div data-label="Web" id="impact_surf_weekly">0</div></div>
+                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Video" id="impact_visio_annuel">0</div><div data-label="Web" id="impact_surf_annuel">0</div></div>
               </div>
             </div>
           </section>
@@ -361,7 +360,7 @@
               <h2 class="section__title">Generative KI</h2>
               <div class="section__intro">
                 <p>Eine lange Antwort hat einen größeren Fußabdruck als eine kurze, ein großes Modell einen größeren als ein kleines. Wählen Sie den Assistenten, den Sie am häufigsten nutzen, und geben Sie Ihre durchschnittliche Nutzung pro Arbeitstag an.</p>
-                <p>Die Schätzungen stammen von <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Neuer Tab">EcoLogits</a> und verwenden den Strommix der Rechenzentren des Anbieters, unabhängig von Ihrem Standort. Das Training der Modelle und das Netzwerk sind nicht enthalten. Bei proprietären Modellen schätzt EcoLogits die Größe, daher die Spanne.</p>
+                <details class="more"><summary>Mehr erfahren<span class="sr-only"> – Generative KI</span></summary><p>Die Schätzungen stammen von <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Neuer Tab">EcoLogits</a> und verwenden den Strommix der Rechenzentren des Anbieters, unabhängig von Ihrem Standort. Das Training der Modelle und das Netzwerk sind nicht enthalten. Bei proprietären Modellen schätzt EcoLogits die Größe, daher die Spanne.</p></details>
               </div>
             </header>
             <div class="section__main">
@@ -389,7 +388,7 @@
               <h2 class="section__title">Cloud-Speicher</h2>
               <div class="section__intro">
                 <p>Der Fußabdruck, den wir für das Cloud-Datenmanagement schätzen können, ist weiterhin Gegenstand bestehender Studien mit unterschiedlichen Ergebnissen.</p>
-                <p>Wir haben uns entschieden, die Zahlen der <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Studie Green Cloud Computing (2021) - Neuer Tab">Studie Green Cloud Computing (2021)</a> zu verwenden, die auf den Arbeiten des Umweltbundesamts basiert und einen rationalen Ansatz zum Thema ermöglicht, der von DINUM als Referenz verwendet wird (209,5 g CO<sub>2</sub> / GB / Jahr).</p>
+                <details class="more"><summary>Mehr erfahren<span class="sr-only"> – Cloud-Speicher</span></summary><p>Wir haben uns entschieden, die Zahlen der <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Studie Green Cloud Computing (2021) - Neuer Tab">Studie Green Cloud Computing (2021)</a> zu verwenden, die auf den Arbeiten des Umweltbundesamts basiert und einen rationalen Ansatz zum Thema ermöglicht, der von DINUM als Referenz verwendet wird (209,5 g CO<sub>2</sub> / GB / Jahr).</p></details>
               </div>
             </header>
             <div class="section__main">
@@ -405,7 +404,7 @@
               <h2 class="section__title">E-Mail-Versand</h2>
               <div class="section__intro">
                 <p>Der Anteil des mit E-Mails verbundenen Umwelt-Fußabdrucks ist sehr gering. Es ist jedoch wichtig zu wissen, dass je schwerer die E-Mail, desto größer ist ihre Auswirkung, multipliziert mit der Anzahl der Empfänger, an die sie gesendet wird.</p>
-                <p>Die Herausforderung besteht vor allem darin, sich der immensen Datenmenge bewusst zu werden, die wir verarbeiten, ohne uns immer um die Größe jeder übertragenen Datei zu sorgen.</p>
+                <details class="more"><summary>Mehr erfahren<span class="sr-only"> – E-Mail-Versand</span></summary><p>Die Herausforderung besteht vor allem darin, sich der immensen Datenmenge bewusst zu werden, die wir verarbeiten, ohne uns immer um die Größe jeder übertragenen Datei zu sorgen.</p></details>
               </div>
             </header>
             <div class="section__main">
@@ -416,8 +415,8 @@
                 <div class="answer"><input type="number" id="num_emails_with_attachments" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>TÄGLICH <span class="block-unit">(kg CO₂e)</span></h3><div id="impact_emails_without_attachments_quotidien">0</div><div id="impact_emails_with_attachments_quotidien">0</div></div>
-                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div id="impact_emails_without_attachments_annuel">0</div><div id="impact_emails_with_attachments_annuel">0</div></div>
+                <div class="box"><h3>TÄGLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Ohne Anhang" id="impact_emails_without_attachments_quotidien">0</div><div data-label="Mit Anhang" id="impact_emails_with_attachments_quotidien">0</div></div>
+                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Ohne Anhang" id="impact_emails_without_attachments_annuel">0</div><div data-label="Mit Anhang" id="impact_emails_with_attachments_annuel">0</div></div>
               </div>
             </div>
           </section>
@@ -441,11 +440,15 @@
                 <div class="answer"><input type="number" id="deplacement_velo" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div id="impact_plane_annuel"></div><div id="impact_train_annuel"></div><div id="impact_car_annuel"></div><div>0</div></div>
+                <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Flugzeug" id="impact_plane_annuel"></div><div data-label="Zug" id="impact_train_annuel"></div><div data-label="Auto" id="impact_car_annuel"></div><div data-label="Rad, zu Fuß">0</div></div>
               </div>
             </div>
           </section>
         </div>
+      </div>
+      <div class="total-bar">
+        <p>Mein Gesamteinfluss <span class="total-bar__value"><strong id="total_bar">0</strong> kg CO₂e / Jahr</span></p>
+        <a href="#total_impact_section">Details ansehen</a>
       </div>
     </div>
     <div class="footer">
