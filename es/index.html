@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228q" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228p" defer></script>
+    <script src="../calculator.js?v=20261228r" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -334,7 +334,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
                   <legend class="question">Mis herramientas de videollamada</legend>
-                  <p id="visio_tool_help">Marque una o varias: las horas se reparten por igual. Sin selección, se aplica la mediana de las doce herramientas.</p>
+                  <p id="visio_tool_help">Marque una o varias y ajuste la parte de cada una en sus horas. Sin selección, se aplica la mediana de las doce herramientas.</p>
+                  <div class="split" id="visio_tool_split" hidden></div>
                 </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
@@ -373,7 +374,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
                   <legend class="question">Mis asistentes de IA</legend>
-                  <p id="ai_model_help">Marque uno o varios: los usos se reparten por igual. El intervalo cubre cualquier otro reparto.</p>
+                  <p id="ai_model_help">Marque uno o varios y ajuste la parte de cada uno en sus usos.</p>
+                  <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Elija un modelo para contar estos usos.</p>
                 <label class="question" for="ai_chat">Conversaciones cortas al día (unos 400 tokens generados)</label>

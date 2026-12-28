@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228q" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261228b" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228p" defer></script>
+    <script src="../calculator.js?v=20261228r" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
      
@@ -348,7 +348,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
                   <legend class="question">Mijn videotools</legend>
-                  <p id="visio_tool_help">Vink er een of meer aan: de uren worden gelijk verdeeld. Zonder keuze geldt de mediaan van de twaalf tools.</p>
+                  <p id="visio_tool_help">Vink er een of meer aan en stel per tool het aandeel in uw uren in. Zonder keuze geldt de mediaan van de twaalf tools.</p>
+                  <div class="split" id="visio_tool_split" hidden></div>
                 </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
@@ -395,7 +396,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
                   <legend class="question">Mijn AI-assistenten</legend>
-                  <p id="ai_model_help">Vink er een of meer aan: het gebruik wordt gelijk verdeeld. De bandbreedte dekt elke andere verdeling.</p>
+                  <p id="ai_model_help">Vink er een of meer aan en stel per assistent het aandeel in uw gebruik in.</p>
+                  <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Kies een model om dit gebruik mee te tellen.</p>
                 <label class="question" for="ai_chat">Korte gesprekken per dag (ongeveer 400 gegenereerde tokens)</label>

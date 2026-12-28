@@ -5,12 +5,12 @@
     <meta name="description" content="Messen Sie den CO2-Fußabdruck beruflicher digitaler Geräte und Nutzungen mit MyImpact, dem kostenlosen Rechner des europäischen INR- und ISIT-Netzwerks." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228p" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228q" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228p" defer></script>
+    <script src="../calculator.js?v=20261228r" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -332,7 +332,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
                   <legend class="question">Meine Videokonferenz-Tools</legend>
-                  <p id="visio_tool_help">Eines oder mehrere ankreuzen: Die Stunden werden gleichmäßig verteilt. Ohne Auswahl gilt der Median der zwölf Tools.</p>
+                  <p id="visio_tool_help">Eines oder mehrere ankreuzen und den jeweiligen Anteil an Ihren Stunden einstellen. Ohne Auswahl gilt der Median der zwölf Tools.</p>
+                  <div class="split" id="visio_tool_split" hidden></div>
                 </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
@@ -371,7 +372,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
                   <legend class="question">Meine KI-Assistenten</legend>
-                  <p id="ai_model_help">Einen oder mehrere ankreuzen: Die Nutzungen werden gleichmäßig verteilt. Die Spanne deckt jede andere Verteilung ab.</p>
+                  <p id="ai_model_help">Einen oder mehrere ankreuzen und den jeweiligen Anteil an Ihrer Nutzung einstellen.</p>
+                  <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Wählen Sie ein Modell, um diese Nutzungen zu zählen.</p>
                 <label class="question" for="ai_chat">Kurze Unterhaltungen pro Tag (etwa 400 generierte Tokens)</label>

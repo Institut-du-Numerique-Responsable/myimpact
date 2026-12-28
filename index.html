@@ -201,12 +201,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228p" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228q" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices-en.js?v=20261218c" defer></script>
     <script src="ai-models.js?v=20261228a" defer></script>
-    <script src="calculator.js?v=20261228p" defer></script>
+    <script src="calculator.js?v=20261228r" defer></script>
     <script src="equipment-additions.js?v=20261228b" defer></script>
     <script src="electricity-mixes.js?v=20261228f" defer></script>
      
@@ -363,7 +363,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="visio_tool" aria-describedby="visio_tool_help">
                   <legend class="question">Video call tools I use</legend>
-                  <p id="visio_tool_help">Tick one or more: hours are split equally between them. If none is ticked, the median of the twelve tools applies.</p>
+                  <p id="visio_tool_help">Tick one or more, then adjust each share of your hours. If none is ticked, the median of the twelve tools applies.</p>
+                  <div class="split" id="visio_tool_split" hidden></div>
                 </fieldset>
                 <div class="groupe">
                   <div class="groupe__inner">
@@ -410,7 +411,8 @@
               <div class="input_part">
                 <fieldset class="tools" id="ai_model" aria-describedby="ai_model_help">
                   <legend class="question">AI assistants I use</legend>
-                  <p id="ai_model_help">Tick one or more: your uses are split equally between them. The range covers any other split.</p>
+                  <p id="ai_model_help">Tick one or more, then adjust each share of your uses.</p>
+                  <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
                 <p class="field-hint" id="ai_model_hint" role="status" hidden>Choose a model to count these uses.</p>
                 <label class="question" for="ai_chat">Short conversations per day (about 400 tokens generated)</label>
