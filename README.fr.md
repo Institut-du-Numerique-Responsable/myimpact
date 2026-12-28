@@ -229,7 +229,7 @@ EcoDiag figure ici comme référence méthodologique pour l'inventaire des équi
 - Les réponses saisies dans la calculatrice restent dans le navigateur.
 - Le navigateur contacte `impactco2.fr` pour actualiser sept facteurs carbone publics. Ces requêtes exposent à Impact CO₂/ADEME des métadonnées de connexion ordinaires, comme l'adresse IP et le user agent, mais ne contiennent aucune des réponses saisies dans MyImpact. Voir la [politique de confidentialité d'Impact CO₂](https://impactco2.fr/politique-de-confidentialite) et ses [mentions légales](https://impactco2.fr/mentions-legales).
 - L'INR héberge Matomo sur `analytic.institutnr.org`.
-- La mesure d'audience ne se charge qu'après un consentement explicite, recueilli par tarteaucitron.js.
+- La mesure d'audience ne se charge qu'après un consentement explicite.
 - Les liens vers la confidentialité et la gestion des cookies sont traduits dans chaque langue prise en charge.
 - Contact du DPO : [dpo@institutnr.org](mailto:dpo@institutnr.org).
 
@@ -241,7 +241,6 @@ La version 1.3 rétablit le zoom du navigateur, la visibilité du focus clavier 
 
 - HTML5, CSS et JavaScript statiques ;
 - JavaScript pur, sans framework ni bibliothèque : `calculator.js` contient la logique commune aux six langues ;
-- tarteaucitron.js 1.40.0 pour la gestion du consentement ;
 - mesure d'audience Matomo auto-hébergée ;
 - l'API publique Impact CO₂, avec des facteurs de repli locaux ;
 - police variable Montserrat auto-hébergée ;
@@ -271,7 +270,7 @@ Ces contrôles portent sur les liens locaux, l'accessibilité du viewport, la co
 myimpact/
 ├── index.html
 ├── calculator.js
-├── devices-en.js
+├── devices.js
 ├── equipment-additions.js
 ├── cookie-consent.js
 ├── stylesheet-inr.css
@@ -280,7 +279,6 @@ myimpact/
 ├── tests/
 ├── tools/build-seo.py
 ├── docs/
-├── tarteaucitron/
 ├── sitemap.xml
 ├── robots.txt
 ├── llms.txt

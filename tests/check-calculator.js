@@ -81,7 +81,7 @@ context.window = context;
 context.addEventListener = (type, listener) => { windowListeners[type] = listener; };
 vm.createContext(context);
 // Même ordre que dans les pages.
-["impactco2-equivalents.js", "devices-en.js", "ai-models.js", "calculator.js", "equipment-additions.js", "electricity-mixes.js"]
+["impactco2-equivalents.js", "devices.js", "ai-models.js", "calculator.js", "equipment-additions.js", "electricity-mixes.js"]
   .forEach((file) => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context));
 
 function choose(type, prefix) {

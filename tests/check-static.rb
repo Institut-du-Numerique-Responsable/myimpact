@@ -6,14 +6,6 @@ require "json"
 
 ROOT = Pathname.new(__dir__).join("..").expand_path
 HTML_FILES = ROOT.glob("**/*.html").freeze
-DEVICE_FILES = %w[
-  devices-en.js
-  fr/devices.js
-  nl/devices.js
-  de/devices.js
-  es/devices.js
-  it/devices.js
-].freeze
 
 def assert(condition, message)
   abort "ÉCHEC : #{message}" unless condition
@@ -43,7 +35,7 @@ end
 
 consent = ROOT.join("cookie-consent.js").read
 assert(consent.include?('matomoHost + "matomo.js"'), "script Matomo auto-hébergé non configuré")
-assert(consent.include?('push("matomoinr")'), "service Matomo soumis au consentement absent")
+assert(system("node", ROOT.join("tests/check-consent.js").to_s, out: File::NULL), "consentement invalide")
 
 equipment = ROOT.join("equipment-additions.js").read
 {
@@ -77,14 +69,10 @@ assert(equipment.include?('"scope": "manufacturer-model"'), "périmètre constru
 assert(equipment.include?('"scope": "generic-category-branded-example"'), "périmètre générique OPPO absent")
 assert(equipment.include?('"scope": "boavizta-manufacturer-model"'), "périmètre Boavizta absent")
 
-DEVICE_FILES.each do |relative|
-  script = ROOT.join(relative).read
-  assert(!script.match?(/201[0-4]/), "équipement 2010-2014 encore présent dans #{relative}")
-  assert(!script.include?('"name": "Apple iPhone"'), "ancien iPhone générique encore présent dans #{relative}")
-end
-# Mêmes facteurs, dans le même ordre, quelle que soit la langue.
-factors = DEVICE_FILES.to_h { |relative| [relative, ROOT.join(relative).read.scan(/"(production|usage)": ([\d.]+)/)] }
-factors.each { |relative, values| assert(values.any? && values == factors["devices-en.js"], "facteurs de #{relative} différents de devices-en.js") }
+devices = ROOT.join("devices.js").read
+assert(!devices.match?(/201[0-4]/), "équipement 2010-2014 encore présent dans devices.js")
+assert(!devices.include?('"name": "Apple iPhone"'), "ancien iPhone générique encore présent dans devices.js")
+assert(system("node", ROOT.join("tests/check-devices.js").to_s, out: File::NULL), "traduction des équipements invalide")
 assert(system("node", "--check", ROOT.join("equipment-additions.js").to_s, out: File::NULL), "syntaxe des équipements invalide")
 
 mixes = ROOT.join("electricity-mixes.js").read.scan(/"indicator": "(\w+)", "energyMix": ([\d.]+)/).to_h.transform_values(&:to_f)
@@ -139,14 +127,6 @@ end
 assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
 assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId], ["quantity", "quantity_" + newId]]'), "identifiants d'équipement non uniques")
 assert(system("node", "--check", ROOT.join("calculator.js").to_s, out: File::NULL), "syntaxe du calculateur invalide")
-DEVICE_FILES.each do |relative|
-  path = ROOT.join(relative)
-  assert(path.read.start_with?("// ") && path.read.include?("var deviceTypes = ["), "liste d'équipements absente de #{relative}")
-  assert(system("node", "--check", path.to_s, out: File::NULL), "syntaxe JavaScript invalide dans #{relative}")
-end
-
-assert(system("node", "--check", ROOT.join("cookie-consent.js").to_s, out: File::NULL), "syntaxe du consentement invalide")
-
 impact_co2 = ROOT.join("impactco2-equivalents.js").read
 %w[repasavecduboeuf ordinateurportable smartphone voiturethermique avion-moyencourrier avion-longcourrier].each do |slug|
   assert(impact_co2.include?(slug), "équivalent Impact CO₂ manquant : #{slug}")
@@ -220,8 +200,6 @@ HTML_FILES.each do |file|
     assert(ROOT.join(logo).file?, "logo JSON-LD absent : #{logo}")
   end
 end
-assert(!consent.include?(%q{push("matomocloud")}), "service matomocloud (repli avant consentement) réintroduit")
-assert(consent.include?("fallback: function () {}"), "le service Matomo ne doit rien charger sans consentement")
 assert(stylesheet.include?("#logo img{max-width:100%;height:auto}"), "logo déformé sur mobile")
 assert(stylesheet.include?("results__sum{display:flex;flex-wrap:wrap") && stylesheet.match?(/h1\{[^}]*overflow-wrap:anywhere/), "débordement horizontal à 320 px (RGAA 10.11)")
 
