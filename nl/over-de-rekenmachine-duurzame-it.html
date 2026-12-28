@@ -31,8 +31,8 @@
     <link rel="apple-touch-icon-precomposed" href="../img/apple-touch-icon.png" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="../tarteaucitron/tarteaucitron.js?v=20261218b"></script>
-    <script src="../tarteaucitron/lang/tarteaucitron.nl.min.js?v=20261218b"></script>
+    <script src="../tarteaucitron/tarteaucitron.js?v=20261228a"></script>
+    <script src="../tarteaucitron/lang/tarteaucitron.nl.min.js?v=20261228a"></script>
     <script src="../cookie-consent.js?v=20261218c"></script>
     <script type="application/ld+json">
 {
@@ -63,7 +63,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "MyImpact",
-          "item": "https://myimpact.isit-europe.org/about-sustainable-it.html"
+          "item": "https://myimpact.isit-europe.org/nl/"
         },
         {
           "@type": "ListItem",
@@ -164,6 +164,32 @@
 
           <section class="section">
             <header class="section__header">
+              <h2 class="section__title">Over generatieve AI</h2>
+              <div class="section__intro">
+                <p>MyImpact gebruikt factoren die zijn berekend met <a href="https://github.com/mlco2/ecologits" target="_blank" rel="noopener">EcoLogits 0.12.0</a> (<a href="https://doi.org/10.21105/joss.07471" target="_blank" rel="noopener">Rincé &amp; Banse, 2025</a>), een opensourcebibliotheek van GenAI Impact. Ze omvatten de elektriciteit die de servers verbruiken om het antwoord te genereren en een deel van de productie van die servers. De drie gebruiksvormen volgen de scenario’s van de <a href="https://calculator.ecologits.ai/" target="_blank" rel="noopener">EcoLogits-calculator</a>.</p>
+                <div role="region" aria-label="Over generatieve AI" tabindex="0" style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Model</th><th scope="col" style="padding:.5rem;text-align:right;">Gesprek (400 tokens)</th><th scope="col" style="padding:.5rem;text-align:right;">Rapport (5.000 tokens)</th><th scope="col" style="padding:.5rem;text-align:right;">Code (100.000 tokens)</th></tr></thead>
+                  <tbody>
+                    <tr><td style="padding:.5rem;">GPT 6.2 Sol (OpenAI)</td><td style="padding:.5rem;text-align:right;">0,242 tot 0,367</td><td style="padding:.5rem;text-align:right;">2,81 tot 4,37</td><td style="padding:.5rem;text-align:right;">55,9 tot 87</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">GPT 5.5 (OpenAI)</td><td style="padding:.5rem;text-align:right;">0,693 tot 1,4</td><td style="padding:.5rem;text-align:right;">8,31 tot 17,1</td><td style="padding:.5rem;text-align:right;">166 tot 342</td></tr>
+                    <tr><td style="padding:.5rem;">Claude Opus 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">0,505 tot 0,942</td><td style="padding:.5rem;text-align:right;">5,95 tot 11,4</td><td style="padding:.5rem;text-align:right;">118 tot 228</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Claude Sonnet 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">0,189 tot 0,292</td><td style="padding:.5rem;text-align:right;">2,26 tot 3,53</td><td style="padding:.5rem;text-align:right;">45 tot 70,5</td></tr>
+                    <tr><td style="padding:.5rem;">Gemini 4 Carbon (Google)</td><td style="padding:.5rem;text-align:right;">1,47 tot 3,19</td><td style="padding:.5rem;text-align:right;">17,1 tot 38,5</td><td style="padding:.5rem;text-align:right;">340 tot 768</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Gemini 3.8 Flash (Google)</td><td style="padding:.5rem;text-align:right;">0,561 tot 0,943</td><td style="padding:.5rem;text-align:right;">6,58 tot 11,4</td><td style="padding:.5rem;text-align:right;">131 tot 226</td></tr>
+                    <tr><td style="padding:.5rem;">Mistral Large 4 (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0,091</td><td style="padding:.5rem;text-align:right;">1,06</td><td style="padding:.5rem;text-align:right;">21,1</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Mistral Medium (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0,0457</td><td style="padding:.5rem;text-align:right;">0,571</td><td style="padding:.5rem;text-align:right;">11,4</td></tr>
+                  </tbody>
+                </table>
+                </div>
+                <p>Waarden in g CO₂ eq. per gebruik, geraadpleegd op 28 december 2026. Het jaarresultaat vermenigvuldigt ze met 230 werkdagen; het totaal gebruikt het midden van de marge.</p>
+                <p>Beperkingen: de training van modellen, het netwerk en uw eigen apparaat zijn niet inbegrepen. OpenAI, Anthropic en Google publiceren de grootte van deze modellen niet; EcoLogits schat die. Gebruik deze cijfers niet om merken te rangschikken.</p>
+              </div>
+            </header>
+          </section>
+
+          <section class="section">
+            <header class="section__header">
               <h2 class="section__title">Over cloud-opslag</h2>
               <div class="section__intro">
                 <p>Wij hebben ervoor gekozen de cijfers te gebruiken van de Green Cloud Computing-studie (2021), die als referentie wordt gebruikt door DINUM (209,5 g CO₂ / GB / jaar).</p>
@@ -202,12 +228,13 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Vervoersmiddel</th><th scope="col" style="padding:.5rem;text-align:right;">Gebruikte waarde (kg CO₂ eq. / km)</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Auto (gemiddeld)</td><td style="padding:.5rem;text-align:right;">0,193 kg CO₂ eq. / km</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Trein</td><td style="padding:.5rem;text-align:right;">0,00173 kg CO₂ eq. / km</td></tr>
-                    <tr><td style="padding:.5rem;">Vliegtuig (kort/middellang)</td><td style="padding:.5rem;text-align:right;">0,186 kg CO₂ eq. / km</td></tr>
+                    <tr><td style="padding:.5rem;">Auto (gemiddeld)</td><td style="padding:.5rem;text-align:right;">0,255652 kg CO₂ eq. / km</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Trein (TGV)</td><td style="padding:.5rem;text-align:right;">0,00293 kg CO₂ eq. / km</td></tr>
+                    <tr><td style="padding:.5rem;">Vliegtuig (kort/middellang)</td><td style="padding:.5rem;text-align:right;">0,184661 kg CO₂ eq. / km</td></tr>
                     <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Fiets / Lopen</td><td style="padding:.5rem;text-align:right;">0 kg CO₂ eq. / km</td></tr>
                   </tbody>
                 </table>
+                <p>Waarden op 28 december 2026. De rekenmachine werkt ze bij elk bezoek bij via de Impact CO₂-API; voor de trein geldt de factor van de TGV.</p>
               </div>
             </header>
           </section>

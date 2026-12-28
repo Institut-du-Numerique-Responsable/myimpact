@@ -1,0 +1,145 @@
+// Exécute le vrai calculateur sur un DOM minimal et compare les totaux à des
+// valeurs calculées à la main avec les facteurs de repli (API hors ligne).
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const elements = {};
+const documentListeners = {};
+
+function element(id) {
+  const listeners = {};
+  return {
+    id, value: "", textContent: "", dataset: {}, style: { setProperty() {} },
+    appendChild() {},
+    matches: () => id === "model" || id === "lifetime",
+    addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
+    dispatchEvent(event) {
+      event.target = event.currentTarget = this;
+      (listeners[event.type] || []).concat(documentListeners[event.type] || []).forEach((listener) => listener(event));
+    }
+  };
+}
+
+const byId = (id) => (elements[id] = elements[id] || element(id));
+const set = (id, value) => {
+  byId(id).value = value;
+  byId(id).dispatchEvent({ type: "change" });
+};
+const read = (id) => Number(byId(id).textContent);
+const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, `${id} : ${read(id)} au lieu de ${expected}`);
+
+const model = byId("model");
+const lifetime = byId("lifetime");
+const group = {
+  getAttribute: () => "1",
+  querySelector: (selector) => (selector.includes("model") ? model : lifetime)
+};
+model.closest = lifetime.closest = () => group;
+model.value = "placeholder";
+lifetime.value = "3";
+byId("select_country").value = "fr";
+
+const context = {
+  document: {
+    documentElement: { lang: "en" }, readyState: "loading",
+    getElementById: byId, createElement: element,
+    querySelector: byId,
+    querySelectorAll: (selector) => {
+      if (selector.includes('"model"')) return [model];
+      if (selector.includes("device_impact_annuel_")) return [byId("device_impact_annuel_1")];
+      return [];
+    },
+    addEventListener(type, listener) { (documentListeners[type] = documentListeners[type] || []).push(listener); }
+  },
+  Event: function (type) { this.type = type; },
+  Option: function () {},
+  AbortController, setTimeout, clearTimeout,
+  fetch: () => Promise.reject(new Error("offline"))
+};
+context.window = context;
+vm.createContext(context);
+// Même ordre que dans les pages.
+["impactco2-equivalents.js", "devices-en.js", "ai-models.js", "calculator.js", "equipment-additions.js", "location-additions.js"]
+  .forEach((file) => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context));
+
+function choose(type, prefix) {
+  const device = context.deviceTypes[type].devices.find((candidate) => candidate.name.startsWith(prefix));
+  model.options = [{ parentElement: { dataset: { type } } }];
+  model.selectedIndex = 0;
+  set("model", device.name);
+  return device;
+}
+
+(async () => {
+  documentListeners.DOMContentLoaded.forEach((listener) => listener());
+  await context.impactCO2Ready;
+  await null;
+  assert.equal(read("total_impact"), 0);
+
+  // Dell Latitude 7450 : 85,58 kg + 13,5 kWh/an × 0,052 × 3 ans, sur 3 ans.
+  choose(1, "Dell Latitude 7450");
+  near("device_total_1", 85.58 + 13.5 * 0.052 * 3);
+  near("device_impact_annuel_1", (85.58 + 13.5 * 0.052 * 3) / 3);
+  // Le changement de pays recalcule l'équipement.
+  set("select_country", "de");
+  near("device_use_1", 13.5 * 0.42 * 3);
+  set("select_country", "fr");
+  set("model", "placeholder");
+  near("total_impact", 0);
+
+  // 10 e-mails sans et 2 avec pièce jointe par jour, 5 jours, 46 semaines.
+  set("num_emails_without_attachments", "10");
+  near("impact_emails_without_attachments_annuel", 9.2);
+  set("num_emails_with_attachments", "2");
+  near("impact_emails_with_attachments_annuel", 16.1);
+  byId("visio_hours").value = "5";
+  byId("visio_camera").value = "on";
+  set("visio_tool", "zoom");
+  near("impact_visio_annuel", 5 * 60 * 0.22 / 1000 * 2.6 * 46);
+  set("surf_hours", "10");
+  near("impact_surf_annuel", 4.6);
+  set("storage_google", "100");
+  near("storage_google_annuel", 20.95);
+  near("total_impact_numerique", 9.2 + 16.1 + 7.89 + 4.6 + 20.95);
+
+  // IA : 20 conversations et 1 rapport par jour, 230 jours, milieu de la fourchette.
+  const model55 = context.aiModels.find((candidate) => candidate.key === "gpt-5.5");
+  assert.deepEqual([...model55.chat, ...model55.report], [0.6929, 1.399, 8.31, 17.14]);
+  byId("ai_chat").value = "20";
+  byId("ai_report").value = "1";
+  set("ai_model", "gpt-5.5");
+  near("impact_ai_min", (20 * 0.6929 + 8.31) * 230 / 1000);
+  near("impact_ai_max", (20 * 1.399 + 17.14) * 230 / 1000);
+  near("impact_ai_annuel", 7.74);
+  near("total_impact_numerique", 58.74 + 7.74);
+  set("ai_code", "-1");
+  near("impact_ai_annuel", 7.74);
+  set("ai_model", "placeholder");
+  near("impact_ai_annuel", 0);
+
+  set("deplacement_car", "1000");
+  near("impact_car_annuel", 255.65);
+  set("deplacement_train", "1000");
+  near("impact_train_annuel", 2.93);
+  set("deplacement_plane", "1000");
+  near("impact_plane_annuel", 184.66);
+  near("total_impact", 58.74 + 255.65 + 2.93 + 184.66);
+
+  // Une saisie négative ne réduit pas le total.
+  set("deplacement_car", "-1000");
+  near("impact_car_annuel", 0);
+
+  // Les modèles à valeur générique suivent la catégorie ADEME.
+  const generic = context.impactCO2EquipmentDevices;
+  generic.smartphone.production = 60;
+  generic.smartphone.usage = 9;
+  const oppo = context.deviceTypes[2].devices.find((device) => device.name.startsWith("OPPO"));
+  assert.deepEqual([oppo.production, oppo.usage], [60, 9]);
+  console.log("OK : calcul des équipements, usages et déplacements contrôlé");
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -6,7 +6,7 @@ Le site n'embarque que trois dépendances, sans bibliothèque JavaScript génér
 
 | Composant | Version | Rôle | Licence |
 |---|---|---|---|
-| tarteaucitron.js | 1.34.0 | Bandeau et panneau de consentement | MIT |
+| tarteaucitron.js | 1.40.0 | Bandeau et panneau de consentement | MIT |
 | Font Awesome Free | 7.3.1 | Icônes SVG intégrées aux pages | CC BY 4.0 |
 | Montserrat | — | Police variable auto-hébergée | SIL OFL 1.1 |
 
@@ -18,9 +18,9 @@ temps que la bibliothèque.
 ```bash
 curl -sL https://registry.npmjs.org/tarteaucitronjs/-/tarteaucitronjs-<version>.tgz -o /tmp/tac.tgz
 tar xzf /tmp/tac.tgz -C /tmp
-cp /tmp/package/{tarteaucitron.js,tarteaucitron.services.js,advertising.js,package.json,LICENSE,README.md} tarteaucitron/
-cp -r /tmp/package/css/. tarteaucitron/css/
-cp -r /tmp/package/lang/. tarteaucitron/lang/
+cp /tmp/package/{tarteaucitron.js,package.json,LICENSE,README.md} tarteaucitron/
+cp /tmp/package/css/tarteaucitron.css tarteaucitron/css/
+cp /tmp/package/lang/tarteaucitron.{en,fr,nl,de,es,it}.min.js tarteaucitron/lang/
 ```
 
 Après mise à jour, vérifier **dans le navigateur** — un CMP qui ne s'affiche
@@ -45,17 +45,36 @@ ne fonctionnera pas. Le tester sous la CSP avant de l'ajouter.
 
 ## Facteurs d'impact
 
-Les facteurs d'équipement et les mix électriques sont figés dans les
-`scripts*.js` de chaque langue. Ils doivent être modifiés **dans les six
-fichiers** — c'est le point le plus facile à rater.
+Les équipements d'origine sont dans le `devices.js` de chaque langue
+(`devices-en.js` à la racine) : modifier un facteur **dans les six fichiers**,
+c'est le point le plus facile à rater. Les équipements récents sont dans
+`equipment-additions.js`, les mix électriques dans `calculator.js` et
+`location-additions.js`, communs aux six langues.
 
 Les équivalences carbone, elles, viennent de l'API Impact CO₂ de l'ADEME et se
 mettent à jour d'elles-mêmes ; les valeurs de repli intégrées au projet ne
 servent qu'en cas d'indisponibilité.
 
+### IA générative
+
+`tools/build-ai-models.py` calcule `ai-models.js` avec la bibliothèque Python
+EcoLogits, qui n'est pas déployée :
+
+```bash
+uv run --with ecologits==0.12.0 tools/build-ai-models.py
+```
+
+À chaque version d'EcoLogits : changer le numéro dans le script, ce document,
+`README.md` et `THIRD_PARTY_NOTICES.md`, relire la liste `MODELS`, relancer le
+script, puis reporter les valeurs, la version et la date dans le tableau des six
+pages « Sources & détails ». Changer enfin le `?v=` de `ai-models.js` dans les
+six pages d'accueil. Le test vérifie la présence des modèles dans ces tableaux,
+pas leurs valeurs.
+
 À chaque révision des facteurs :
 
-1. mettre à jour les six `scripts*.js` ;
+1. mettre à jour les fichiers ci-dessus et les valeurs de repli de
+   `impactco2-equivalents.js` ;
 2. mettre à jour les pages « Sources & détails » (la date de dernier relevé y
    est écrite) ;
 3. incrémenter le numéro de version affiché sur les pages d'accueil ;
@@ -92,8 +111,9 @@ ADEME, propriété intellectuelle et renvoi aux licences tierces.
 ## Contrôles
 
 Le répertoire `tests/` contient des contrôles statiques (`check-static.rb`,
-`check-impactco2.js`). Ils ne sont pas exécutés par une intégration continue :
-les lancer à la main avant une publication importante.
+`check-impactco2.js`) et un test du calcul (`check-calculator.js`).
+`ruby tests/check-static.rb` lance les trois ; GitHub Actions le fait à chaque
+pull request.
 
 ## Calendrier suggéré
 
@@ -101,5 +121,5 @@ les lancer à la main avant une publication importante.
 |---|---|
 | À chaque publication | Vérifier les pages en production, la console, les équivalents carbone |
 | Trimestriel | Versions des bibliothèques, parcours de consentement |
-| Semestriel | Facteurs d'impact, dates des pages « Sources & détails » |
+| Semestriel | Facteurs d'impact, modèles d'IA (EcoLogits), dates des pages « Sources & détails » |
 | Annuel | Mentions légales (identifiants, DPO, hébergeur), licences tierces |

@@ -22,6 +22,14 @@ tarteaucitron.js is copyright AmauriC and is distributed under the MIT License. 
 
 Selected manufacturer Product Carbon Footprint records are adapted from the [Boavizta environmental-footprint-data database](https://github.com/Boavizta/environmental-footprint-data), made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual database contents are licensed under the Database Contents License. MyImpact identifies the adapted entries and documents the calculations applied to them in the README.
 
+## EcoLogits
+
+The values in `ai-models.js` are computed with [EcoLogits 0.12.0](https://github.com/mlco2/ecologits), a library by GenAI Impact distributed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). See [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt). MyImpact distributes `ai-models.js` under the same licence, because its values derive from the EcoLogits model data.
+
+The EcoLogits methodology and the [EcoLogits calculator](https://github.com/mlco2/ecologits-calculator) are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). MyImpact cites them and reuses the token counts of three calculator scenarios (400, 5,000 and 100,000). This repository contains neither their text nor their code.
+
+Reference: Rincé, S. and Banse, A. (2025). *EcoLogits: Evaluating the Environmental Impacts of Generative AI*. Journal of Open Source Software, 10(111), 7471. <https://doi.org/10.21105/joss.07471>
+
 ## Trademarks
 
 INR, ISIT and product or company names cited by the calculator are trademarks or trade names of their respective owners. Their descriptive use identifies organisations, equipment families, software or documented sources and does not imply sponsorship or endorsement.

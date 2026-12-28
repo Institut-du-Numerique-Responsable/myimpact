@@ -1,6 +1,6 @@
 # MyImpact — Digital Environmental Footprint Calculator
 
-MyImpact is a free, open-source, browser-based calculator that helps individuals estimate the annual climate impact of their professional digital equipment, online activities, cloud storage, email and business travel.
+MyImpact is a free, open-source, browser-based calculator that helps individuals estimate the annual climate impact of their professional digital equipment, online activities, generative AI use, cloud storage, email and business travel.
 
 The calculator reports results in kilograms of carbon-dioxide equivalent (`kgCO₂e`). All calculations run locally in the browser: answers entered in the calculator are not sent to a backend.
 
@@ -33,14 +33,15 @@ The webcam hardware footprint is deliberately separated from video-conferencing 
 
 ## What MyImpact calculates
 
-The calculator covers six areas:
+The calculator covers seven areas:
 
 1. **Equipment** — manufacturing and electricity use of computers, phones, tablets, displays, printers, network equipment, external storage and webcam hardware.
 2. **Online activity** — video conferencing and web browsing.
-3. **Cloud storage** — annual footprint estimated per stored gigabyte.
-4. **Email** — messages sent with and without attachments.
-5. **Business travel** — plane, train and car travel.
-6. **Results** — annual totals, comparisons and illustrative equivalents.
+3. **Generative AI** — text conversations, reports and coding tasks, for eight models.
+4. **Cloud storage** — annual footprint estimated per stored gigabyte.
+5. **Email** — messages sent with and without attachments.
+6. **Business travel** — plane, train and car travel.
+7. **Results** — annual totals, comparisons and illustrative equivalents.
 
 The result is an estimate, not a product-level life-cycle assessment. Hardware declarations, electricity mixes, lifetimes and usage patterns all carry uncertainty.
 
@@ -79,16 +80,16 @@ Entries explicitly dated from 2010 to 2014 have been removed from the lists. The
 
 | Model | Year | Manufacturing | Annual electricity | Data scope |
 |---|---:|---:|---:|---|
-| Apple MacBook Air 13-inch M4 | 2025 | 85.2 kgCO₂e | 28.962 kWh | Apple production; generic ADEME use |
-| Apple MacBook Air M2 256GB | 2022 | 101.43 kgCO₂e | 28.962 kWh | Boavizta/Apple production; generic ADEME use |
+| Apple MacBook Air 13-inch M4 | 2025 | 85.2 kgCO₂e | 27.016 kWh | Apple production; generic ADEME use |
+| Apple MacBook Air M2 256GB | 2022 | 101.43 kgCO₂e | 27.016 kWh | Boavizta/Apple production; generic ADEME use |
 | Dell Latitude 7450 | 2024 | 85.58 kgCO₂e | 13.5 kWh | Dell model data |
 | Dell XPS 9320 | 2022 | 334.78 kgCO₂e | 16 kWh | Boavizta/Dell model data |
 | HP EliteBook 8 G2i 14-inch | 2026 | 159.31 kgCO₂e | 13 kWh | HP European model data |
 | HP Spectre x360 16-inch | 2022 | 182.16 kgCO₂e | 26.41 kWh | Boavizta/HP model data |
-| Lenovo ThinkPad X1 Carbon Gen 8 | 2020 | 182.3 kgCO₂e | 18.4 kWh | Generic ADEME production; Lenovo/ENERGY STAR use |
-| Apple iPhone 16 128GB | 2024 | 44.8 kgCO₂e | 4.917 kWh | Apple production; generic ADEME use |
-| Samsung Galaxy S25 | 2025 | 40.216 kgCO₂e | 4.917 kWh | Samsung European production; generic ADEME use |
-| OPPO Find X5 Pro | 2022 | 79.27 kgCO₂e | 4.917 kWh | Generic ADEME smartphone values; model name only |
+| Lenovo ThinkPad X1 Carbon Gen 8 | 2020 | 151.2 kgCO₂e | 18.4 kWh | Generic ADEME production; Lenovo/ENERGY STAR use |
+| Apple iPhone 16 128GB | 2024 | 44.8 kgCO₂e | 8.077 kWh | Apple production; generic ADEME use |
+| Samsung Galaxy S25 | 2025 | 40.216 kgCO₂e | 8.077 kWh | Samsung European production; generic ADEME use |
+| OPPO Find X5 Pro | 2022 | 55.4 kgCO₂e | 8.077 kWh | Generic ADEME smartphone values; model name only |
 
 Apple and Samsung manufacturing figures are calculated from the total product footprint multiplied by the manufacturing share disclosed in their reports. HP follows the same calculation using its European total and manufacturing share. Dell reports manufacturing and annual TEC directly. The three 2022 entries sourced through Boavizta use the same formula (`gwp_total × gwp_manufacturing_ratio`); their values are 147 × 0.69, 380 × 0.881 and 264 × 0.69 respectively. The Dell and HP rows provide annual TEC, while Apple does not, so the Apple use value remains generic. Lenovo publishes a product footprint and ENERGY STAR use value but does not isolate manufacturing, while OPPO states that it conducts product LCAs without publishing a per-model result for the Find X5 Pro; MyImpact therefore labels their substituted ADEME values as generic.
 
@@ -115,11 +116,17 @@ Version 1.3 adds six locations using Ember’s 2025 lifecycle carbon intensity o
 | Email with attachment | 35 gCO₂e/message |
 | Cloud storage | 209.5 gCO₂e/GB/year |
 | Web browsing | 10 gCO₂e/hour |
-| Thermal car | 0.227607 kgCO₂e/km |
-| Train | 0.00173 kgCO₂e/km |
+| Thermal car | 0.255652 kgCO₂e/km |
+| Train (TGV) | 0.00293 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 
 Video-conferencing factors vary by platform. Enabling the camera increases the usage estimate by a factor of 2.6; this concerns service usage and does not represent webcam manufacturing.
+
+## Generative AI
+
+[`ai-models.js`](ai-models.js) holds the climate impact, in gCO₂e, of three uses defined by the [EcoLogits calculator](https://calculator.ecologits.ai/): a short conversation (400 generated tokens), a five-page report (5,000) and a coding task (100,000). [`tools/build-ai-models.py`](tools/build-ai-models.py) computes these values with the EcoLogits 0.12.0 library. The browser multiplies them by the daily number of uses and 230 working days, without contacting EcoLogits.
+
+EcoLogits counts server electricity and a share of server manufacturing, using the electricity mix of the provider's location. It excludes model training, network transfer and the user's device. It estimates the size of proprietary models and returns a range: MyImpact displays the range and adds its midpoint to the total. Image and video generation are not covered.
 
 ## Impact CO₂ API and carbon equivalents
 
@@ -127,16 +134,17 @@ MyImpact retrieves the current comparison and travel factors from the public [Im
 
 - `/api/v1/thematiques/ecv/alimentation` for a meal with beef;
 - `/api/v1/thematiques/ecv/numerique` for laptops and smartphones;
-- `/api/v1/thematiques/ecv/transport` for thermal cars and medium- and long-haul flights.
+- `/api/v1/thematiques/ecv/transport` for thermal cars, high-speed trains (TGV) and medium- and long-haul flights.
 
 The total in `kgCO₂e` is divided by the corresponding API factor to produce each illustrative equivalent. The Paris–New York return-trip comparison uses the long-haul flight factor; the generic flight-distance comparison and business-travel calculation use the medium-haul factor.
 
-MyImpact is a static website and does not expose an API key. Anonymous API requests are supported at the time of this release but may be restricted by Impact CO₂ in the future. [`impactco2-equivalents.js`](impactco2-equivalents.js) therefore embeds the following fallback values, copied from the API on 18 December 2026, so the calculator remains available if the API cannot be reached:
+MyImpact is a static website and does not expose an API key. Anonymous API requests are supported at the time of this release but may be restricted by Impact CO₂ in the future. [`impactco2-equivalents.js`](impactco2-equivalents.js) therefore embeds the following fallback values, copied from the API on 28 December 2026, so the calculator remains available if the API cannot be reached:
 
 | Equivalent or activity | Fallback factor |
 |---|---:|
 | Meal with beef | 4.97 kgCO₂e/meal |
-| Thermal car | 0.2276072351 kgCO₂e/km |
+| Thermal car | 0.2556524832 kgCO₂e/km |
+| Train (TGV) | 0.00293 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 | Long-haul flight | 0.177894 kgCO₂e/km |
 | Laptop | 160.431222425 kgCO₂e/device |
@@ -165,6 +173,7 @@ Users can inspect the [Impact CO₂ carbon comparator](https://impactco2.fr/outi
 - [Samsung Galaxy S25 Product Environmental Report (2025)](https://www.samsung.com/global/sustainability/landing_hub-file/AZUXQCVKIiwALYMV/Galaxy_S25_Environmental_Report_EN_2503.pdf)
 - [OPPO 2025 Sustainability Report announcement](https://www.oppo.com/en/newsroom/press/oppo-2025-sustainability-report/)
 - [Green Cloud Computing — Umweltbundesamt](https://www.umweltbundesamt.de/publikationen/green-cloud-computing)
+- [EcoLogits](https://ecologits.ai/) and its [source code](https://github.com/mlco2/ecologits)
 - [Greenspector video-conferencing study](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/)
 - [ENERGY STAR](https://www.energystar.gov/)
 - [Nos Gestes Climat — Internet](https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet)
@@ -191,7 +200,7 @@ Version 1.3 restores browser zoom, visible keyboard focus and accessible disclos
 
 - static HTML5, CSS and JavaScript;
 - plain JavaScript without framework or library: `calculator.js` holds the logic shared by the six languages;
-- tarteaucitron.js 1.34.0 for consent management;
+- tarteaucitron.js 1.40.0 for consent management;
 - self-hosted Matomo analytics;
 - the public Impact CO₂ API, with local fallback factors;
 - self-hosted Montserrat variable font;
@@ -210,10 +219,10 @@ Then open [http://localhost:8080](http://localhost:8080).
 Ruby and Node.js are required for the static checks:
 
 ```bash
-ruby tests/check-static.rb
+ruby tests/check-static.rb   # also runs the two Node.js tests
 ```
 
-The checks cover local links, the accessible viewport, consent configuration, direct Matomo loading, input validation, dynamic identifiers and JavaScript syntax for all six calculators.
+The checks cover local links, the accessible viewport, consent configuration, direct Matomo loading, input validation, dynamic identifiers, JavaScript syntax for all six calculators, and the computed totals. GitHub Actions runs them on every pull request.
 
 ## Project structure
 
@@ -227,7 +236,7 @@ myimpact/
 ├── stylesheet-inr.css
 ├── impactco2-equivalents.js
 ├── fr/ nl/ de/ es/ it/
-├── tests/check-static.rb
+├── tests/
 ├── tools/build-seo.py
 ├── docs/
 ├── tarteaucitron/
@@ -285,6 +294,7 @@ We warmly thank everyone who has helped create, maintain and improve MyImpact:
 - **Guillaume Gallon and INR France** for the 2026 maintenance, translations, privacy, accessibility, validation and equipment updates;
 - the **INR France, ISIT Belgium and ISIT Switzerland** communities for maintaining and reviewing the project;
 - **EcoInfo/CNRS and the EcoDiag contributors** for their open methodology and work on IT equipment inventories;
+- the **EcoLogits contributors and GenAI Impact** for their open library and methodology on generative AI;
 - the **Boavizta contributors** for their open data, documented archetypes and environmental-impact methodology;
 - the **Impact CO₂ team and ADEME** for maintaining a free API, an open comparator and regularly updated carbon-equivalent data;
 - **Umweltbundesamt**, **Greenspector**, **ENERGY STAR** and the manufacturers publishing reviewed product environmental reports for making the underlying studies available.
@@ -295,4 +305,4 @@ Contributions must follow [`CONTRIBUTING.md`](CONTRIBUTING.md), including the De
 
 ## License and third-party material
 
-MyImpact source code is released under the [EUPL-1.2](LICENSES/EUPL-1.2.txt) and its content (texts, translations, documentation, screenshots) under [CC BY 4.0](LICENSES/CC-BY-4.0.txt): organisations may use, adapt and redistribute the calculator, including commercially, provided they credit "MyImpact, Institut du Numérique Responsable (INR)". INR and ISIT names, logos and trademarks are not covered (see [LICENSE](LICENSE)). Versions published before 2 September 2026 remain reusable under CC0 1.0 Universal. Third-party libraries, fonts, icons, logos, trademarks and source data are excluded from this licence and remain subject to their respective terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).
+MyImpact source code is released under the [EUPL-1.2](LICENSES/EUPL-1.2.txt) and its content (texts, translations, documentation, screenshots) under [CC BY 4.0](LICENSES/CC-BY-4.0.txt): organisations may use, adapt and redistribute the calculator, including commercially, provided they credit "MyImpact, Institut du Numérique Responsable (INR)". INR and ISIT names, logos and trademarks are not covered (see [LICENSE](LICENSE)). Versions published before 2 September 2026 remain reusable under CC0 1.0 Universal. `ai-models.js`, computed with EcoLogits, is under [MPL-2.0](LICENSES/MPL-2.0.txt). [`CONTRIBUTING.md`](CONTRIBUTING.md#integrating-third-party-open-projects) explains how to integrate other open projects. Third-party libraries, fonts, icons, logos, trademarks and source data are excluded from this licence and remain subject to their respective terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).

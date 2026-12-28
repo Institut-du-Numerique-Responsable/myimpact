@@ -77,7 +77,6 @@
       "browserRequirements": "Requires JavaScript",
       "isAccessibleForFree": true,
       "inLanguage": "nl",
-      "dateModified": "2026-12-18",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -132,6 +131,18 @@
             "url": "https://www.ademe.fr/"
           },
           "license": "https://impactco2.fr/mentions-legales"
+        },
+        {
+          "@type": "Dataset",
+          "name": "EcoLogits",
+          "description": "Bibliothèque ouverte de GenAI Impact qui estime l'impact environnemental des requêtes d'IA générative, utilisée par MyImpact pour les usages d'IA.",
+          "url": "https://ecologits.ai/",
+          "creator": {
+            "@type": "Organization",
+            "name": "GenAI Impact",
+            "url": "https://genai-impact.org/"
+          },
+          "license": "https://www.mozilla.org/MPL/2.0/"
         }
       ]
     },
@@ -177,10 +188,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
-    <script src="../impactco2-equivalents.js?v=20261218d" defer></script>
+    <script src="../impactco2-equivalents.js?v=20261228a" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
-    <script src="../calculator.js?v=20261218c" defer></script>
-    <script src="../equipment-additions.js?v=20261218d" defer></script>
+    <script src="../ai-models.js?v=20261228a" defer></script>
+    <script src="../calculator.js?v=20261228a" defer></script>
+    <script src="../equipment-additions.js?v=20261228a" defer></script>
     <script src="../location-additions.js?v=20261218c" defer></script>
      
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -189,8 +201,8 @@
     <link rel="apple-touch-icon-precomposed" href="../img/apple-touch-icon.png" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="../tarteaucitron/tarteaucitron.js?v=20261218b" defer></script>
-    <script src="../tarteaucitron/lang/tarteaucitron.nl.min.js?v=20261218b" defer></script>
+    <script src="../tarteaucitron/tarteaucitron.js?v=20261228a" defer></script>
+    <script src="../tarteaucitron/lang/tarteaucitron.nl.min.js?v=20261228a" defer></script>
     <script src="../cookie-consent.js?v=20261218c" defer></script>
   </head>
   <body>
@@ -227,6 +239,7 @@
             <ul class="direct-access__list">
               <li><a class="direct-access__link" href="#device">Apparatuur</a></li>
               <li><a class="direct-access__link" href="#online">Online gebruik </a></li>
+              <li><a class="direct-access__link" href="#ai">Generatieve AI</a></li>
               <li><a class="direct-access__link" href="#cloud">Cloud opslag</a></li>
               <li><a class="direct-access__link" href="#emails">Email verzending</a></li>
               <li><a class="direct-access__link" href="#business-trips">Woon-werkverkeer/Zakenreizen</a></li>
@@ -318,7 +331,7 @@
             <header class="section__header">
               <h2 class="section__title">Online gebruik</h2>
               <div class="section__intro">
-                <p>Vandaag de dag neemt videogebruik meer dan 60% van de wereldwijde bandbreedte in beslag<br />(<a href="#" target="_blank" title="Bron: The Shift Project - New tab">Bron: The Shift Project</a>).</p>
+                <p>Vandaag de dag neemt videogebruik meer dan 60% van de wereldwijde bandbreedte in beslag<br />(<a href="https://theshiftproject.org/lean-ict/" target="_blank" title="Bron: The Shift Project - Nieuw tabblad">Bron: The Shift Project</a>).</p>
               </div>
             </header>
             <div class="section__main">
@@ -365,6 +378,34 @@
                   <h3>Jaarlijks <span class="block-unit">(kg CO₂e)</span></h3>
                   <div id="impact_visio_annuel">0</div>
                   <div id="impact_surf_annuel">0</div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="ai" class="section">
+            <header class="section__header">
+              <h2 class="section__title">Generatieve AI</h2>
+              <div class="section__intro">
+                <p>Een lang antwoord weegt zwaarder dan een kort antwoord, en een groot model zwaarder dan een klein model. Kies de assistent die u het meest gebruikt en vul uw gemiddelde gebruik per werkdag in.</p>
+                <p>De schattingen komen van <a href="https://ecologits.ai/" target="_blank" title="EcoLogits - Nieuw tabblad">EcoLogits</a> en gebruiken de elektriciteitsmix van de datacenters van de aanbieder, ongeacht uw locatie. De training van modellen en het netwerk zijn niet inbegrepen. Voor propriëtaire modellen schat EcoLogits de grootte, vandaar de marge.</p>
+              </div>
+            </header>
+            <div class="section__main">
+              <div class="input_part">
+                <label class="question" for="ai_model">Meest gebruikte AI-assistent</label>
+                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Kies er een...</option></select></div>
+                <label class="question" for="ai_chat">Korte gesprekken per dag (ongeveer 400 gegenereerde tokens)</label>
+                <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
+                <label class="question" for="ai_report">Rapporten van 5 pagina’s per dag (ongeveer 5.000 tokens)</label>
+                <div class="answer"><input type="number" id="ai_report" name="ai_report" min="0"></div>
+                <label class="question" for="ai_code">Programmeertaken per dag (ongeveer 100.000 tokens)</label>
+                <div class="answer"><input type="number" id="ai_code" name="ai_code" min="0"></div>
+              </div>
+              <div class="boxes">
+                <div class="box">
+                  <h3>Jaarlijks <span class="block-unit">(kg CO₂e)</span></h3>
+                  <div id="impact_ai_annuel">0</div>
+                  <p style="padding-top:1rem;font-size:1.4rem;">Marge: <span id="impact_ai_min">0</span> tot <span id="impact_ai_max">0</span></p>
                 </div>
               </div>
             </div>

@@ -10,6 +10,7 @@ drift in the first place. Run this script after adding or renaming a page.
 
 import json
 import re
+import subprocess
 from html import unescape
 from datetime import date
 from pathlib import Path
@@ -74,6 +75,14 @@ def local_path(url_path: str) -> Path:
     return ROOT / relative
 
 
+def last_modified(file: Path) -> str:
+    """Date of the last commit of a page, today when it has uncommitted changes."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args, "--", str(file)], cwd=ROOT, check=True,
+                              capture_output=True, text=True).stdout.strip()
+    return TODAY if git("status", "--porcelain") else git("log", "-1", "--format=%cs")
+
+
 def hreflang_block(group: dict, indent: str = "    ") -> str:
     if len(group) < 2:
         return ""
@@ -108,7 +117,7 @@ def organizations() -> list:
     ]
 
 
-# FAQ localized per language for AEO (featured snippets, voice search, AI engines).
+# FAQ displayed on the English and French content pages (see faq_visible).
 FAQ_DATA = {
     "en": [
         {"q": "What is a digital carbon footprint?",
@@ -137,62 +146,6 @@ FAQ_DATA = {
          "a": "Non. MyImpact fournit un ordre de grandeur pour sensibiliser. Ce n'est ni un bilan GES réglementaire ni une analyse de cycle de vie complète (ACV) de produit."},
         {"q": "Puis-je utiliser MyImpact hors ligne ?",
          "a": "Oui. Le code source est ouvert sur GitHub. Clonez le dépôt et lancez un serveur local (par exemple : python3 -m http.server 8080) pour utiliser la calculatrice sans connexion internet."},
-    ],
-    "nl": [
-        {"q": "Wat is een digitale koolstofvoetafdruk?",
-         "a": "Een digitale koolstofvoetafdruk is de uitstoot van broeikasgassen door je gebruik van digitale technologie: productie en stroomverbruik van apparaten, datacenters, netwerken, e-mail, cloudopslag, videovergaderen en zakelijke verplaatsingen. MyImpact drukt dit uit in kilogram CO₂-equivalent per jaar."},
-        {"q": "Hoe berekent MyImpact mijn digitale voetafdruk?",
-         "a": "MyImpact telt de productie-impact van elk apparaat (afgeschreven over de levensduur) op bij het jaarlijkse elektriciteitsverbruik vermenigvuldigd met de koolstofintensiteit van het elektriciteitsmix van je land, plus e-mail, cloudopslag, videovergaderen, web browsen en zakelijke verplaatsingen. Alle berekeningen gebeuren lokaal in je browser."},
-        {"q": "Is MyImpact gratis?",
-         "a": "Ja. MyImpact is een gratis, open-source rekenmachine van het Institut du Numérique Responsable (INR), ISIT België en ISIT Zwitserland. Zonder account, zonder registratie, zonder gegevensverzameling."},
-        {"q": "Verzamelt MyImpact mijn gegevens?",
-         "a": "Nee. Alle berekeningen gebeuren volledig in je browser. Je antwoorden worden nooit naar een server gestuurd. De enige externe Anfrage gaat naar de publieke Impact CO₂ API van ADEME en bevat geen van je invoergegevens."},
-        {"q": "Is het resultaat een regelgevende koolstofbalans?",
-         "a": "Nee. MyImpact geeft een orde van grootte om te sensibiliseren. Het is geen regelgevende broeikasgasinventaris (Bilan GES) en geen volledige levenscyclusanalyse (LCA)."},
-        {"q": "Kan ik MyImpact offline gebruiken?",
-         "a": "Ja. De broncode is open op GitHub. Clone de repository en start een lokale server (bijvoorbeeld: python3 -m http.server 8080) om de rekenmachine zonder internetverbinding te gebruiken."},
-    ],
-    "de": [
-        {"q": "Was ist ein digitaler CO₂-Fußabdruck?",
-         "a": "Ein digitaler CO₂-Fußabdruck ist der Treibhausgasausstoß durch Ihre Nutzung digitaler Technologien: Herstellung und Stromverbrauch von Geräten, Rechenzentren, Netzwerke, E-Mails, Cloud-Speicher, Videokonferenzen und digitale Geschäftsreisen. MyImpact drückt dies in Kilogramm CO₂-Äquivalent pro Jahr aus."},
-        {"q": "Wie berechnet MyImpact meinen digitalen Fußabdruck?",
-         "a": "MyImpact addiert die Herstellungsauswirkungen jedes Geräts (amortisiert über die Lebensdauer) zur jährlichen Stromaufnahme multipliziert mit der CO₂-Intensität des Strommixes Ihres Landes, plus E-Mails, Cloud-Speicher, Videokonferenzen, Web-Browsing und Geschäftsreisen. Alle Berechnungen laufen lokal in Ihrem Browser."},
-        {"q": "Ist MyImpact kostenlos?",
-         "a": "Ja. MyImpact ist ein kostenloser Open-Source-Rechner des Institut du Numérique Responsable (INR), ISIT Belgien und ISIT Schweiz. Ohne Konto, ohne Anmeldung, ohne Datenerhebung."},
-        {"q": "Sammelt MyImpact meine Daten?",
-         "a": "Nein. Alle Berechnungen laufen vollständig in Ihrem Browser. Ihre Eingaben werden nie an einen Server gesendet. Die einzige externe Anfrage geht an die öffentliche Impact-CO₂-API von ADEME und enthält keine Ihrer Eingaben."},
-        {"q": "Ist das Ergebnis eine regulatorische CO₂-Bilanz?",
-         "a": "Nein. MyImpact liefert eine Größenordnung zur Sensibilisierung. Es ist weder eine regulatorische Treibhausgasbilanz (Bilan GES) noch eine vollständige Produkt-Lebenszyklusanalyse (LCA)."},
-        {"q": "Kann ich MyImpact offline nutzen?",
-         "a": "Ja. Der Quellcode ist auf GitHub offen. Klonen Sie das Repository und starten Sie einen lokalen Server (z. B.: python3 -m http.server 8080), um den Rechner ohne Internetverbindung zu nutzen."},
-    ],
-    "es": [
-        {"q": "¿Qué es la huella de carbono digital?",
-         "a": "La huella de carbono digital son las emisiones de gases de efecto invernadero generadas por tu uso de tecnologías digitales: fabricación y consumo eléctrico de dispositivos, centros de datos, redes, correos electrónicos, almacenamiento en la nube, videoconferencias y viajes de trabajo digitales. MyImpact lo expresa en kilogramos de CO₂ equivalente por año."},
-        {"q": "¿Cómo calcula MyImpact mi huella digital?",
-         "a": "MyImpact suma el impacto de fabricación de cada dispositivo (amortizado durante su vida útil) más su consumo eléctrico anual multiplicado por la intensidad de carbono del mix eléctrico de tu país, más correos, almacenamiento en la nube, videoconferencias, navegación web y viajes de trabajo. Todos los cálculos se ejecutan localmente en tu navegador."},
-        {"q": "¿MyImpact es gratis?",
-         "a": "Sí. MyImpact es una calculadora gratuita y de código abierto publicada por el Institut du Numérique Responsable (INR), ISIT Bélgica e ISIT Suiza. Sin cuenta, sin registro, sin recolección de datos."},
-        {"q": "¿MyImpact recopila mis datos?",
-         "a": "No. Todos los cálculos se ejecutan completamente en tu navegador. Tus respuestas nunca se envían a ningún servidor. La única solicitud externa va a la API pública Impact CO₂ de ADEME y no contiene ninguna de tus entradas."},
-        {"q": "¿El resultado es un balance GES reglamentario?",
-         "a": "No. MyImpact proporciona un orden de magnitud para sensibilizar. No es ni un balance GES reglamentario ni un análisis de ciclo de vida completo (ACV)."},
-        {"q": "¿Puedo usar MyImpact sin conexión?",
-         "a": "Sí. El código fuente está abierto en GitHub. Clona el repositorio y ejecuta un servidor local (por ejemplo: python3 -m http.server 8080) para usar la calculadora sin conexión a internet."},
-    ],
-    "it": [
-        {"q": "Cos'è l'impronta di carbonio digitale?",
-         "a": "L'impronta di carbonio digitale sono le emissioni di gas serra generate dal tuo uso delle tecnologie digitali: produzione e consumo elettrico dei dispositivi, data center, reti, email, archiviazione cloud, videoconferenze e viaggi di lavoro digitali. MyImpact la esprime in chilogrammi di CO₂ equivalente all'anno."},
-        {"q": "Come calcola MyImpact la mia impronta digitale?",
-         "a": "MyImpact somma l'impatto di produzione di ogni dispositivo (ammortizzato sulla sua vita utile) più il suo consumo elettrico annuale moltiplicato per l'intensità di carbonio del mix elettrico del tuo paese, più email, archiviazione cloud, videoconferenze, navigazione web e viaggi di lavoro. Tutti i calcoli avvengono localmente nel tuo browser."},
-        {"q": "MyImpact è gratuito?",
-         "a": "Sì. MyImpact è una calcolatrice gratuita e open source pubblicata dall'Institut du Numérique Responsable (INR), ISIT Belgio e ISIT Svizzera. Senza account, senza registrazione, senza raccolta dati."},
-        {"q": "MyImpact raccoglie i miei dati?",
-         "a": "No. Tutti i calcoli avvengono interamente nel tuo browser. Le tue risposte non vengono mai inviate a un server. L'unica richiesta esterna va all'API pubblica Impact CO₂ di ADEME e non contiene nessuno dei tuoi inserimenti."},
-        {"q": "Il risultato è un bilancio GES regolamentare?",
-         "a": "No. MyImpact fornisce un ordine di grandezza per sensibilizzare. Non è né un bilancio GES regolamentare né un'analisi completa del ciclo di vita (LCA)."},
-        {"q": "Posso usare MyImpact offline?",
-         "a": "Sì. Il codice sorgente è aperto su GitHub. Clona il repository e avvia un server locale (ad esempio: python3 -m http.server 8080) per usare la calcolatrice senza connessione internet."},
     ],
 }
 
@@ -275,7 +228,6 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                 "browserRequirements": "Requires JavaScript",
                 "isAccessibleForFree": True,
                 "inLanguage": lang,
-                "dateModified": TODAY,
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
                 "author": organizations(),
                 "publisher": {"@id": "https://institutnr.org/#organization"},
@@ -306,6 +258,16 @@ def jsonld_home(lang: str, url: str, title: str, description: str) -> dict:
                         "url": "https://impactco2.fr/",
                         "creator": {"@type": "Organization", "name": "ADEME", "url": "https://www.ademe.fr/"},
                         "license": "https://impactco2.fr/mentions-legales",
+                    },
+                    {
+                        "@type": "Dataset",
+                        "name": "EcoLogits",
+                        "description": "Bibliothèque ouverte de GenAI Impact qui estime l'impact "
+                                       "environnemental des requêtes d'IA générative, utilisée par "
+                                       "MyImpact pour les usages d'IA.",
+                        "url": "https://ecologits.ai/",
+                        "creator": {"@type": "Organization", "name": "GenAI Impact", "url": "https://genai-impact.org/"},
+                        "license": "https://www.mozilla.org/MPL/2.0/",
                     },
                 ],
             },
@@ -423,6 +385,8 @@ def page_to_markdown(path: Path) -> str:
 
 def build_llms_full() -> None:
     """Long-form document for answer engines: methodology, in French and English."""
+    pages = (("fr", "/fr/a-propos-numerique-responsable.html"), ("en", "/about-sustainable-it.html"))
+    modified = max(last_modified(local_path(path)) for _, path in pages)
     parts = [
         "# MyImpact — méthodologie et sources / methodology and sources",
         "",
@@ -434,13 +398,13 @@ def build_llms_full() -> None:
         "    Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques,",
         f"    {BASE}",
         "",
-        f"Généré le {TODAY}. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir {BASE}/legal-notice.html",
+        f"Mis à jour le {modified}. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir {BASE}/legal-notice.html",
         "",
         "---",
         "",
     ]
 
-    for lang, path in (("fr", "/fr/a-propos-numerique-responsable.html"), ("en", "/about-sustainable-it.html")):
+    for lang, path in pages:
         file = local_path(path)
         if not file.exists():
             continue
@@ -465,6 +429,7 @@ def main() -> None:
                 print(f"  absent : {file}")
                 continue
 
+            modified = last_modified(file)
             html = file.read_text(encoding="utf-8")
             html = update_hreflang(html, group)
 
@@ -474,7 +439,7 @@ def main() -> None:
             url = f"{BASE}{path}"
 
             payload = (jsonld_home(lang, url, title, description) if group_name == "home"
-                       else jsonld_secondary(lang, url, title, description, group.get("en", "/"),
+                       else jsonld_secondary(lang, url, title, description, GROUPS["home"][lang],
                                              about_app=group_name in APP_PAGE_GROUPS,
                                              with_faq=faq_visible(html, lang)))
             html = update_jsonld(html, payload)
@@ -483,19 +448,19 @@ def main() -> None:
             print(f"  mis à jour : {path}")
 
             if group_name not in NOINDEX_GROUPS:
-                urls.append((url, group, lang, PRIORITIES.get(group_name, "0.5")))
+                urls.append((url, group, lang, PRIORITIES.get(group_name, "0.5"), modified))
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
              '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for url, group, lang, priority in urls:
+    for url, group, lang, priority, modified in urls:
         lines.append("  <url>")
         lines.append(f"    <loc>{url}</loc>")
         if len(group) > 1:
             for alt_lang, alt_path in group.items():
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{BASE}{alt_path}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{group["en"]}"/>')
-        lines.append(f"    <lastmod>{TODAY}</lastmod>")
+        lines.append(f"    <lastmod>{modified}</lastmod>")
         lines.append("    <changefreq>monthly</changefreq>")
         lines.append(f"    <priority>{priority}</priority>")
         lines.append("  </url>")
