@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Fonti &amp; dettagli dei calcoli" />
     <meta name="twitter:description" content="Note e dettagli delle fonti e dei valori utilizzati nel motore della calcolatrice MyImpact impronta digitale." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228f" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -187,13 +187,17 @@
             <header class="section__header">
               <h2 class="section__title">Informazioni sull'archiviazione cloud</h2>
               <div class="section__intro">
+                <p>Calcoliamo l’archiviazione a partire dal <a href="https://hal.science/hal-04728710" target="_blank" title="rapporto MesoNET (GENCI, 2024) - Nuova scheda">rapporto MesoNET (GENCI, 2024)</a>, che misura tre servizi di archiviazione di centri di ricerca francesi. Usiamo il servizio mediano: per GB e per anno, 12,2 g CO₂e esclusa l’elettricità, soprattutto per la fabbricazione delle apparecchiature, e 0,122 kWh di elettricità.</p>
+                <p>Moltiplichiamo questa elettricità per l’intensità di carbonio del luogo di hosting (Electricity Maps, 2025): 31 g per kWh in Francia, 301 g in Irlanda, che rappresenta il resto d’Europa, e 414 g negli Stati Uniti. Risultato per GB e per anno: 16 g in Francia, 49 g nel resto d’Europa, 63 g negli Stati Uniti.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Indicatore</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Hosting</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato</th><th scope="col" style="padding:.5rem;text-align:right;">Intervallo</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Archiviazione cloud</td><td style="padding:.5rem;text-align:right;">209,5 g CO₂ eq. / GB / anno</td></tr>
+                    <tr><td style="padding:.5rem;">Francia</td><td style="padding:.5rem;text-align:right;">16,0 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">9,7 – 36,2</td></tr>
+                    <tr><td style="padding:.5rem;">Europa esclusa la Francia</td><td style="padding:.5rem;text-align:right;">48,9 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">26,3 – 94,5</td></tr>
+                    <tr><td style="padding:.5rem;">Stati Uniti</td><td style="padding:.5rem;text-align:right;">62,7 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">33,2 – 118,9</td></tr>
                   </tbody>
                 </table>
-                <p>Fonte: <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>.</p>
+                <p>L’intervallo va dal servizio più recente del rapporto al più vecchio: da 26 a 95 g in Europa. L’hardware pesa quindi più del paese. Questi servizi conservano dati di ricerca su dischi rigidi: un cloud per privati può discostarsi. Fino a dicembre 2026, MyImpact utilizzava 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>).</p>
               </div>
             </header>
           </section>

@@ -24,7 +24,11 @@ Selected manufacturer Product Carbon Footprint records are adapted from the [Boa
 
 ## Electricity Maps
 
-The values in `electricity-mixes.js` are the 2025 average carbon intensities published by [Electricity Maps](https://www.electricitymaps.com/). MyImpact extracted 15 countries from [CO2.js 0.19.0](https://github.com/thegreenwebfoundation/co2.js) (`yearly_2025`), which republishes them under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and converted them from grams to kilograms. MyImpact distributes `electricity-mixes.js` under the same licence. See [`LICENSES/ODbL-1.0.txt`](LICENSES/ODbL-1.0.txt).
+The values in `electricity-mixes.js` are the 2025 average carbon intensities published by [Electricity Maps](https://www.electricitymaps.com/). MyImpact extracted 15 countries, plus Ireland and the United States for cloud storage, from [CO2.js 0.19.0](https://github.com/thegreenwebfoundation/co2.js) (`yearly_2025`), which republishes them under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and converted them from grams to kilograms. MyImpact distributes `electricity-mixes.js` under the same licence. See [`LICENSES/ODbL-1.0.txt`](LICENSES/ODbL-1.0.txt).
+
+## MesoNET report
+
+The cloud storage calculation in `calculator.js` derives its factors from the « Rapport MesoNET - GT GES » by Gaël Guennebaud, Françoise Berthoud, David Benaben, Pierre-Emmanuel Guérin, Marco Leoni and Marc Odunlami (GENCI, 2024, [hal-04728710](https://hal.science/hal-04728710)), published under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). MyImpact split each published value into a share without electricity and an electricity consumption. [`docs/sources.md`](docs/sources.md) describes the calculation.
 
 ## EcoLogits
 

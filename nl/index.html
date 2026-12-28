@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228f" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261228b" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228e" defer></script>
+    <script src="../calculator.js?v=20261228f" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
      
@@ -420,18 +420,21 @@
               <h2 class="section__title">Cloud opslag</h2>
               <div class="section__intro">
                 <p>De voetafdruk die we kunnen schatten voor gegevensverwerking in de cloud is nog onderwerp van bestaande studies met uiteenlopende resultaten.</p>
-                <details class="more"><summary>Meer weten<span class="sr-only"> – Cloud opslag</span></summary><p>Wij hebben ervoor gekozen de cijfers te gebruiken van de <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing-studie (2021) - New tab">Green Cloud Computing-studie (2021)</a> gebaseerd op het werk van Umweltbundesamt (het Duitse federale milieuagentschap), die een rationele benadering van het onderwerp mogelijk maakt, gebruikt als referentie door DINUM (209,5 g CO<sub>2</sub> / GB / jaar).</p></details>
+                <details class="more"><summary>Meer weten<span class="sr-only"> – Cloud opslag</span></summary><p>Wij berekenen opslag op basis van het <a href="https://hal.science/hal-04728710" target="_blank" title="MesoNET-rapport (GENCI, 2024) - New tab">MesoNET-rapport (GENCI, 2024)</a>, dat drie opslagdiensten van Franse onderzoekscentra meet. Wij gebruiken de middelste dienst: per GB en per jaar 12,2 g CO<sub>2</sub>e zonder elektriciteit, vooral voor de productie van de apparatuur, en 0,122 kWh elektriciteit.</p><p>Wij vermenigvuldigen deze elektriciteit met de koolstofintensiteit van de hostinglocatie (Electricity Maps, 2025): 31 g per kWh in Frankrijk, 301 g in Ierland, dat voor de rest van Europa staat, en 414 g in de Verenigde Staten. Resultaat per GB en per jaar: 16 g in Frankrijk, 49 g elders in Europa, 63 g in de Verenigde Staten.</p><p>De spreiding loopt van de recentste dienst in het rapport tot de oudste: 26 tot 95 g in Europa. De apparatuur weegt dus zwaarder dan het land. Deze diensten bewaren onderzoeksgegevens op harde schijven: een cloud voor consumenten kan hiervan afwijken. Tot december 2026 gebruikte MyImpact 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing-studie (2021) - New tab">Green Cloud Computing-studie (2021)</a>).</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
                 <label class="question" for="storage_google">Mijn cloud-opslag in GB</label>
                 <div class="answer"><input type="number" name="storage_google" id="storage_google" min="0"></div>
+                <label class="question" for="storage_region">Mijn gegevens staan</label>
+                <div class="answer"><select id="storage_region" name="storage_region"><option value="fr">in Frankrijk</option><option value="ie" selected>elders in Europa</option><option value="us">in de Verenigde Staten</option></select></div>
               </div>
               <div class="boxes">
                 <div class="box">
                   <h3>Jaarlijks <span class="block-unit">(kg CO₂e)</span></h3>
                   <div id="storage_google_annuel"></div>
+                  <p style="padding-top:1rem;font-size:1.4rem;">Spreiding: <span id="storage_min">0</span> tot <span id="storage_max">0</span></p>
                 </div>
               </div>
             </div>

@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Sources &amp; calculation details" />
     <meta name="twitter:description" content="Notes and details of the sources and calculation values used in the MyImpact Sustainable IT carbon footprint calculator." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228f" />
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="img/android-chrome-192x192.png" sizes="192x192" />
@@ -256,15 +256,17 @@
             <header class="section__header">
               <h2 class="section__title">About cloud storage</h2>
               <div class="section__intro">
-                <p>The carbon footprint associated with data manipulation in the cloud is subject to studies with disparate results. We have chosen to use the figures from the Green Cloud Computing study (2021) based on the work of Umweltbundesamt (the German federal environment agency), which provides a rational approach to the subject and is used as a reference by DINUM.</p>
+                <p>We calculate storage from the <a href="https://hal.science/hal-04728710" target="_blank" title="MesoNET report (GENCI, 2024) - New tab">MesoNET report (GENCI, 2024)</a>, which measures three storage services run by French research centres. We use the median service: per GB and per year, 12.2 g CO₂e excluding electricity, mostly equipment manufacturing, and 0.122 kWh of electricity.</p>
+                <p>We multiply this electricity by the carbon intensity of the hosting location (Electricity Maps, 2025): 31 g per kWh in France, 301 g in Ireland, which stands for the rest of Europe, and 414 g in the United States. Result per GB and per year: 16 g in France, 49 g elsewhere in Europe, 63 g in the United States.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Indicator</th><th scope="col" style="padding:.5rem;text-align:right;">Value used</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Hosting</th><th scope="col" style="padding:.5rem;text-align:right;">Value used</th><th scope="col" style="padding:.5rem;text-align:right;">Range</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Cloud storage</td><td style="padding:.5rem;text-align:right;">209.5 g CO₂ eq. / GB / year</td></tr>
+                    <tr><td style="padding:.5rem;">France</td><td style="padding:.5rem;text-align:right;">16.0 g CO₂ eq. / GB / year</td><td style="padding:.5rem;text-align:right;">9.7 – 36.2</td></tr>
+                    <tr><td style="padding:.5rem;">Europe outside France</td><td style="padding:.5rem;text-align:right;">48.9 g CO₂ eq. / GB / year</td><td style="padding:.5rem;text-align:right;">26.3 – 94.5</td></tr>
+                    <tr><td style="padding:.5rem;">United States</td><td style="padding:.5rem;text-align:right;">62.7 g CO₂ eq. / GB / year</td><td style="padding:.5rem;text-align:right;">33.2 – 118.9</td></tr>
                   </tbody>
                 </table>
-                <p>This is a single indicator regardless of the cloud solution used.</p>
-                <p>Source: <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing — Umweltbundesamt (2021) - New tab">Green Cloud Computing — Umweltbundesamt (2021)</a>.</p>
+                <p>The range runs from the most recent service in the report to the oldest: 26 to 95 g in Europe. Hardware therefore weighs more than the country. These services store research data on hard drives: a consumer cloud may differ. Until December 2026, MyImpact used 209.5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing — Umweltbundesamt (2021) - New tab">Green Cloud Computing — Umweltbundesamt (2021)</a>).</p>
               </div>
             </header>
           </section>
@@ -348,6 +350,7 @@
               <h2 class="section__title">Source verification</h2>
               <div class="section__intro">
                 <p>We reread the source of each factor on 28 December 2026 and corrected three gaps: the average footprint in France (8.3 t CO₂ eq. per person in 2025, instead of 9.9 t), web browsing (19.2 g per hour, instead of 10 g) and the video conferencing calculation, which overestimated this item by about 50%.</p>
+                <p>On the same day, we replaced the cloud storage factor (209.5 g per GB and per year) with a calculation based on the 2024 MesoNET report and on the hosting location. The former factor exceeded every value in that report.</p>
                 <p>Three limits remain:</p>
                 <p><strong>Emails.</strong> The ADEME guide we cite does not contain the 4 g and 35 g values. They seem to come from another ADEME guide, published in 2022, which we could not open. A 2026 scientific paper considers these orders of magnitude too high for an email without an attachment.</p>
                 <p><strong>Video conferencing.</strong> The measurement was made on a smartphone and partly counts the device, which the equipment section already covers.</p>

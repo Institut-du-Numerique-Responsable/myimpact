@@ -186,12 +186,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228f" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228e" defer></script>
+    <script src="../calculator.js?v=20261228f" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
      
@@ -422,18 +422,21 @@
               <h2 class="section__title">Stockage Cloud</h2>
               <div class="section__intro">
                 <p>L’empreinte que nous pouvons estimer concernant la manipulation de données dans le cloud reste conditionnée aux études existantes et dont les résultats sont disparates.</p>
-                <details class="more"><summary>En savoir plus<span class="sr-only"> – Stockage Cloud</span></summary><p>Nous avons choisi de retenir les chiffres de l’étude <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing (2021) - Nouvel onglet">Green Cloud Computing (2021)</a> basée sur les travaux de Umweltbundesamt (l’agence fédérale pour l’environnement d’Allemagne) qui permet une approche rationnelle du sujet, utilisée comme référence par la DINUM (209,5 g CO<sub>2</sub> / Go / an).</p></details>
+                <details class="more"><summary>En savoir plus<span class="sr-only"> – Stockage Cloud</span></summary><p>Nous calculons le stockage à partir du <a href="https://hal.science/hal-04728710" target="_blank" title="rapport MesoNET (GENCI, 2024) - Nouvel onglet">rapport MesoNET (GENCI, 2024)</a>, qui mesure trois services de stockage de la recherche française. Nous retenons le service médian : par Go et par an, 12,2 g CO<sub>2</sub>e hors électricité, surtout pour la fabrication des équipements, et 0,122 kWh d’électricité.</p><p>Nous multiplions cette électricité par l’intensité carbone du lieu d’hébergement (Electricity Maps, 2025) : 31 g par kWh en France, 301 g en Irlande, que nous prenons pour le reste de l’Europe, et 414 g aux États-Unis. Résultat par Go et par an : 16 g en France, 49 g ailleurs en Europe, 63 g aux États-Unis.</p><p>La fourchette va du service le plus récent du rapport au plus ancien : de 26 à 95 g en Europe. Le matériel pèse donc plus que le pays. Ces services stockent des données de recherche sur disques durs : un cloud grand public peut s’en écarter. Jusqu’en décembre 2026, MyImpact utilisait 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="Green Cloud Computing (2021) - Nouvel onglet">Green Cloud Computing (2021)</a>).</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
                 <label class="question" for="storage_google">Mon stockage Cloud en Go</label>
                 <div class="answer"><input type="number" name="storage_google" id="storage_google" min="0"></div>
+                <label class="question" for="storage_region">Mes données sont hébergées</label>
+                <div class="answer"><select id="storage_region" name="storage_region"><option value="fr">en France</option><option value="ie" selected>en Europe, hors France</option><option value="us">aux États-Unis</option></select></div>
               </div>
               <div class="boxes">
                 <div class="box">
                   <h3>ANNUEL <span class="block-unit">(kg CO₂e)</span></h3>
                   <div id="storage_google_annuel"></div>
+                  <p style="padding-top:1rem;font-size:1.4rem;">Fourchette : <span id="storage_min">0</span> à <span id="storage_max">0</span></p>
                 </div>
               </div>
             </div>
