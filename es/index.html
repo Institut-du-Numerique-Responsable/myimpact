@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228c" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228d" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228c" defer></script>
+    <script src="../calculator.js?v=20261228d" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -450,6 +450,7 @@
       </div>
       <div class="total-bar">
         <p>Mi impacto total <span class="total-bar__value"><strong id="total_bar">0</strong> kg CO₂e / año</span></p>
+        <p class="total-bar__equivalent" id="total_equivalent" hidden>= <span id="total_equivalent_text"></span> <button type="button" id="next_equivalent">Otro ejemplo</button></p>
         <a href="#total_impact_section">Ver detalles</a>
       </div>
     </div>
@@ -533,6 +534,11 @@
           <p><strong>MyImpact es mantenido por la red europea de tecnología digital responsable:</strong> <a href="https://institutnr.org/" target="_blank" rel="noopener">INR Francia</a>, <a href="https://isit-be.org/" target="_blank" rel="noopener">ISIT Bélgica</a> e <a href="https://isit-ch.org/" target="_blank" rel="noopener">ISIT Suiza</a>.</p>
           <p class="opacity-light">Actualización 2026 por ggallon (<a href="https://institutnr.org" target="_blank" title="INR Francia - Nueva pestaña">INR Francia</a>)<br />Actualización de julio de 2022 por <a href="https://athom.co/" title="Enlace al sitio web de athom - Nueva pestaña" target="_blank">athom</a><br />Contribución inicial 2020 de <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank" title="Julien Gontier - Nueva pestaña">Julien Gontier</a> (Decathlon)</p>
           <p class="opacity-light"><a href="about-sustainable-it.html">Ver el detalle de las fuentes para los cálculos</a> | <a href="aviso-legal.html" title="Aviso legal">Aviso legal</a> | <a href="gestion-cookies.html" title="Gestión de cookies">Cookies</a> | <a href="../accessibility.html">Accesibilidad: no conforme</a></p>
+          <ul class="partners" aria-label="Socios y datos">
+            <li class="partners__logo"><a href="https://institutnr.org/" target="_blank" rel="noopener"><img src="../img/inr.png" alt="INR, Institut du Numérique Responsable" width="576" height="203" loading="lazy" /></a></li>
+            <li class="partners__logo"><a href="https://isit-europe.org/" target="_blank" rel="noopener"><img src="../img/isit.png" alt="ISIT, Institute for Sustainable IT" width="576" height="203" loading="lazy" /></a></li>
+            <li><a href="https://impactco2.fr/" target="_blank" rel="noopener">Datos de ADEME (Impact CO₂)</a></li>
+          </ul>
         </div>
       </div>
     </footer>

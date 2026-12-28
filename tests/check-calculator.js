@@ -12,7 +12,7 @@ const documentListeners = {};
 function element(id) {
   const listeners = {};
   return {
-    id, value: "", textContent: "", dataset: {}, style: { setProperty() {} },
+    id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
     appendChild() {},
     matches: () => id === "model" || id === "lifetime",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
@@ -135,6 +135,10 @@ function choose(type, prefix) {
   near("total_impact", 58.74 + 255.65 + 2.93 + 184.66);
 
   assert.equal(read("total_bar"), read("total_impact"));
+  assert.equal(byId("total_equivalent").hidden, false);
+  assert.equal(byId("total_equivalent_text").textContent, byId("impact_eq_car_km").textContent + " km");
+  byId("next_equivalent").dispatchEvent({ type: "click" });
+  assert.equal(byId("total_equivalent_text").textContent, byId("impact_eq_beef_meal").textContent + " km");
 
   // Une saisie négative ne réduit pas le total.
   set("deplacement_car", "-1000");
