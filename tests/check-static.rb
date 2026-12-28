@@ -258,6 +258,7 @@ calculator_pages.each do |relative|
   # Étiquette calculée sur place : aucune iframe ne reçoit les saisies.
   assert(content.include?('id="total_equivalent"') && !content.include?("<iframe"), "équivalent absent ou iframe dans #{relative}")
   assert(content[/<footer.*/m].scan('class="partners__logo"').length == 2, "logos INR et ISIT absents du pied de page de #{relative}")
+  assert(content.include?('id="breakdown"') && content.include?('id="breakdown_block"'), "répartition par poste absente de #{relative}")
   # Total visible pendant la saisie, et chaque résultat nommé.
   assert(content.include?('id="total_bar"') && content.include?("data-remove-label="), "barre de total ou retrait d'équipement absent de #{relative}")
   assert(content.scan(/data-label="[^"]+"/).length == 12, "résultat sans intitulé dans #{relative}")

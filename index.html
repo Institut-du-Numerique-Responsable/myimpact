@@ -201,12 +201,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228d" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228e" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices-en.js?v=20261218c" defer></script>
     <script src="ai-models.js?v=20261228a" defer></script>
-    <script src="calculator.js?v=20261228d" defer></script>
+    <script src="calculator.js?v=20261228e" defer></script>
     <script src="equipment-additions.js?v=20261228b" defer></script>
     <script src="electricity-mixes.js?v=20261228b" defer></script>
      
@@ -270,7 +270,7 @@
         <div id="data">
           <section id="device" class="section">
             <header class="section__header">
-              <h2 class="section__title">Equipments</h2>
+              <h2 class="section__title">Equipment</h2>
               <div class="section__intro">
                 <p>The manufacture of equipment accounts for the vast majority of the digital footprint. The average material and resources requirements to manufacture office equipment represent more than 70% of the environmental balance of their life cycle, over an average period of use of 5 years (<a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank" title="Source ADEME - New tab">Source ADEME</a>)</p>
                 <details class="more"><summary>Learn more<span class="sr-only"> – Equipments</span></summary><p>The impact linked to manufacturing is an equivalency in kgCO2 given by the manufacturer, depending on the model. The duration of use allows you to take into account the total impact of the usage of this equipment and to calculate an average per year, including the impact linked to manufacturing. </p></details>
@@ -577,7 +577,7 @@
                     </div>
                     <div class="results__chart__legend">
                       <div class="results__chart__legend__title">From the average carbon footprint <br />of a French person</div>
-                      <div class="results__chart__legend__info">Estimated average of 9.9 tonnes of CO<sub>2</sub> eq. / inhabitant / year<br />(Source: SDES &amp; Carbone4)</div>
+                      <div class="results__chart__legend__info">Estimated average of 8.3 tonnes of CO<sub>2</sub> eq. / inhabitant / year<br />(Source: SDES &amp; Insee, 2025)</div>
                     </div>
                   </div>
                 </div>
@@ -595,6 +595,10 @@
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="results__grid__item -width-100" id="breakdown_block" hidden>
+              <h3 class="breakdown__title">Breakdown by category</h3>
+              <ol class="breakdown" id="breakdown"></ol>
             </div>
             <div class="results__grid__item -width-100">
               <div class="results__equivalents">

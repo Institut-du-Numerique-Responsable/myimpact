@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Sources &amp; détails des calculs" />
     <meta name="twitter:description" content="Notes et détails des sources et valeurs utilisées dans le moteur de la calculatrice MyImpact empreinte numérique." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228d" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -215,6 +215,7 @@
               <h2 class="section__title">À propos de la visioconférence</h2>
               <div class="section__intro">
                 <p>Les données libres et ouvertes sont encore relativement peu disponibles. La calculatrice se base sur les données publiées par Greenspector (2021), couvrant 12 plateformes majeures.</p>
+                <p>Greenspector a mesuré chaque outil sur un smartphone, pendant une minute, en audio seul, avec caméra et avec partage d’écran. La calculatrice part de la moyenne de ces trois situations pour chaque outil. Elle la multiplie par 0,65 en audio seul et par 1,70 avec caméra : ce sont les rapports moyens de l’étude (0,155 g, 0,403 g et 0,237 g par minute).</p>
                 <p>Le chiffre utilisé reste une approche qu'il conviendra d'affiner au fil du temps.</p>
                 <p>Sources :</p>
                 <ul>
@@ -272,11 +273,11 @@
             <header class="section__header">
               <h2 class="section__title">À propos de la navigation web</h2>
               <div class="section__intro">
-                <p>Les données ADEME permettent d'estimer le coût énergétique de la navigation sur Internet. Ce chiffre, mis à jour au 2ème semestre 2022, a permis de réajuster le calcul pour mieux estimer le coût carbone d'une heure de navigation.</p>
+                <p>Nos Gestes Climat retient la moyenne de deux scénarios de l’étude ADEME et Arcom d’octobre 2024, sur smartphone et réseau mobile : 8,69 g CO₂ éq. par heure pour l’écoute de musique et 29,66 g pour la vidéo en haute définition. Nos Gestes Climat qualifie cette moyenne d’hypothèse forte.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Activité</th><th scope="col" style="padding:.5rem;text-align:right;">Valeur utilisée</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Navigation web</td><td style="padding:.5rem;text-align:right;">10 g CO₂ éq. / heure</td></tr>
+                    <tr><td style="padding:.5rem;">Navigation web</td><td style="padding:.5rem;text-align:right;">19,2 g CO₂ éq. / heure</td></tr>
                   </tbody>
                 </table>
                 <p>Source : <a href="https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet" target="_blank" title="nosgestesclimat.fr — Documentation empreinte numérique internet - Nouvel onglet">nosgestesclimat.fr — Documentation empreinte numérique internet</a>.</p>
@@ -342,6 +343,19 @@
             </header>
           </section>
 
+          <section class="section">
+            <header class="section__header">
+              <h2 class="section__title">Vérification des sources</h2>
+              <div class="section__intro">
+                <p>Nous avons relu les sources de chaque facteur le 28 décembre 2026 et corrigé trois écarts : l’empreinte moyenne en France (8,3 t CO₂ éq. par personne en 2025, au lieu de 9,9 t), la navigation web (19,2 g par heure, au lieu de 10 g) et le calcul de la visioconférence, qui surestimait ce poste d’environ 50 %.</p>
+                <p>Trois limites restent :</p>
+                <p><strong>E-mails.</strong> Le guide ADEME cité ne contient pas les valeurs de 4 g et 35 g. Elles semblent venir d’un autre guide ADEME, de 2022, que nous n’avons pas pu ouvrir. Un article scientifique de 2026 juge ces ordres de grandeur trop élevés pour un e-mail sans pièce jointe.</p>
+                <p><strong>Visioconférence.</strong> La mesure porte sur un smartphone et compte en partie l’appareil, déjà présent dans les équipements.</p>
+                <p><strong>Cible de 2 t en 2050.</strong> L’Accord de Paris ne fixe pas de quota par habitant. Cette valeur est un ordre de grandeur courant en France.</p>
+                <p>Le <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact/blob/main/docs/sources.md" target="_blank" rel="noopener" title="Registre des sources sur GitHub - Nouvel onglet">registre des sources</a> donne, pour chaque valeur, le fichier, la source, le statut et ce que nous n’avons pas pu vérifier.</p>
+              </div>
+            </header>
+          </section>
           <section class="section">
             <header class="section__header">
               <h2 class="section__title">Principe d'amélioration continue</h2>
