@@ -1,3 +1,12 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-blanc.svg">
+    <img src="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-couleur.svg" alt="Institut du Numérique Responsable" width="300">
+  </picture>
+</p>
+
+🇫🇷 [Lire en français](README.fr.md)
+
 # MyImpact — Digital Environmental Footprint Calculator
 
 MyImpact is a free, open-source, browser-based calculator that helps individuals estimate the annual climate impact of their professional digital equipment, online activities, generative AI use, cloud storage, email and business travel.
@@ -253,7 +262,7 @@ myimpact/
 ## Search engines and answer engines
 
 `hreflang` links, structured data, `sitemap.xml` and `llms-full.txt` are
-**generated** across the 25 pages and six languages:
+**generated** across the 27 pages and six languages:
 
 ```bash
 python3 tools/build-seo.py
