@@ -14,10 +14,6 @@ No Font Awesome Pro asset is distributed by this repository.
 
 The self-hosted Montserrat variable font is copyright 2024 The Montserrat.Git Project Authors and is distributed under the SIL Open Font License 1.1. See [`fonts/OFL.txt`](fonts/OFL.txt).
 
-## tarteaucitron.js
-
-tarteaucitron.js is copyright AmauriC and is distributed under the MIT License. Its complete notice is retained in [`tarteaucitron/LICENSE`](tarteaucitron/LICENSE).
-
 ## Boavizta environmental footprint data
 
 Selected manufacturer Product Carbon Footprint records are adapted from the [Boavizta environmental-footprint-data database](https://github.com/Boavizta/environmental-footprint-data), made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual database contents are licensed under the Database Contents License. MyImpact identifies the adapted entries and documents the calculations applied to them in the README.

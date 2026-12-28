@@ -2,52 +2,36 @@
 
 ## Bibliothèques tierces
 
-Le site n'embarque que trois dépendances, sans bibliothèque JavaScript générale, toutes auto-hébergées — aucun CDN.
+Le site n'embarque que deux dépendances, sans bibliothèque JavaScript générale, toutes auto-hébergées — aucun CDN.
 
 | Composant | Version | Rôle | Licence |
 |---|---|---|---|
-| tarteaucitron.js | 1.40.0 | Bandeau et panneau de consentement | MIT |
 | Font Awesome Free | 7.3.1 | Icônes SVG intégrées aux pages | CC BY 4.0 |
 | Montserrat | — | Police variable auto-hébergée | SIL OFL 1.1 |
 
 `THIRD_PARTY_NOTICES.md` doit refléter ces versions : le mettre à jour en même
 temps que la bibliothèque.
 
-### tarteaucitron
+## Consentement
 
-```bash
-curl -sL https://registry.npmjs.org/tarteaucitronjs/-/tarteaucitronjs-<version>.tgz -o /tmp/tac.tgz
-tar xzf /tmp/tac.tgz -C /tmp
-cp /tmp/package/{tarteaucitron.js,package.json,LICENSE,README.md} tarteaucitron/
-cp /tmp/package/css/tarteaucitron.css tarteaucitron/css/
-cp /tmp/package/lang/tarteaucitron.{en,fr,nl,de,es,it}.min.js tarteaucitron/lang/
-```
+`cookie-consent.js` contient le bandeau, ses textes en six langues et le
+chargement de Matomo. `tests/check-consent.js` contrôle qu'aucun script ne se
+charge sans accord, que le choix dure un an et que le retrait efface les
+cookies Matomo.
 
-Après mise à jour, vérifier **dans le navigateur** — un CMP qui ne s'affiche
-plus est une non-conformité RGPD, pas un simple défaut visuel :
+Après une modification, vérifier aussi **dans le navigateur**, car un bandeau
+qui ne s'affiche plus est une non-conformité au RGPD :
 
-1. effacer les cookies `tarteaucitron*`, recharger : le bandeau doit apparaître ;
-2. ouvrir le panneau : le service **Matomo** doit y figurer, avec « Autoriser »
-   et « Interdire » ;
-3. accepter, puis vérifier que Matomo enregistre la visite ;
+1. effacer le cookie `tarteaucitron`, recharger : le bandeau doit apparaître ;
+2. refuser : aucune requête ne part vers `analytic.institutnr.org` ;
+3. accepter depuis la page cookies, puis vérifier que Matomo enregistre la visite ;
 4. la console ne doit montrer aucune violation CSP.
 
-Le service Matomo est défini dans `cookie-consent.js` (`matomoinr`) : le service
-`matomocloud` de la bibliothèque charge Matomo dans son `fallback`, donc avant
-tout consentement. Avec `useExternalJs: true`, tarteaucitron ne charge ni
-`tarteaucitron.services.js` ni sa traduction : chaque page appelle elle-même
-`tarteaucitron/lang/tarteaucitron.<langue>.min.js`. Après une mise à jour,
-changer le paramètre `?v=` de ces fichiers dans les 27 pages (cache d'un an).
-
-La CSP n'autorise ni script inline ni `eval` : un service tarteaucitron qui
-injecte du script inline (chargé par `makeAsync.execJS`, qui appelle `eval`)
-ne fonctionnera pas. Le tester sous la CSP avant de l'ajouter.
+Changer le paramètre `?v=` de `cookie-consent.js` dans les 27 pages (cache d'un an).
 
 ## Facteurs d'impact
 
-Les équipements d'origine sont dans le `devices.js` de chaque langue
-(`devices-en.js` à la racine) : modifier un facteur **dans les six fichiers**,
-c'est le point le plus facile à rater. Les équipements récents sont dans
+Les équipements d'origine et leurs noms traduits sont dans `devices.js`. Les équipements récents sont dans
 `equipment-additions.js`, les mix électriques dans
 `electricity-mixes.js`, communs aux six langues.
 
@@ -128,12 +112,13 @@ l'échéance. `tests/check-static.rb` échoue une fois la date passée.
 
 ## Ajouter une langue
 
-1. Dupliquer un répertoire de langue existant, traduire HTML et `devices.js`
-   (texte de l'option « placeholder » du choix d'équipement compris).
+1. Dupliquer un répertoire de langue existant, traduire le HTML
+   (texte de l'option « placeholder » du choix d'équipement compris) et ajouter
+   la langue dans `devices.js` et `equipment-additions.js`.
 2. Ajouter la langue à chaque groupe de `GROUPS` dans `tools/build-seo.py`.
 3. Ajouter le sélecteur de langue dans les pages des autres langues.
-4. Compléter `llms.txt` (liste des langues) et la liste des locales de
-   `tarteaucitron` si nécessaire.
+4. Compléter `llms.txt` (liste des langues) et les textes de
+   `cookie-consent.js`.
 5. Relancer le générateur, déployer, vérifier les `hreflang` réciproques.
 
 ## Mentions légales

@@ -1,8 +1,7 @@
 /* globals deviceTypes, aiModels, countries, storageMixes */
 
 // Calculateur MyImpact, commun aux six langues, sans dépendance.
-// Chaque langue fournit ses équipements dans devices.js (devices-en.js à la
-// racine) ; equipment-additions.js complète deviceTypes et
+// devices.js fournit les équipements, equipment-additions.js les complète et
 // electricity-mixes.js définit countries avant DOMContentLoaded.
 //
 // Ces variables restent globales : impactco2-equivalents.js met à jour

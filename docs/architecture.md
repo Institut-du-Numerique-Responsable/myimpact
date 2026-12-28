@@ -21,23 +21,20 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 ├── about-sustainable-it.html   Sources & détails des calculs
 ├── legal-notice.html    Mentions légales
 ├── cookies.html         Gestion des cookies
-├── devices-en.js        Équipements proposés (EN)
 │
 ├── fr/ de/ es/ it/ nl/  Une version par langue, même structure
 │   ├── index.html
-│   ├── devices.js       Équipements proposés, libellés traduits
 │   └── …                Pages secondaires aux noms localisés
 │
 ├── calculator.js              Logique de la calculatrice, commune aux 6 langues
-├── devices-en.js              Équipements proposés, version anglaise (racine)
+├── devices.js                 Équipements proposés, noms traduits compris
 ├── ai-models.js               Impact des usages d'IA générative, généré
 ├── equipment-additions.js     Équipements récents et sources ajoutés à la liste
 ├── electricity-mixes.js       Mix électrique de chaque pays (Electricity Maps, ODbL)
 ├── impactco2-equivalents.js   Appel à l'API Impact CO₂ (ADEME)
-├── cookie-consent.js          Configuration de tarteaucitron
+├── cookie-consent.js          Bandeau de consentement et Matomo
 ├── stylesheet-inr.css
 │
-├── tarteaucitron/       Bandeau de consentement (bibliothèque tierce)
 ├── fonts/ img/          Police Montserrat auto-hébergée, images
 │
 ├── llms.txt             Index destiné aux moteurs de réponse
@@ -66,8 +63,7 @@ Tout se passe dans le navigateur. Aucune réponse saisie n'est transmise.
 2. **Facteurs d'impact.** Chaque équipement porte deux facteurs : l'impact de
    **fabrication**, amorti sur la durée de vie déclarée, et la **consommation
    électrique** d'usage, multipliée par l'intensité carbone du mix électrique du
-   pays choisi. Ces valeurs sont figées dans le `devices.js` de chaque
-   langue et dans `equipment-additions.js`. Seules les valeurs génériques ADEME
+   pays choisi. Ces valeurs sont figées dans `devices.js` et dans `equipment-additions.js`. Seules les valeurs génériques ADEME
    (portable et smartphone récents) suivent l'API Impact CO₂.
    Pour l'**IA générative**, `ai-models.js` donne une fourchette par usage,
    calculée avec EcoLogits. Le total en retient le milieu. Le mix électrique est
@@ -93,7 +89,7 @@ mentions légales.
 
 Six langues : anglais (racine), français, néerlandais, allemand, espagnol,
 italien. Chaque langue est un répertoire complet, pas une surcouche de
-traduction : les textes sont dans le HTML et dans le `devices.js` de la langue ; la logique
+traduction : les textes sont dans le HTML, les noms d'équipements dans `devices.js` ; la logique
 de calcul, commune, est dans `calculator.js`.
 
 La cohérence entre ces répertoires — liens `hreflang`, données structurées,
@@ -104,8 +100,9 @@ sitemap — est **générée**, pas maintenue à la main : voir
 
 - **Matomo** auto-hébergé (`analytic.institutnr.org`), site n° 6 (`setSiteId` dans
   `cookie-consent.js`).
-- **tarteaucitron** gère le consentement ; Matomo n'est activé qu'après accord,
-  via le service `matomoinr` défini dans `cookie-consent.js`.
+- `cookie-consent.js` affiche le bandeau et ne charge Matomo qu'après accord.
+  Le cookie garde le nom `tarteaucitron`, celui de l'ancienne bibliothèque, pour
+  conserver les choix déjà faits.
 - Aucune donnée n'est transmise à un tiers en dehors de Matomo et de l'appel
   Impact CO₂ décrit plus haut.
 

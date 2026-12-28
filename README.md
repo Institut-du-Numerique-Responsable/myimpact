@@ -229,7 +229,7 @@ EcoDiag is included as a methodological reference for equipment inventory, stock
 - Calculator answers remain in the browser.
 - The browser contacts `impactco2.fr` to refresh seven public carbon factors. These requests expose ordinary connection metadata such as the IP address and user agent to Impact CO₂/ADEME, but contain none of the answers entered in MyImpact. See the [Impact CO₂ privacy policy](https://impactco2.fr/politique-de-confidentialite) and [legal notice](https://impactco2.fr/mentions-legales).
 - Matomo is hosted by INR at `analytic.institutnr.org`.
-- Analytics are loaded only after explicit consent through tarteaucitron.js.
+- Analytics are loaded only after explicit consent.
 - Privacy and cookie-management links are localized for every supported language.
 - DPO contact: [dpo@institutnr.org](mailto:dpo@institutnr.org).
 
@@ -241,7 +241,6 @@ Version 1.3 restores browser zoom, visible keyboard focus and accessible disclos
 
 - static HTML5, CSS and JavaScript;
 - plain JavaScript without framework or library: `calculator.js` holds the logic shared by the six languages;
-- tarteaucitron.js 1.40.0 for consent management;
 - self-hosted Matomo analytics;
 - the public Impact CO₂ API, with local fallback factors;
 - self-hosted Montserrat variable font;
@@ -271,7 +270,7 @@ The checks cover local links, the accessible viewport, consent configuration, di
 myimpact/
 ├── index.html
 ├── calculator.js
-├── devices-en.js
+├── devices.js
 ├── equipment-additions.js
 ├── cookie-consent.js
 ├── stylesheet-inr.css
@@ -280,7 +279,6 @@ myimpact/
 ├── tests/
 ├── tools/build-seo.py
 ├── docs/
-├── tarteaucitron/
 ├── sitemap.xml
 ├── robots.txt
 ├── llms.txt
