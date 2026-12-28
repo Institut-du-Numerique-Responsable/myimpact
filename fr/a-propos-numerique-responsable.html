@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Sources &amp; détails des calculs" />
     <meta name="twitter:description" content="Notes et détails des sources et valeurs utilisées dans le moteur de la calculatrice MyImpact empreinte numérique." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228b" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -82,7 +82,7 @@
           "name": "Qu'est-ce que l'empreinte carbone numérique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "L'empreinte carbone numérique désigne les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an."
+            "text": "L'empreinte carbone numérique désigne les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence, IA générative et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an."
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "Comment MyImpact calcule-t-il mon empreinte numérique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur."
+            "text": "MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web, l'IA générative et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur."
           }
         },
         {
@@ -187,7 +187,7 @@
                 <p>La version 1.3 ajoute des facteurs génériques pour une box Internet ou un routeur Wi-Fi, une clé USB, un SSD externe et un disque dur externe à partir des archétypes BoaviztAPI issus de la Base Empreinte ADEME. EcoDiag/EcoInfo est cité comme méthodologie complémentaire pour l’inventaire des équipements et l’allocation selon leur durée de vie.</p>
                 <p>Pour la webcam externe, seule la fabrication est comptée (3,17 kg CO₂e). Son électricité, le trafic réseau et le service de visioconférence sont exclus de cet équipement et restent calculés dans la rubrique visioconférence, afin d’éviter un double comptage.</p>
                 <p>Les équipements explicitement datés de 2010 à 2014 ont été retirés. Les listes actualisées proposent des exemples récents Apple, Dell, HP, Lenovo, Samsung et OPPO en complément des ordinateurs portables et smartphones génériques ADEME. Les données constructeur ne sont utilisées que pour les champs effectivement publiés ; toute valeur de fabrication ou de consommation annuelle manquante reste clairement signalée comme estimation générique ADEME. Le <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact#equipment-model" target="_blank" rel="noopener">README documente les valeurs, les calculs et les sources officielles des constructeurs</a>.</p>
-                <p>Les localisations Maroc, Tunisie, Royaume-Uni, Pologne, Roumanie et Portugal utilisent l’intensité carbone en cycle de vie de leur production électrique en 2025, publiée par <a href="https://ourworldindata.org/grapher/carbon-intensity-electricity" target="_blank" rel="noopener">Ember avec le traitement d’Our World in Data</a>.</p>
+                <p>Le mix électrique de chaque pays correspond à son intensité carbone moyenne en 2025, d’après <a href="https://www.electricitymaps.com/" target="_blank" rel="noopener">Electricity Maps</a>, republiée par <a href="https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/" target="_blank" rel="noopener">CO2.js</a> sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>
               </div>
             </header>
           </section>
@@ -312,15 +312,21 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Pays</th><th scope="col" style="padding:.5rem;text-align:right;">kg CO₂ éq. / kWh</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Suisse</td><td style="padding:.5rem;text-align:right;">0,027</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">France</td><td style="padding:.5rem;text-align:right;">0,052</td></tr>
-                    <tr><td style="padding:.5rem;">Luxembourg</td><td style="padding:.5rem;text-align:right;">0,089</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Autriche</td><td style="padding:.5rem;text-align:right;">0,158</td></tr>
-                    <tr><td style="padding:.5rem;">Espagne</td><td style="padding:.5rem;text-align:right;">0,207</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Belgique</td><td style="padding:.5rem;text-align:right;">0,220</td></tr>
-                    <tr><td style="padding:.5rem;">Italie</td><td style="padding:.5rem;text-align:right;">0,233</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Pays-Bas</td><td style="padding:.5rem;text-align:right;">0,284</td></tr>
-                    <tr><td style="padding:.5rem;">Allemagne</td><td style="padding:.5rem;text-align:right;">0,420</td></tr>
+                    <tr><td style="padding:.5rem;">France</td><td style="padding:.5rem;text-align:right;">0,031</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Suisse</td><td style="padding:.5rem;text-align:right;">0,050</td></tr>
+                    <tr><td style="padding:.5rem;">Portugal</td><td style="padding:.5rem;text-align:right;">0,117</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Espagne</td><td style="padding:.5rem;text-align:right;">0,136</td></tr>
+                    <tr><td style="padding:.5rem;">Autriche</td><td style="padding:.5rem;text-align:right;">0,163</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Royaume-Uni</td><td style="padding:.5rem;text-align:right;">0,176</td></tr>
+                    <tr><td style="padding:.5rem;">Belgique</td><td style="padding:.5rem;text-align:right;">0,180</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Luxembourg</td><td style="padding:.5rem;text-align:right;">0,212</td></tr>
+                    <tr><td style="padding:.5rem;">Pays-Bas</td><td style="padding:.5rem;text-align:right;">0,253</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Italie</td><td style="padding:.5rem;text-align:right;">0,286</td></tr>
+                    <tr><td style="padding:.5rem;">Roumanie</td><td style="padding:.5rem;text-align:right;">0,300</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Allemagne</td><td style="padding:.5rem;text-align:right;">0,342</td></tr>
+                    <tr><td style="padding:.5rem;">Tunisie</td><td style="padding:.5rem;text-align:right;">0,483</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Maroc</td><td style="padding:.5rem;text-align:right;">0,516</td></tr>
+                    <tr><td style="padding:.5rem;">Pologne</td><td style="padding:.5rem;text-align:right;">0,565</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -353,11 +359,11 @@
             <div class="section__intro">
               <details>
                 <summary><strong>Qu'est-ce que l'empreinte carbone numérique ?</strong></summary>
-                <p>Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an.</p>
+                <p>Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence, IA générative et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an.</p>
               </details>
               <details>
                 <summary><strong>Comment MyImpact calcule-t-il mon empreinte numérique ?</strong></summary>
-                <p>MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur.</p>
+                <p>MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web, l'IA générative et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur.</p>
               </details>
               <details>
                 <summary><strong>MyImpact est-il gratuit ?</strong></summary>

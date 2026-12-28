@@ -48,12 +48,24 @@ ne fonctionnera pas. Le tester sous la CSP avant de l'ajouter.
 Les équipements d'origine sont dans le `devices.js` de chaque langue
 (`devices-en.js` à la racine) : modifier un facteur **dans les six fichiers**,
 c'est le point le plus facile à rater. Les équipements récents sont dans
-`equipment-additions.js`, les mix électriques dans `calculator.js` et
-`location-additions.js`, communs aux six langues.
+`equipment-additions.js`, les mix électriques dans
+`electricity-mixes.js`, communs aux six langues.
 
 Les équivalences carbone, elles, viennent de l'API Impact CO₂ de l'ADEME et se
 mettent à jour d'elles-mêmes ; les valeurs de repli intégrées au projet ne
 servent qu'en cas d'indisponibilité.
+
+### Mix électriques
+
+Electricity Maps publie ses moyennes annuelles en début d'année et CO2.js les
+republie. Reprendre les 15 pays du dernier `yearly_<année>` du paquet
+`@tgwf/co2` (en g/kWh, à diviser par 1000), puis reporter valeurs et année dans
+`electricity-mixes.js`, les six pages « Sources & détails », les deux README et
+`THIRD_PARTY_NOTICES.md`. Changer le `?v=` dans les six pages d'accueil. Le test
+compare les tableaux des pages au fichier.
+
+`ADEME_FRENCH_MIX`, dans `impactco2-equivalents.js`, est le mix de l'ADEME : ne
+pas l'aligner sur Electricity Maps.
 
 ### IA générative
 
@@ -68,8 +80,7 @@ uv run --with ecologits==0.12.0 tools/build-ai-models.py
 `README.md` et `THIRD_PARTY_NOTICES.md`, relire la liste `MODELS`, relancer le
 script, puis reporter les valeurs, la version et la date dans le tableau des six
 pages « Sources & détails ». Changer enfin le `?v=` de `ai-models.js` dans les
-six pages d'accueil. Le test vérifie la présence des modèles dans ces tableaux,
-pas leurs valeurs.
+six pages d'accueil. Le test compare ces tableaux au fichier.
 
 À chaque révision des facteurs :
 
@@ -122,4 +133,4 @@ pull request.
 | À chaque publication | Vérifier les pages en production, la console, les équivalents carbone |
 | Trimestriel | Versions des bibliothèques, parcours de consentement |
 | Semestriel | Facteurs d'impact, modèles d'IA (EcoLogits), dates des pages « Sources & détails » |
-| Annuel | Mentions légales (identifiants, DPO, hébergeur), licences tierces |
+| Annuel | Mix électriques, mentions légales (identifiants, DPO, hébergeur), licences tierces |

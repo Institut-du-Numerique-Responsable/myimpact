@@ -42,8 +42,8 @@ async function successCase() {
   assert.ok(requested.every(({ options }) => options.credentials === "omit"));
   assert.ok(requested.some(({ url }) => url.includes("/ecv/numerique") && url.includes("detail=1")));
   assert.equal(factors.mealBeef, 5.1);
-  assert.equal(factors.laptop, 193);
-  assert.equal(factors.smartphone, 81);
+  assert.equal(factors.laptop, 183);
+  assert.equal(factors.smartphone, 80);
   assert.equal(factors.car, 0.15);
   assert.equal(factors.planeMedium, 0.19);
   assert.equal(factors.planeLong, 0.18);
@@ -73,8 +73,8 @@ async function fallbackCase() {
   assert.equal(factors.train, 0.00293);
   assert.equal(factors.planeMedium, 0.184661);
   assert.equal(factors.planeLong, 0.177894);
-  assert.equal(factors.laptop, 160.431222425);
-  assert.equal(factors.smartphone, 57.3159736);
+  assert.equal(factors.laptop, 151.201);
+  assert.equal(factors.smartphone, 55.401);
 }
 
 // Une catégorie en panne ne fait pas perdre les facteurs des deux autres.

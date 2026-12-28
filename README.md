@@ -108,18 +108,27 @@ Apple and Samsung manufacturing figures are calculated from the total product fo
 
 The Boavizta database itself warns that manufacturer PCFs have large uncertainties and differing methods. MyImpact consequently exposes their provenance and does not present cross-brand comparisons as precise measurements.
 
-### Additional electricity mixes
+### Electricity mixes
 
-Version 1.3 adds six locations using Ember’s 2025 lifecycle carbon intensity of electricity generation, processed by Our World in Data.
+Each factor is the average carbon intensity of the country in 2025, from [Electricity Maps](https://www.electricitymaps.com/). MyImpact takes these values from [CO2.js 0.19.0](https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/), which republishes them under the [ODbL](LICENSES/ODbL-1.0.txt). The file [`electricity-mixes.js`](electricity-mixes.js) stays under that licence.
 
 | Location | Electricity factor |
 |---|---:|
-| Morocco | 0.5964 kgCO₂e/kWh |
-| Tunisia | 0.56029 kgCO₂e/kWh |
-| United Kingdom | 0.21741 kgCO₂e/kWh |
-| Poland | 0.5886 kgCO₂e/kWh |
-| Romania | 0.25075 kgCO₂e/kWh |
-| Portugal | 0.12791 kgCO₂e/kWh |
+| France | 0.031 kgCO₂e/kWh |
+| Switzerland | 0.05 kgCO₂e/kWh |
+| Portugal | 0.117 kgCO₂e/kWh |
+| Spain | 0.136 kgCO₂e/kWh |
+| Austria | 0.163 kgCO₂e/kWh |
+| United Kingdom | 0.176 kgCO₂e/kWh |
+| Belgium | 0.18 kgCO₂e/kWh |
+| Luxembourg | 0.212 kgCO₂e/kWh |
+| Netherlands | 0.253 kgCO₂e/kWh |
+| Italy | 0.286 kgCO₂e/kWh |
+| Romania | 0.3 kgCO₂e/kWh |
+| Germany | 0.342 kgCO₂e/kWh |
+| Tunisia | 0.483 kgCO₂e/kWh |
+| Morocco | 0.516 kgCO₂e/kWh |
+| Poland | 0.565 kgCO₂e/kWh |
 
 ## Other calculation factors
 
@@ -160,8 +169,8 @@ MyImpact is a static website and does not expose an API key. Anonymous API reque
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Medium-haul flight | 0.184661 kgCO₂e/km |
 | Long-haul flight | 0.177894 kgCO₂e/km |
-| Laptop | 160.431222425 kgCO₂e/device |
-| Smartphone | 57.3159736 kgCO₂e/device |
+| Laptop, manufacturing only | 151.201 kgCO₂e/device |
+| Smartphone, manufacturing only | 55.401 kgCO₂e/device |
 
 Users can inspect the [Impact CO₂ carbon comparator](https://impactco2.fr/outils/comparateur#simulateur) and the [downloadable equivalent list](https://impactco2.fr/equivalents.csv). These comparisons are illustrative orders of magnitude, not avoided-emission claims.
 
@@ -190,7 +199,7 @@ Users can inspect the [Impact CO₂ carbon comparator](https://impactco2.fr/outi
 - [Greenspector video-conferencing study](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/)
 - [ENERGY STAR](https://www.energystar.gov/)
 - [Nos Gestes Climat — Internet](https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet)
-- [Ember/Our World in Data — lifecycle carbon intensity of electricity](https://ourworldindata.org/grapher/carbon-intensity-electricity)
+- [Electricity Maps — annual carbon intensity of electricity, republished by CO2.js (ODbL)](https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/)
 - [Impact CO₂ carbon comparator](https://impactco2.fr/outils/comparateur#simulateur)
 - [Impact CO₂ API documentation](https://impactco2.fr/doc/api)
 
@@ -199,7 +208,7 @@ EcoDiag is included as a methodological reference for equipment inventory, stock
 ## Privacy
 
 - Calculator answers remain in the browser.
-- The browser contacts `impactco2.fr` to refresh six public carbon factors. These requests expose ordinary connection metadata such as the IP address and user agent to Impact CO₂/ADEME, but contain none of the answers entered in MyImpact. See the [Impact CO₂ privacy policy](https://impactco2.fr/politique-de-confidentialite) and [legal notice](https://impactco2.fr/mentions-legales).
+- The browser contacts `impactco2.fr` to refresh seven public carbon factors. These requests expose ordinary connection metadata such as the IP address and user agent to Impact CO₂/ADEME, but contain none of the answers entered in MyImpact. See the [Impact CO₂ privacy policy](https://impactco2.fr/politique-de-confidentialite) and [legal notice](https://impactco2.fr/mentions-legales).
 - Matomo is hosted by INR at `analytic.institutnr.org`.
 - Analytics are loaded only after explicit consent through tarteaucitron.js.
 - Privacy and cookie-management links are localized for every supported language.
@@ -291,7 +300,7 @@ Written in French, for the team that maintains the site:
 | 1.1 | July 2022 | Updated indicators and new sections by athom |
 | 1.2 | 2026 | Updated sources, German/Spanish/Italian translations, privacy and SEO work by Guillaume Gallon / INR France |
 | 1.3 | 2026 | Consent, accessibility, validation, tests and additional equipment families |
-| 1.4 | 2026 | Generative AI section (EcoLogits), factors aligned with Impact CO₂, licence rules for integrated projects |
+| 1.4 | 2026 | Generative AI section (EcoLogits), factors aligned with Impact CO₂, licence rules for integrated projects, 2025 electricity mixes (Electricity Maps) |
 
 MyImpact is maintained by:
 

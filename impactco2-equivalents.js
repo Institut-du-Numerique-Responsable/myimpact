@@ -13,13 +13,18 @@
     train: 0.00293,
     planeMedium: 0.184661,
     planeLong: 0.177894,
-    laptop: 160.431222425,
-    smartphone: 57.3159736
+    laptop: 151.201,
+    smartphone: 55.401
   };
 
-  function findValue(data, slug, fallback) {
+  // Mix français retenu par l'ADEME pour l'usage : il sert à retrouver les kWh
+  // et ne suit pas electricity-mixes.js.
+  var ADEME_FRENCH_MIX = 0.052;
+
+  function findValue(data, slug, fallback, field) {
     var item = data.find(function (entry) { return entry.slug === slug; });
-    return item && Number(item.ecv) > 0 ? Number(item.ecv) : fallback;
+    var value = item && Number(item[field || "ecv"]);
+    return value > 0 ? value : fallback;
   }
 
   function getCategory(category, detail) {
@@ -59,8 +64,8 @@
     var transport = categories[2];
 
     factors.mealBeef = findValue(food, "repasavecduboeuf", factors.mealBeef);
-    factors.laptop = findValue(digital, "ordinateurportable", factors.laptop);
-    factors.smartphone = findValue(digital, "smartphone", factors.smartphone);
+    factors.laptop = findValue(digital, "ordinateurportable", factors.laptop, "footprint");
+    factors.smartphone = findValue(digital, "smartphone", factors.smartphone, "footprint");
     factors.car = findValue(transport, "voiturethermique", factors.car);
     factors.train = findValue(transport, "tgv", factors.train);
     factors.planeMedium = findValue(transport, "avion-moyencourrier", factors.planeMedium);
@@ -72,11 +77,11 @@
     if (equipment && laptop && smartphone) {
       if (Number(laptop.footprint) > 0) equipment.laptop.production = Number(laptop.footprint);
       if (laptop.usage && Number(laptop.usage.peryear) > 0) {
-        equipment.laptop.usage = Number(laptop.usage.peryear) / 0.052;
+        equipment.laptop.usage = Number(laptop.usage.peryear) / ADEME_FRENCH_MIX;
       }
       if (Number(smartphone.footprint) > 0) equipment.smartphone.production = Number(smartphone.footprint);
       if (smartphone.usage && Number(smartphone.usage.peryear) > 0) {
-        equipment.smartphone.usage = Number(smartphone.usage.peryear) / 0.052;
+        equipment.smartphone.usage = Number(smartphone.usage.peryear) / ADEME_FRENCH_MIX;
       }
     }
 

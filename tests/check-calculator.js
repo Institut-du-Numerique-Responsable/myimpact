@@ -62,7 +62,7 @@ const context = {
 context.window = context;
 vm.createContext(context);
 // Même ordre que dans les pages.
-["impactco2-equivalents.js", "devices-en.js", "ai-models.js", "calculator.js", "equipment-additions.js", "location-additions.js"]
+["impactco2-equivalents.js", "devices-en.js", "ai-models.js", "calculator.js", "equipment-additions.js", "electricity-mixes.js"]
   .forEach((file) => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context));
 
 function choose(type, prefix) {
@@ -79,13 +79,13 @@ function choose(type, prefix) {
   await null;
   assert.equal(read("total_impact"), 0);
 
-  // Dell Latitude 7450 : 85,58 kg + 13,5 kWh/an × 0,052 × 3 ans, sur 3 ans.
+  // Dell Latitude 7450 : 85,58 kg + 13,5 kWh/an × 0,031 × 3 ans, sur 3 ans.
   choose(1, "Dell Latitude 7450");
-  near("device_total_1", 85.58 + 13.5 * 0.052 * 3);
-  near("device_impact_annuel_1", (85.58 + 13.5 * 0.052 * 3) / 3);
+  near("device_total_1", 85.58 + 13.5 * 0.031 * 3);
+  near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
   // Le changement de pays recalcule l'équipement.
   set("select_country", "de");
-  near("device_use_1", 13.5 * 0.42 * 3);
+  near("device_use_1", 13.5 * 0.342 * 3);
   set("select_country", "fr");
   set("model", "placeholder");
   near("total_impact", 0);
@@ -97,7 +97,10 @@ function choose(type, prefix) {
   near("impact_emails_with_attachments_annuel", 16.1);
   byId("visio_hours").value = "5";
   byId("visio_camera").value = "on";
+  set("visio_tool", "placeholder");
+  assert.equal(byId("visio_tool_hint").hidden, false);
   set("visio_tool", "zoom");
+  assert.equal(byId("visio_tool_hint").hidden, true);
   near("impact_visio_annuel", 5 * 60 * 0.22 / 1000 * 2.6 * 46);
   set("surf_hours", "10");
   near("impact_surf_annuel", 4.6);
@@ -110,7 +113,10 @@ function choose(type, prefix) {
   assert.deepEqual([...model55.chat, ...model55.report], [0.6929, 1.399, 8.31, 17.14]);
   byId("ai_chat").value = "20";
   byId("ai_report").value = "1";
+  set("ai_model", "placeholder");
+  assert.equal(byId("ai_model_hint").hidden, false);
   set("ai_model", "gpt-5.5");
+  assert.equal(byId("ai_model_hint").hidden, true);
   near("impact_ai_min", (20 * 0.6929 + 8.31) * 230 / 1000);
   near("impact_ai_max", (20 * 1.399 + 17.14) * 230 / 1000);
   near("impact_ai_annuel", 7.74);

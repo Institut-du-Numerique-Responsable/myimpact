@@ -95,7 +95,7 @@
   // Impact CO₂ detailed ECV data (ADEME): generic current categories.
   // impactco2-equivalents.js replaces these values with the API response;
   // they apply when the API is unavailable (API values of 2026-12-18,
-  // usage = usage.peryear / 0.052, the French electricity mix).
+  // usage = usage.peryear / 0.052, the French mix used by ADEME).
   // The labels mention MacBook and iPhone only as familiar examples of each
   // category; these are not Apple model-specific product declarations.
   var recentLaptop = {

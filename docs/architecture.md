@@ -32,7 +32,7 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 ├── devices-en.js              Équipements proposés, version anglaise (racine)
 ├── ai-models.js               Impact des usages d'IA générative, généré
 ├── equipment-additions.js     Équipements récents et sources ajoutés à la liste
-├── location-additions.js      Pays ajoutés au choix de localisation
+├── electricity-mixes.js       Mix électrique de chaque pays (Electricity Maps, ODbL)
 ├── impactco2-equivalents.js   Appel à l'API Impact CO₂ (ADEME)
 ├── cookie-consent.js          Configuration de tarteaucitron
 ├── stylesheet-inr.css

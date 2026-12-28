@@ -2,15 +2,15 @@
 // Logique de calcul : calculator.js.
 var deviceTypes = [
   {
-    "name": "PC bureau",
+    "name": "Desktopcomputer",
     "devices": [
       {
-        "name": "Apple iMac 21,5 pouces",
+        "name": "Apple iMac 21,5 inch",
         "production": 406.16,
         "usage": 151
       },
       {
-        "name": "Apple iMac 27 pouces",
+        "name": "Apple iMac 27 inch",
         "production": 589.98,
         "usage": 151
       },
@@ -40,7 +40,7 @@ var deviceTypes = [
         "usage": 151
       },
       {
-        "name": "Lenovo autre",
+        "name": "Lenovo overig",
         "production": 420.32,
         "usage": 151
       },
@@ -55,7 +55,7 @@ var deviceTypes = [
         "usage": 151
       },
       {
-        "name": "HP autre",
+        "name": "HP overig",
         "production": 484.74,
         "usage": 151
       },
@@ -65,7 +65,7 @@ var deviceTypes = [
         "usage": 151
       },
       {
-        "name": "Fujitsu autre",
+        "name": "Fujitsu overig",
         "production": 478.11,
         "usage": 151
       },
@@ -75,14 +75,14 @@ var deviceTypes = [
         "usage": 151
       },
       {
-        "name": "Desktop autre",
+        "name": "Desktop overig",
         "production": 294.93,
         "usage": 151
       }
     ]
   },
   {
-    "name": "PC portable",
+    "name": "Laptop",
     "devices": [
       {
         "name": "Dell Latitude",
@@ -115,12 +115,12 @@ var deviceTypes = [
         "usage": 48
       },
       {
-        "name": "Lenovo autre",
+        "name": "Lenovo overig",
         "production": 264.28,
         "usage": 48
       },
       {
-        "name": "Laptop autre",
+        "name": "Laptop overig",
         "production": 331.48,
         "usage": 48
       }
@@ -130,19 +130,19 @@ var deviceTypes = [
     "name": "Smartphone",
     "devices": [
       {
-        "name": "Téléphone autre < 128Go",
+        "name": "Smartphone overig < 128 GB",
         "production": 44.07,
         "usage": 1.5
       },
       {
-        "name": "Téléphone autre > 128Go",
+        "name": "Smartphone overig > 128 GB",
         "production": 58.33,
         "usage": 1.5
       }
     ]
   },
   {
-    "name": "Tablette",
+    "name": "Tablet",
     "devices": [
       {
         "name": "Apple iPad",
@@ -160,14 +160,14 @@ var deviceTypes = [
         "usage": 5
       },
       {
-        "name": "Tablette autre",
+        "name": "Tablet overig",
         "production": 135.39,
         "usage": 5
       }
     ]
   },
   {
-    "name": "Écran",
+    "name": "Beeldscherm",
     "devices": [
       {
         "name": "Apple LED Cinema",
@@ -175,22 +175,22 @@ var deviceTypes = [
         "usage": 50
       },
       {
-        "name": "Écran autre",
+        "name": "Beeldscherm overig",
         "production": 348.6,
         "usage": 50
       }
     ]
   },
   {
-    "name": "Imprimante",
+    "name": "Printer",
     "devices": [
       {
-        "name": "Télécopieur grande taille",
+        "name": "Grootformaatprinter",
         "production": 717.79,
         "usage": 71
       },
       {
-        "name": "Imprimantes multifonction de bureau",
+        "name": "Multifunctionele kantoorprinter",
         "production": 234.4,
         "usage": 71
       }
