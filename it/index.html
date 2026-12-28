@@ -5,14 +5,14 @@
     <meta name="description" content="Misura l’impronta carbonica di dispositivi e usi digitali professionali con MyImpact, la calcolatrice gratuita della rete europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228b" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
-    <script src="../impactco2-equivalents.js?v=20261228a" defer></script>
+    <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228a" defer></script>
-    <script src="../equipment-additions.js?v=20261228a" defer></script>
-    <script src="../location-additions.js?v=20261218c" defer></script>
+    <script src="../calculator.js?v=20261228b" defer></script>
+    <script src="../equipment-additions.js?v=20261228b" defer></script>
+    <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -227,7 +227,7 @@
           <div id="header_text">
             <p>Il nostro utilizzo della tecnologia digitale è in costante aumento, sia nella sfera personale che professionale. I nostri impatti sono difficili da quantificare perché sono dematerializzati. Tuttavia, esistono ora molti strumenti di misurazione per facilitare questo processo contabile.</p>
             <div class="panel" id="intro-details">
-              <p>Per fare luce sugli impatti legati al nostro consumo eccessivo di tecnologia digitale, l'ISIT ha creato una calcolatrice che ci permette di calcolare semplicemente il nostro impatto digitale professionale. L'architettura della calcolatrice v1.0 è stata messa a disposizione dell'INR da Decathlon. La versione 1.1 è stata distribuita nel luglio 2022 con indicatori aggiornati e nuove sezioni. La versione 1.2 (2026) aggiorna tutti i fattori di emissione e aggiunge 3 nuove lingue (DE, ES, IT). Codice sorgente e richieste di aggiornamento: <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact" target="_blank">GitHub</a>.</p>
+              <p>Per fare luce sugli impatti legati al nostro consumo eccessivo di tecnologia digitale, l'ISIT ha creato una calcolatrice che ci permette di calcolare semplicemente il nostro impatto digitale professionale. L'architettura della calcolatrice v1.0 è stata messa a disposizione dell'INR da Decathlon. La versione 1.1 è stata distribuita nel luglio 2022 con indicatori aggiornati e nuove sezioni. La versione 1.2 (2026) aggiorna tutti i fattori di emissione e aggiunge 3 nuove lingue (DE, ES, IT). Le versioni 1.3 e 1.4 (2026) aggiungono dispositivi recenti, sei paesi e l'IA generativa. Codice sorgente e richieste di aggiornamento: <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact" target="_blank">GitHub</a>.</p>
               <p>I dati provengono principalmente dal centro risorse sui gas serra dell'ADEME, dal programma ENERGY STAR e dallo strumento online NUTS, un datalake con dati dei produttori sulle emissioni di GES.</p>
             </div>
             <button type="button" class="collapsible" aria-expanded="false" aria-controls="intro-details">Per saperne di più</button>
@@ -274,6 +274,12 @@
                     <option value="es">Spagna</option>
                     <option value="nl">Paesi Bassi</option>
                     <option value="lu">Lussemburgo</option>
+                    <option value="ma">Marocco</option>
+                    <option value="tn">Tunisia</option>
+                    <option value="gb">Regno Unito</option>
+                    <option value="pl">Polonia</option>
+                    <option value="ro">Romania</option>
+                    <option value="pt">Portogallo</option>
                   </select>
                 </div>
                 <fieldset class="groupe" data-device-id="1">
@@ -324,7 +330,7 @@
                   <div class="groupe__inner">
                     <div>
                       <label for="visio_tool" class="question">Strumento di videoconferenza più utilizzato</label>
-                      <div class="answer"><select id="visio_tool"><option value="placeholder">Scegliere...</option></select></div>
+                      <div class="answer"><select id="visio_tool"><option value="placeholder">Scegliere...</option></select><p class="field-hint" id="visio_tool_hint" role="status" hidden>Scegliere uno strumento per contare queste ore.</p></div>
                     </div>
                     <div class="visio-hours-wrapper">
                       <label for="visio_hours" class="question">Ore a settimana</label>
@@ -361,7 +367,7 @@
             <div class="section__main">
               <div class="input_part">
                 <label class="question" for="ai_model">Assistente IA più utilizzato</label>
-                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Scegliere...</option></select></div>
+                <div class="answer"><select id="ai_model" name="ai_model"><option value="placeholder">Scegliere...</option></select><p class="field-hint" id="ai_model_hint" role="status" hidden>Scegliere un modello per contare questi utilizzi.</p></div>
                 <label class="question" for="ai_chat">Conversazioni brevi al giorno (circa 400 token generati)</label>
                 <div class="answer"><input type="number" id="ai_chat" name="ai_chat" min="0"></div>
                 <label class="question" for="ai_report">Relazioni di 5 pagine al giorno (circa 5.000 token)</label>
@@ -469,7 +475,7 @@
                   <div class="results__chart">
                     <div class="pie"><div class="pie__value" id="p_carbon_footprint_per_resident"></div><div class="pie__segment" style="--bg: #fff; --offset: 0;"></div><div class="pie__segment" style="--bg: #0d3146;"></div></div>
                     <div class="results__chart__legend">
-                      <div class="results__chart__legend__title">Dell'impronta carbonica media di un cittadino europeo</div>
+                      <div class="results__chart__legend__title">Dell'impronta carbonica media di una persona in Francia</div>
                       <div class="results__chart__legend__info">Media stimata di 9,9 tonnellate di CO<sub>2</sub> eq. / abitante / anno<br />(Fonte: SDES &amp; Carbone4)</div>
                     </div>
                   </div>

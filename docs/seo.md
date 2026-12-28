@@ -55,7 +55,7 @@ Deux réglages à connaître : `NOINDEX_GROUPS`, les groupes exclus du sitemap, 
 | `llms.txt` | Présentation bilingue, attribution, sources de données, ce que l'outil calcule **et ses limites**, liens des six langues | Manuel |
 | `llms-full.txt` | Méthodologie détaillée | **Généré** |
 | `CITATION.cff` | Métadonnées de citation lisibles par machine | Manuel |
-| `robots.txt` | Exploration ouverte, robots d'IA autorisés nommément | Manuel |
+| `robots.txt` | Exploration ouverte à tous les robots, IA comprise | Manuel |
 
 `llms.txt` énonce ce que l'outil **ne fait pas** — il donne un ordre de
 grandeur, il ne remplace ni un bilan GES réglementaire ni une analyse de cycle

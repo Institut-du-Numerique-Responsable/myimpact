@@ -1,9 +1,9 @@
-/* globals deviceTypes, aiModels */
+/* globals deviceTypes, aiModels, countries */
 
 // Calculateur MyImpact, commun aux six langues, sans dépendance.
 // Chaque langue fournit ses équipements dans devices.js (devices-en.js à la
-// racine) ; equipment-additions.js et location-additions.js complètent
-// deviceTypes et countries avant DOMContentLoaded.
+// racine) ; equipment-additions.js complète deviceTypes et
+// electricity-mixes.js définit countries avant DOMContentLoaded.
 //
 // Ces variables restent globales : impactco2-equivalents.js met à jour
 // CO2kmvoiture, CO2kmtrain et CO2kmavion quand l'API Impact CO₂ répond.
@@ -20,17 +20,6 @@ var visioTools = [
     {"key": "infomaniak-kmeet", "name": "Infomaniak (Kmeet)", "usage": 0.28},
     {"key": "whereby", "name": "Whereby", "usage": 0.31},
     {"key": "discord", "name": "Discord", "usage": 0.42}
-  ],
-  countries = [
-    {"indicator": "fr", "energyMix": 0.052},
-    {"indicator": "be", "energyMix": 0.22},
-    {"indicator": "ch", "energyMix": 0.027},
-    {"indicator": "de", "energyMix": 0.420},
-    {"indicator": "at", "energyMix": 0.158},
-    {"indicator": "es", "energyMix": 0.207},
-    {"indicator": "it", "energyMix": 0.233},
-    {"indicator": "lu", "energyMix": 0.089},
-    {"indicator": "nl", "energyMix": 0.284}
   ],
   numWeeks = 46,
   CO2GigaByteCloud = 0.2095,
@@ -83,6 +72,11 @@ document.addEventListener("DOMContentLoaded", function () {
     tools.forEach(function (tool) {
       select.appendChild(new Option(tool.name, tool.key));
     });
+  }
+
+  // Une quantité saisie sans outil choisi compte pour zéro : le dire.
+  function showHint(id, missing) {
+    byId(id + "_hint").hidden = !missing;
   }
 
   function updatePie(id, percent) {
@@ -174,8 +168,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (tool.length > 0 && hours !== "") {
       weekly = positiveNumber(hours) * 60 * tool[0].usage / 1000;
       if (byId("visio_camera").value === "on") weekly = weekly * 2.6;
-      annual = weekly * 46;
+      annual = weekly * numWeeks;
     }
+    showHint("visio_tool", tool.length === 0 && positiveNumber(hours) > 0);
     setText("impact_visio_weekly", weekly.toFixed(2));
     setText("impact_visio_annuel", annual.toFixed(2));
     updateTotals();
@@ -189,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (field.value !== "") {
       var gramsPerEmail = field.id.includes("without") ? 4 : 35;
       daily = positiveNumber(field.value) * gramsPerEmail / 1000;
-      annual = daily * 46 * 5;
+      annual = daily * numWeeks * 5;
     }
     setText("impact_" + key + "_quotidien", daily.toFixed(2));
     setText("impact_" + key + "_annuel", annual.toFixed(2));
@@ -223,6 +218,9 @@ document.addEventListener("DOMContentLoaded", function () {
         high += kilosPerYear * model[task][1];
       });
     }
+    showHint("ai_model", !model && ["chat", "report", "code"].some(function (task) {
+      return positiveNumber(byId("ai_" + task).value) > 0;
+    }));
     setText("impact_ai_min", low.toFixed(2));
     setText("impact_ai_max", high.toFixed(2));
     setText("impact_ai_annuel", ((low + high) / 2).toFixed(2));

@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | URL | https://myimpact.isit-europe.org |
-| Hébergement | OVH, hébergement mutualisé (cluster128) |
+| Hébergement | OVH, hébergement mutualisé |
 | Chemin serveur | `~/myimpact` |
-| Accès | SSH, compte `academi-linuxgg` |
+| Accès | SSH, alias `myimpact-prod` à déclarer dans `~/.ssh/config` ; l'INR fournit l'hôte et le compte |
 | Dépôt | `Institut-du-Numerique-Responsable/myimpact` (public) |
 
 Il n'y a **pas de déploiement automatique**. Le serveur porte un dépôt git, mais
@@ -24,12 +24,12 @@ cd myimpact
 python3 tools/build-seo.py
 
 # 3. Déployer les fichiers modifiés
-scp -i ~/.ssh/<clé> index.html sitemap.xml \
-    academi-linuxgg@ssh.cluster128.hosting.ovh.net:myimpact/
+scp index.html sitemap.xml \
+    myimpact-prod:myimpact/
 
 #    ou, pour une langue entière
-rsync -av -e "ssh -i ~/.ssh/<clé>" fr/ \
-    academi-linuxgg@ssh.cluster128.hosting.ovh.net:myimpact/fr/
+rsync -av fr/ \
+    myimpact-prod:myimpact/fr/
 
 # 4. Vérifier en production (voir plus bas)
 # 5. Committer et ouvrir une pull request
@@ -68,8 +68,8 @@ Dans le navigateur, sur une page de calculatrice :
 À faire dès qu'un doute existe sur ce qui est réellement en ligne :
 
 ```bash
-rsync -a -e "ssh -i ~/.ssh/<clé>" --exclude '.git' \
-  academi-linuxgg@ssh.cluster128.hosting.ovh.net:myimpact/ /tmp/myimpact-prod/
+rsync -a --exclude '.git' \
+  myimpact-prod:myimpact/ /tmp/myimpact-prod/
 
 cd /chemin/vers/le/clone
 git ls-files | while read -r f; do

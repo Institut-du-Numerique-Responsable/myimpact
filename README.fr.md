@@ -108,18 +108,27 @@ Les chiffres de fabrication d'Apple et de Samsung s'obtiennent en multipliant l'
 
 La base de données Boavizta avertit elle-même que les PCF des constructeurs comportent de fortes incertitudes et reposent sur des méthodes différentes. MyImpact indique donc leur provenance et ne présente pas les comparaisons entre marques comme des mesures précises.
 
-### Mix électriques supplémentaires
+### Mix électriques
 
-La version 1.3 ajoute six localisations, à partir de l'intensité carbone 2025 de la production d'électricité sur le cycle de vie, établie par Ember et traitée par Our World in Data.
+Chaque facteur est l'intensité carbone moyenne du pays en 2025, d'après [Electricity Maps](https://www.electricitymaps.com/). MyImpact reprend ces valeurs de [CO2.js 0.19.0](https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/), qui les republie sous licence [ODbL](LICENSES/ODbL-1.0.txt). Le fichier [`electricity-mixes.js`](electricity-mixes.js) reste sous cette licence.
 
 | Localisation | Facteur d'électricité |
 |---|---:|
-| Maroc | 0.5964 kgCO₂e/kWh |
-| Tunisie | 0.56029 kgCO₂e/kWh |
-| Royaume-Uni | 0.21741 kgCO₂e/kWh |
-| Pologne | 0.5886 kgCO₂e/kWh |
-| Roumanie | 0.25075 kgCO₂e/kWh |
-| Portugal | 0.12791 kgCO₂e/kWh |
+| France | 0.031 kgCO₂e/kWh |
+| Suisse | 0.05 kgCO₂e/kWh |
+| Portugal | 0.117 kgCO₂e/kWh |
+| Espagne | 0.136 kgCO₂e/kWh |
+| Autriche | 0.163 kgCO₂e/kWh |
+| Royaume-Uni | 0.176 kgCO₂e/kWh |
+| Belgique | 0.18 kgCO₂e/kWh |
+| Luxembourg | 0.212 kgCO₂e/kWh |
+| Pays-Bas | 0.253 kgCO₂e/kWh |
+| Italie | 0.286 kgCO₂e/kWh |
+| Roumanie | 0.3 kgCO₂e/kWh |
+| Allemagne | 0.342 kgCO₂e/kWh |
+| Tunisie | 0.483 kgCO₂e/kWh |
+| Maroc | 0.516 kgCO₂e/kWh |
+| Pologne | 0.565 kgCO₂e/kWh |
 
 ## Autres facteurs de calcul
 
@@ -160,8 +169,8 @@ MyImpact est un site statique et n'expose aucune clé d'API. Les requêtes anony
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Vol moyen-courrier | 0.184661 kgCO₂e/km |
 | Vol long-courrier | 0.177894 kgCO₂e/km |
-| Ordinateur portable | 160.431222425 kgCO₂e/appareil |
-| Smartphone | 57.3159736 kgCO₂e/appareil |
+| Ordinateur portable, fabrication seule | 151.201 kgCO₂e/appareil |
+| Smartphone, fabrication seule | 55.401 kgCO₂e/appareil |
 
 Les utilisateurs peuvent consulter le [comparateur carbone Impact CO₂](https://impactco2.fr/outils/comparateur#simulateur) et la [liste téléchargeable des équivalences](https://impactco2.fr/equivalents.csv). Ces comparaisons sont des ordres de grandeur illustratifs, et non des allégations d'émissions évitées.
 
@@ -190,7 +199,7 @@ Les utilisateurs peuvent consulter le [comparateur carbone Impact CO₂](https:/
 - [Étude Greenspector sur la visioconférence](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/)
 - [ENERGY STAR](https://www.energystar.gov/)
 - [Nos Gestes Climat — Internet](https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet)
-- [Ember/Our World in Data — intensité carbone de l'électricité sur le cycle de vie](https://ourworldindata.org/grapher/carbon-intensity-electricity)
+- [Electricity Maps — intensité carbone annuelle de l'électricité, republiée par CO2.js (ODbL)](https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/)
 - [Comparateur carbone Impact CO₂](https://impactco2.fr/outils/comparateur#simulateur)
 - [Documentation de l'API Impact CO₂](https://impactco2.fr/doc/api)
 
@@ -199,7 +208,7 @@ EcoDiag figure ici comme référence méthodologique pour l'inventaire des équi
 ## Confidentialité
 
 - Les réponses saisies dans la calculatrice restent dans le navigateur.
-- Le navigateur contacte `impactco2.fr` pour actualiser six facteurs carbone publics. Ces requêtes exposent à Impact CO₂/ADEME des métadonnées de connexion ordinaires, comme l'adresse IP et le user agent, mais ne contiennent aucune des réponses saisies dans MyImpact. Voir la [politique de confidentialité d'Impact CO₂](https://impactco2.fr/politique-de-confidentialite) et ses [mentions légales](https://impactco2.fr/mentions-legales).
+- Le navigateur contacte `impactco2.fr` pour actualiser sept facteurs carbone publics. Ces requêtes exposent à Impact CO₂/ADEME des métadonnées de connexion ordinaires, comme l'adresse IP et le user agent, mais ne contiennent aucune des réponses saisies dans MyImpact. Voir la [politique de confidentialité d'Impact CO₂](https://impactco2.fr/politique-de-confidentialite) et ses [mentions légales](https://impactco2.fr/mentions-legales).
 - L'INR héberge Matomo sur `analytic.institutnr.org`.
 - La mesure d'audience ne se charge qu'après un consentement explicite, recueilli par tarteaucitron.js.
 - Les liens vers la confidentialité et la gestion des cookies sont traduits dans chaque langue prise en charge.
@@ -291,7 +300,7 @@ Rédigée en français, pour l'équipe qui maintient le site :
 | 1.1 | Juillet 2022 | Indicateurs mis à jour et nouvelles sections par athom |
 | 1.2 | 2026 | Mise à jour des sources, traductions allemande/espagnole/italienne, travaux sur la confidentialité et le SEO par Guillaume Gallon / INR France |
 | 1.3 | 2026 | Consentement, accessibilité, validation, tests et nouvelles familles d'équipements |
-| 1.4 | 2026 | Section IA générative (EcoLogits), facteurs alignés sur Impact CO₂, règles de licence pour les projets intégrés |
+| 1.4 | 2026 | Section IA générative (EcoLogits), facteurs alignés sur Impact CO₂, règles de licence pour les projets intégrés, mix électriques 2025 (Electricity Maps) |
 
 MyImpact est maintenu par :
 

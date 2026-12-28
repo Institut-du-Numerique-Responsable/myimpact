@@ -49,7 +49,7 @@ Pour la webcam externe, seule la fabrication est comptée (3,17 kg CO₂e). Son 
 
 Les équipements explicitement datés de 2010 à 2014 ont été retirés. Les listes actualisées proposent des exemples récents Apple, Dell, HP, Lenovo, Samsung et OPPO en complément des ordinateurs portables et smartphones génériques ADEME. Les données constructeur ne sont utilisées que pour les champs effectivement publiés ; toute valeur de fabrication ou de consommation annuelle manquante reste clairement signalée comme estimation générique ADEME. Le README documente les valeurs, les calculs et les sources officielles des constructeurs .
 
-Les localisations Maroc, Tunisie, Royaume-Uni, Pologne, Roumanie et Portugal utilisent l’intensité carbone en cycle de vie de leur production électrique en 2025, publiée par Ember avec le traitement d’Our World in Data .
+Le mix électrique de chaque pays correspond à son intensité carbone moyenne en 2025, d’après Electricity Maps , republiée par CO2.js sous licence ODbL .
 
 ### À propos des emails
 
@@ -138,15 +138,21 @@ Le mix énergétique du pays sélectionné est utilisé pour calculer l'impact c
 
 Pays kg CO₂ éq. / kWh 
 
-Suisse 0,027 
-France 0,052 
-Luxembourg 0,089 
-Autriche 0,158 
-Espagne 0,207 
-Belgique 0,220 
-Italie 0,233 
-Pays-Bas 0,284 
-Allemagne 0,420 
+France 0,031 
+Suisse 0,050 
+Portugal 0,117 
+Espagne 0,136 
+Autriche 0,163 
+Royaume-Uni 0,176 
+Belgique 0,180 
+Luxembourg 0,212 
+Pays-Bas 0,253 
+Italie 0,286 
+Roumanie 0,300 
+Allemagne 0,342 
+Tunisie 0,483 
+Maroc 0,516 
+Pologne 0,565 
 
 ### À propos des informations complémentaires
 
@@ -161,10 +167,10 @@ L'INR est preneur de vos retours et suggestions pour améliorer l'outil. Vous po
 ### Questions fréquentes
 
 Qu'est-ce que l'empreinte carbone numérique ? 
-Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an.
+Les émissions de gaz à effet de serre générées par vos usages du numérique : fabrication et alimentation des appareils, centres de données, réseaux, courriels, stockage en ligne, visioconférence, IA générative et déplacements professionnels liés au numérique. MyImpact l'exprime en kilogrammes d'équivalent CO₂ par an.
 
 Comment MyImpact calcule-t-il mon empreinte numérique ? 
-MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur.
+MyImpact additionne l'impact de fabrication de chaque équipement (amorti sur sa durée de vie) et sa consommation électrique annuelle multipliée par l'intensité carbone du mix électrique de votre pays, puis ajoute les courriels, le stockage en ligne, la visioconférence, la navigation web, l'IA générative et les déplacements professionnels. Tous les calculs s'exécutent localement dans votre navigateur.
 
 MyImpact est-il gratuit ? 
 Oui. MyImpact est une calculatrice gratuite et open source publiée par l'Institut du Numérique Responsable (INR), ISIT Belgique et ISIT Suisse. Sans compte, sans inscription, sans collecte de données.
@@ -229,7 +235,7 @@ The external webcam entry counts manufacturing only (3.17 kg CO₂e). Its electr
 
 Equipment explicitly dated from 2010 to 2014 has been removed. The updated lists include recent examples from Apple, Dell, HP, Lenovo, Samsung and OPPO alongside generic ADEME laptop and smartphone entries. The calculation uses manufacturer data only for the fields actually disclosed: missing manufacturing or annual electricity values remain clearly labelled generic ADEME estimates. See the documented values, calculations and official manufacturer sources .
 
-Morocco, Tunisia, the United Kingdom, Poland, Romania and Portugal use their 2025 lifecycle carbon intensity of electricity generation from Ember, with processing by Our World in Data .
+The electricity mix of each country is its average carbon intensity in 2025, from Electricity Maps , republished by CO2.js under the ODbL licence.
 
 ### About emails
 
@@ -318,15 +324,21 @@ The energy mix of the country selected by the user is used to calculate the carb
 
 Country kg CO₂ eq. / kWh 
 
-Switzerland 0.027 
-France 0.052 
-Luxembourg 0.089 
-Austria 0.158 
-Spain 0.207 
-Belgium 0.220 
-Italy 0.233 
-Netherlands 0.284 
-Germany 0.420 
+France 0.031 
+Switzerland 0.050 
+Portugal 0.117 
+Spain 0.136 
+Austria 0.163 
+United Kingdom 0.176 
+Belgium 0.180 
+Luxembourg 0.212 
+Netherlands 0.253 
+Italy 0.286 
+Romania 0.300 
+Germany 0.342 
+Tunisia 0.483 
+Morocco 0.516 
+Poland 0.565 
 
 ### About additional information
 
@@ -341,10 +353,10 @@ INR welcomes your feedback and suggestions to improve the tool. You can contact 
 ### Frequently asked questions
 
 What is a digital carbon footprint? 
-The greenhouse gas emissions generated by your use of digital technologies: manufacturing and powering devices, data centres, networks, email, cloud storage, video conferencing and business travel linked to digital tools. MyImpact expresses it in kilograms of CO₂ equivalent per year.
+The greenhouse gas emissions generated by your use of digital technologies: manufacturing and powering devices, data centres, networks, email, cloud storage, video conferencing, generative AI and business travel linked to digital tools. MyImpact expresses it in kilograms of CO₂ equivalent per year.
 
 How does MyImpact calculate my digital footprint? 
-MyImpact adds the manufacturing impact of each device (amortised over its lifetime) to its annual electricity consumption multiplied by your country's electricity carbon intensity, then adds email, cloud storage, video conferencing, web browsing and business travel. All calculations run locally in your browser.
+MyImpact adds the manufacturing impact of each device (amortised over its lifetime) to its annual electricity consumption multiplied by your country's electricity carbon intensity, then adds email, cloud storage, video conferencing, web browsing, generative AI and business travel. All calculations run locally in your browser.
 
 Is MyImpact free? 
 Yes. MyImpact is a free, open-source calculator published by the Institut du Numérique Responsable (INR), ISIT Belgium and ISIT Switzerland. No account, no sign-up, no data collection.

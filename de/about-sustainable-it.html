@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Quellen &amp; Berechnungsdetails" />
     <meta name="twitter:description" content="Notizen und Details zu den Quellen und Werten, die im MyImpact Nachhaltige IT Kalkulator verwendet werden." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261218b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228b" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -127,7 +127,7 @@
           <section class="section"><header class="section__header"><h2 class="section__title">Änderungen in Version 1.3</h2><div class="section__intro">
             <p>Version 1.3 ergänzt generische Faktoren für Internetbox/WLAN-Router, USB-Stick, externe SSD und externe Festplatte auf Basis von BoaviztAPI und ADEME Base Empreinte. EcoDiag/EcoInfo dient als ergänzende Methodik für Inventare und Lebensdauerzuordnung.</p>
             <p>Bei der externen Webcam wird nur die Herstellung berücksichtigt (3,17 kg CO₂e). Strom, Netzwerkverkehr und Videokonferenzdienst werden getrennt berechnet, um Doppelzählungen zu vermeiden.</p>
-            <p>Marokko, Tunesien, das Vereinigte Königreich, Polen, Rumänien und Portugal verwenden die Lebenszyklus-Kohlenstoffintensität ihrer Stromerzeugung im Jahr 2025 von <a href="https://ourworldindata.org/grapher/carbon-intensity-electricity" target="_blank" rel="noopener">Ember, aufbereitet von Our World in Data</a>.</p>
+            <p>Der Strommix jedes Landes entspricht seiner durchschnittlichen Kohlenstoffintensität im Jahr 2025 laut <a href="https://www.electricitymaps.com/" target="_blank" rel="noopener">Electricity Maps</a>, weiterveröffentlicht von <a href="https://developers.thegreenwebfoundation.org/co2js/data/electricity-maps/" target="_blank" rel="noopener">CO2.js</a> unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>-Lizenz.</p>
           </div></header></section>
 
           <section class="section">
@@ -238,15 +238,21 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Land</th><th scope="col" style="padding:.5rem;text-align:right;">kg CO₂ äq. / kWh</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Schweiz</td><td style="padding:.5rem;text-align:right;">0,027</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Frankreich</td><td style="padding:.5rem;text-align:right;">0,052</td></tr>
-                    <tr><td style="padding:.5rem;">Luxemburg</td><td style="padding:.5rem;text-align:right;">0,089</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Österreich</td><td style="padding:.5rem;text-align:right;">0,158</td></tr>
-                    <tr><td style="padding:.5rem;">Spanien</td><td style="padding:.5rem;text-align:right;">0,207</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Belgien</td><td style="padding:.5rem;text-align:right;">0,220</td></tr>
-                    <tr><td style="padding:.5rem;">Italien</td><td style="padding:.5rem;text-align:right;">0,233</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Niederlande</td><td style="padding:.5rem;text-align:right;">0,284</td></tr>
-                    <tr><td style="padding:.5rem;">Deutschland</td><td style="padding:.5rem;text-align:right;">0,420</td></tr>
+                    <tr><td style="padding:.5rem;">Frankreich</td><td style="padding:.5rem;text-align:right;">0,031</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Schweiz</td><td style="padding:.5rem;text-align:right;">0,050</td></tr>
+                    <tr><td style="padding:.5rem;">Portugal</td><td style="padding:.5rem;text-align:right;">0,117</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Spanien</td><td style="padding:.5rem;text-align:right;">0,136</td></tr>
+                    <tr><td style="padding:.5rem;">Österreich</td><td style="padding:.5rem;text-align:right;">0,163</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Vereinigtes Königreich</td><td style="padding:.5rem;text-align:right;">0,176</td></tr>
+                    <tr><td style="padding:.5rem;">Belgien</td><td style="padding:.5rem;text-align:right;">0,180</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Luxemburg</td><td style="padding:.5rem;text-align:right;">0,212</td></tr>
+                    <tr><td style="padding:.5rem;">Niederlande</td><td style="padding:.5rem;text-align:right;">0,253</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Italien</td><td style="padding:.5rem;text-align:right;">0,286</td></tr>
+                    <tr><td style="padding:.5rem;">Rumänien</td><td style="padding:.5rem;text-align:right;">0,300</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Deutschland</td><td style="padding:.5rem;text-align:right;">0,342</td></tr>
+                    <tr><td style="padding:.5rem;">Tunesien</td><td style="padding:.5rem;text-align:right;">0,483</td></tr>
+                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Marokko</td><td style="padding:.5rem;text-align:right;">0,516</td></tr>
+                    <tr><td style="padding:.5rem;">Polen</td><td style="padding:.5rem;text-align:right;">0,565</td></tr>
                   </tbody>
                 </table>
               </div>

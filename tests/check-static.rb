@@ -82,24 +82,18 @@ DEVICE_FILES.each do |relative|
   assert(!script.match?(/201[0-4]/), "équipement 2010-2014 encore présent dans #{relative}")
   assert(!script.include?('"name": "Apple iPhone"'), "ancien iPhone générique encore présent dans #{relative}")
 end
+# Mêmes facteurs, dans le même ordre, quelle que soit la langue.
+factors = DEVICE_FILES.to_h { |relative| [relative, ROOT.join(relative).read.scan(/"(production|usage)": ([\d.]+)/)] }
+factors.each { |relative, values| assert(values.any? && values == factors["devices-en.js"], "facteurs de #{relative} différents de devices-en.js") }
 assert(system("node", "--check", ROOT.join("equipment-additions.js").to_s, out: File::NULL), "syntaxe des équipements invalide")
 
-locations = ROOT.join("location-additions.js").read
-{
-  '"indicator": "ma", "energyMix": 0.5964' => "Maroc",
-  '"indicator": "tn", "energyMix": 0.56029' => "Tunisie",
-  '"indicator": "gb", "energyMix": 0.21741' => "Royaume-Uni",
-  '"indicator": "pl", "energyMix": 0.5886' => "Pologne",
-  '"indicator": "ro", "energyMix": 0.25075' => "Roumanie",
-  '"indicator": "pt", "energyMix": 0.12791' => "Portugal"
-}.each do |factor, country|
-  assert(locations.include?(factor), "facteur électrique manquant pour #{country}")
-end
-assert(locations.scan(/^[ ]{4}(?:en|fr|nl|de|es|it): \{/).length == 6, "six traductions de pays attendues")
-assert(system("node", "--check", ROOT.join("location-additions.js").to_s, out: File::NULL), "syntaxe des localisations invalide")
+mixes = ROOT.join("electricity-mixes.js").read.scan(/"indicator": "(\w+)", "energyMix": ([\d.]+)/).to_h.transform_values(&:to_f)
 calculator_pages = %w[index.html fr/index.html nl/index.html de/index.html es/index.html it/index.html]
 calculator_pages.each do |relative|
-  assert(ROOT.join(relative).read.include?("location-additions.js"), "localisations absentes de #{relative}")
+  content = ROOT.join(relative).read
+  assert(content.include?("electricity-mixes.js"), "mix électriques absents de #{relative}")
+  options = content[/id="select_country">(.*?)<\/select>/m, 1].scan(/value="(\w+)"/).flatten
+  assert(options.sort == mixes.keys.sort, "pays proposés sans mix, ou l'inverse, dans #{relative}")
 end
 methodology_pages = %w[
   about-sustainable-it.html
@@ -110,21 +104,34 @@ methodology_pages = %w[
   it/about-sustainable-it.html
 ]
 methodology_pages.each do |relative|
-  assert(ROOT.join(relative).read.include?("carbon-intensity-electricity"), "source électrique absente de #{relative}")
+  content = ROOT.join(relative).read
+  assert(content.include?("https://www.electricitymaps.com/"), "source électrique absente de #{relative}")
+  table = content[%r{/ kWh</th></tr></thead>(.*?)</table>}m, 1]
+  shown = table.scan(/>(\d[.,]\d+)</).flatten.map { |number| number.tr(",", ".").to_f }
+  assert(shown == mixes.values.sort, "tableau des mix différent de electricity-mixes.js dans #{relative}")
 end
 
 calculator = ROOT.join("calculator.js").read
+ai_models = JSON.parse(ROOT.join("ai-models.js").read[/var aiModels = (.*);/m, 1])
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
+  %w[visio_tool ai_model].each { |id| assert(content.include?(%(id="#{id}_hint" role="status" hidden)), "avertissement #{id} absent de #{relative}") }
   %w[ai_model ai_chat ai_report ai_code].each do |id|
     assert(content.include?(%(for="#{id}")) && content.include?(%(id="#{id}")), "champ #{id} absent ou sans étiquette dans #{relative}")
   end
 end
 methodology_pages.each do |relative|
   content = ROOT.join(relative).read
-  ROOT.join("ai-models.js").read.scan(/"name": "([^"]+)"/).flatten.each do |model|
-    assert(content.include?(model), "modèle #{model} absent des sources de #{relative}")
+  ai_models.each do |model|
+    row = content[%r{<td[^>]*>#{Regexp.escape(model["name"])}</td>(.*?)</tr>}m, 1]
+    assert(row, "modèle #{model["name"]} absent des sources de #{relative}")
+    # Tableau arrondi à trois chiffres significatifs : 0,5 % d'écart au plus.
+    cells = row.scan(%r{<td[^>]*>(.*?)</td>}m).flatten.map { |cell| cell.tr(",", ".").scan(/\d+(?:\.\d+)?/).map(&:to_f) }
+    expected = model.values_at("chat", "report", "code").map(&:uniq)
+    same = cells.map(&:length) == expected.map(&:length) &&
+           cells.flatten.zip(expected.flatten).all? { |shown, value| (shown - value).abs <= value * 0.0051 }
+    assert(same, "valeurs de #{model["name"]} différentes de ai-models.js dans #{relative}")
   end
 end
 assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
@@ -214,6 +221,7 @@ end
 assert(!consent.include?(%q{push("matomocloud")}), "service matomocloud (repli avant consentement) réintroduit")
 assert(consent.include?("fallback: function () {}"), "le service Matomo ne doit rien charger sans consentement")
 assert(stylesheet.include?("#logo img{max-width:100%;height:auto}"), "logo déformé sur mobile")
+assert(stylesheet.include?("results__sum{display:flex;flex-wrap:wrap") && stylesheet.match?(/h1\{[^}]*overflow-wrap:anywhere/), "débordement horizontal à 320 px (RGAA 10.11)")
 
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read

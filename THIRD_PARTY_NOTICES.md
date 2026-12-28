@@ -22,6 +22,10 @@ tarteaucitron.js is copyright AmauriC and is distributed under the MIT License. 
 
 Selected manufacturer Product Carbon Footprint records are adapted from the [Boavizta environmental-footprint-data database](https://github.com/Boavizta/environmental-footprint-data), made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual database contents are licensed under the Database Contents License. MyImpact identifies the adapted entries and documents the calculations applied to them in the README.
 
+## Electricity Maps
+
+The values in `electricity-mixes.js` are the 2025 average carbon intensities published by [Electricity Maps](https://www.electricitymaps.com/). MyImpact extracted 15 countries from [CO2.js 0.19.0](https://github.com/thegreenwebfoundation/co2.js) (`yearly_2025`), which republishes them under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and converted them from grams to kilograms. MyImpact distributes `electricity-mixes.js` under the same licence. See [`LICENSES/ODbL-1.0.txt`](LICENSES/ODbL-1.0.txt).
+
 ## EcoLogits
 
 The values in `ai-models.js` are computed with [EcoLogits 0.12.0](https://github.com/mlco2/ecologits), a library by GenAI Impact distributed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). See [`LICENSES/MPL-2.0.txt`](LICENSES/MPL-2.0.txt). MyImpact distributes `ai-models.js` under the same licence, because its values derive from the EcoLogits model data.
