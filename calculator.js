@@ -33,6 +33,8 @@ var visioTools = [
   // sont des moyennes des trois situations : ces rapports les ramènent à chacune.
   VISIO_CAMERA = 0.403 / 0.237,
   VISIO_AUDIO = 0.403 / 2.6 / 0.237,
+  // Sans outil précisé : médiane des douze valeurs de visioTools, en g par minute.
+  VISIO_MEDIAN = 0.215,
   CO2kmvoiture = window.impactCO2Factors.car,
   CO2kmtrain = window.impactCO2Factors.train,
   CO2kmavion = window.impactCO2Factors.planeMedium;
@@ -233,28 +235,28 @@ document.addEventListener("DOMContentLoaded", function () {
       lifetime = group.querySelector('[data-device-field="lifetime"]').value;
       usage = currentEnergyMix * device.usage * lifetime;
     }
-    setText("device_total_" + id, (usage + device.production).toFixed(2));
-    setText("device_production_" + id, device.production.toFixed(2));
+    // Champ vidé pendant la frappe : un seul appareil.
+    var count = positiveNumber(group.querySelector('[data-device-field="quantity"]').value) || 1;
+    var production = device.production * count;
+    usage *= count;
+    setText("device_total_" + id, (usage + production).toFixed(2));
+    setText("device_production_" + id, production.toFixed(2));
     setText("device_use_" + id, usage.toFixed(2));
-    setText("device_impact_annuel_" + id, Number(lifetime) === 0 ? "0.00" : ((usage + device.production) / lifetime).toFixed(2));
+    setText("device_impact_annuel_" + id, Number(lifetime) === 0 ? "0.00" : ((usage + production) / lifetime).toFixed(2));
     updateTotals();
   }
 
   function updateVisio() {
-    var weekly = 0;
     var annual = 0;
     var key = byId("visio_tool").value;
     var tool = visioTools.filter(function (candidate) {
       return candidate.key === key;
     });
     var hours = byId("visio_hours").value;
-    if (tool.length > 0 && hours !== "") {
-      weekly = positiveNumber(hours) * 60 * tool[0].usage / 1000 *
-        (byId("visio_camera").value === "on" ? VISIO_CAMERA : VISIO_AUDIO);
-      annual = weekly * numWeeks;
+    if (hours !== "") {
+      annual = positiveNumber(hours) * 60 * (tool.length ? tool[0].usage : VISIO_MEDIAN) / 1000 *
+        (byId("visio_camera").value === "on" ? VISIO_CAMERA : VISIO_AUDIO) * numWeeks;
     }
-    showHint("visio_tool", tool.length === 0 && positiveNumber(hours) > 0);
-    setText("impact_visio_weekly", weekly.toFixed(2));
     setText("impact_visio_annuel", annual.toFixed(2));
     updateTotals();
   }
@@ -262,14 +264,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateEmails(event) {
     var field = event.currentTarget;
     var key = field.id.replace("num_", "");
-    var daily = 0;
     var annual = 0;
     if (field.value !== "") {
       var gramsPerEmail = field.id.includes("without") ? 4 : 35;
-      daily = positiveNumber(field.value) * gramsPerEmail / 1000;
-      annual = daily * numWeeks * 5;
+      annual = positiveNumber(field.value) * gramsPerEmail / 1000 * numWeeks * 5;
     }
-    setText("impact_" + key + "_quotidien", daily.toFixed(2));
     setText("impact_" + key + "_annuel", annual.toFixed(2));
     updateTotals();
   }
@@ -278,10 +277,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var hours = byId("surf_hours").value;
     if (hours !== "") {
       var weekly = positiveNumber(hours) * C02navigation_web / 1000;
-      setText("impact_surf_weekly", weekly.toFixed(2));
       setText("impact_surf_annuel", (weekly * numWeeks).toFixed(2));
     } else {
-      setText("impact_surf_weekly", "0");
       setText("impact_surf_annuel", "0");
     }
     updateTotals();
@@ -352,13 +349,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var copy = document.querySelector('.groupe[data-device-id="1"]').cloneNode(true);
     copy.setAttribute("data-device-id", newId);
-    [["model", "model_" + newId], ["lifetime", "lifetime_" + newId]].forEach(function (pair) {
+    [["model", "model_" + newId], ["lifetime", "lifetime_" + newId], ["quantity", "quantity_" + newId]].forEach(function (pair) {
       var field = copy.querySelector('[data-device-field="' + pair[0] + '"]');
       field.id = pair[1];
       field.setAttribute("name", pair[1]);
       var label = copy.querySelector('label[for="' + pair[0] + '"]');
       if (label) label.htmlFor = pair[1];
     });
+    copy.querySelector('[data-device-field="quantity"]').value = 1;
     var remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-device";

@@ -15,7 +15,7 @@ function element(id) {
     id, value: "", textContent: "", nextElementSibling: { firstChild: { textContent: " km " } }, dataset: {}, style: { setProperty() {} },
     classList: { toggle(name, on) { this[name] = on; } },
     appendChild() {},
-    matches: () => id === "model" || id === "lifetime",
+    matches: () => id === "model" || id === "lifetime" || id === "quantity",
     addEventListener(type, listener) { (listeners[type] = listeners[type] || []).push(listener); },
     dispatchEvent(event) {
       event.target = event.currentTarget = this;
@@ -34,11 +34,12 @@ const near = (id, expected) => assert.ok(Math.abs(read(id) - expected) < 0.011, 
 
 const model = byId("model");
 const lifetime = byId("lifetime");
+const quantity = byId("quantity");
 const group = {
   getAttribute: () => "1",
-  querySelector: (selector) => (selector.includes("model") ? model : lifetime)
+  querySelector: (selector) => (selector.includes("model") ? model : selector.includes("quantity") ? quantity : lifetime)
 };
-model.closest = lifetime.closest = () => group;
+model.closest = lifetime.closest = quantity.closest = () => group;
 model.value = "placeholder";
 lifetime.value = "3";
 byId("select_country").value = "fr";
@@ -84,6 +85,10 @@ function choose(type, prefix) {
   choose(1, "Dell Latitude 7450");
   near("device_total_1", 85.58 + 13.5 * 0.031 * 3);
   near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
+  set("quantity", "2");
+  near("device_impact_annuel_1", 2 * (85.58 + 13.5 * 0.031 * 3) / 3);
+  set("quantity", "");
+  near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
   // Le changement de pays recalcule l'équipement.
   set("select_country", "de");
   near("device_use_1", 13.5 * 0.342 * 3);
@@ -98,10 +103,10 @@ function choose(type, prefix) {
   near("impact_emails_with_attachments_annuel", 16.1);
   byId("visio_hours").value = "5";
   byId("visio_camera").value = "on";
+  // Sans outil précisé : médiane des douze outils.
   set("visio_tool", "placeholder");
-  assert.equal(byId("visio_tool_hint").hidden, false);
+  near("impact_visio_annuel", 5 * 60 * 0.215 / 1000 * 0.403 / 0.237 * 46);
   set("visio_tool", "zoom");
-  assert.equal(byId("visio_tool_hint").hidden, true);
   // Caméra allumée : 0,403 / 0,237 ; éteinte : 2,6 fois moins.
   const visio = 5 * 60 * 0.22 / 1000 * 0.403 / 0.237 * 46;
   near("impact_visio_annuel", visio);

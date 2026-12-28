@@ -201,12 +201,12 @@
 }
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228k" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228m" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices-en.js?v=20261218c" defer></script>
     <script src="ai-models.js?v=20261228a" defer></script>
-    <script src="calculator.js?v=20261228g" defer></script>
+    <script src="calculator.js?v=20261228m" defer></script>
     <script src="equipment-additions.js?v=20261228b" defer></script>
     <script src="electricity-mixes.js?v=20261228f" defer></script>
      
@@ -321,6 +321,10 @@
                         </select>
                       </div>
                     </div>
+                    <div class="qThree">
+                      <label class="question" for="quantity">Quantity</label>
+                      <div class="answer"><input type="number" data-device-field="quantity" id="quantity" name="quantity" min="1" value="1"></div>
+                    </div>
                   </div>
                 </fieldset>
                 <button class="add-device" data-remove-label="Remove" type="button">
@@ -360,15 +364,15 @@
                 <div class="groupe">
                   <div class="groupe__inner">
                     <div>
-                      <label for="visio_tool" class="question">Most used video tool </label>
+                      <label for="visio_tool" class="question">Video call tool</label>
                       <div class="answer">
                         <select id="visio_tool">
-                          <option value="placeholder">Choose...</option>
-                        </select><p class="field-hint" id="visio_tool_hint" role="status" hidden>Choose a tool to count these hours.</p>
+                          <option value="placeholder">Several tools</option>
+                        </select>
                       </div>
                     </div>
                     <div class="visio-hours-wrapper">
-                      <label for="visio_hours" class="question">Hours per week</label>
+                      <label for="visio_hours" class="question">Hours of video calls per week</label>
                       <div class="answer">
                         <input type="number" id="visio_hours" min="0">
                       </div>
@@ -390,11 +394,6 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box">
-                  <h3>WEEKLY <span class="block-unit">(kg CO₂e)</span></h3>
-                  <div data-label="Video calls" id="impact_visio_weekly">0</div>
-                  <div data-label="Web" id="impact_surf_weekly">0</div>
-                </div>
                 <div class="box">
                   <h3>ANNUAL <span class="block-unit">(kg CO₂e)</span></h3>
                   <div data-label="Video calls" id="impact_visio_annuel">0</div>
@@ -475,11 +474,6 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box">
-                  <h3>DAILY <span class="block-unit">(kg CO₂e)</span></h3>
-                  <div data-label="Without attachment" id="impact_emails_without_attachments_quotidien">0</div>
-                  <div data-label="With attachment" id="impact_emails_with_attachments_quotidien">0</div>
-                </div>
                 <div class="box">
                   <h3>YEARLY <span class="block-unit">(kg CO₂e)</span></h3>
                   <div data-label="Without attachment" id="impact_emails_without_attachments_annuel">0</div>

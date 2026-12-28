@@ -142,7 +142,7 @@ Chaque facteur est l'intensité carbone moyenne du pays en 2025, d'après [Elect
 | Train (TGV) | 0.00293 kgCO₂e/km |
 | Vol moyen-courrier | 0.184661 kgCO₂e/km |
 
-Les facteurs de visioconférence varient selon la plateforme. Chaque valeur est la moyenne de trois situations mesurées par Greenspector. Le calcul la multiplie par 0,65 en audio seul et par 1,70 avec caméra, soit un rapport de 2,6 entre les deux. Ces coefficients portent sur l'usage du service et ne représentent pas la fabrication de la webcam.
+Les facteurs de visioconférence varient selon la plateforme. Sans outil précisé, le calcul retient la médiane des douze outils, 0,215 g par minute. Chaque valeur est la moyenne de trois situations mesurées par Greenspector. Le calcul la multiplie par 0,65 en audio seul et par 1,70 avec caméra, soit un rapport de 2,6 entre les deux. Ces coefficients portent sur l'usage du service et ne représentent pas la fabrication de la webcam.
 
 ## IA générative
 

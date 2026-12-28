@@ -116,7 +116,8 @@ ai_models = JSON.parse(ROOT.join("ai-models.js").read[/var aiModels = (.*);/m, 1
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
-  %w[visio_tool ai_model].each { |id| assert(content.include?(%(id="#{id}_hint" role="status" hidden)), "avertissement #{id} absent de #{relative}") }
+  assert(content.include?(%(id="ai_model_hint" role="status" hidden)), "avertissement ai_model absent de #{relative}")
+  assert(!content.match?(/visio_tool_hint|impact_visio_weekly|_quotidien"/), "ancien avertissement visio ou case hebdo, quotidien dans #{relative}")
   %w[ai_model ai_chat ai_report ai_code].each do |id|
     assert(content.include?(%(for="#{id}")) && content.include?(%(id="#{id}")), "champ #{id} absent ou sans étiquette dans #{relative}")
   end
@@ -135,7 +136,7 @@ methodology_pages.each do |relative|
   end
 end
 assert(calculator.include?("function positiveNumber"), "validation numérique absente du calculateur")
-assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId]]'), "identifiants d'équipement non uniques")
+assert(calculator.include?('[["model", "model_" + newId], ["lifetime", "lifetime_" + newId], ["quantity", "quantity_" + newId]]'), "identifiants d'équipement non uniques")
 assert(system("node", "--check", ROOT.join("calculator.js").to_s, out: File::NULL), "syntaxe du calculateur invalide")
 DEVICE_FILES.each do |relative|
   path = ROOT.join(relative)
@@ -201,7 +202,7 @@ stylesheet = ROOT.join("stylesheet-inr.css").read
 assert(stylesheet.include?(".block-unit"), "style des unités absent des libellés")
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
-  assert(content.scan('class="block-unit"').length == 11, "11 libellés avec unité attendus dans #{relative}")
+  assert(content.scan('class="block-unit"').length == 9, "9 libellés avec unité attendus dans #{relative}")
 end
 assert(stylesheet.include?('#total_impact::after'), "unités absentes des totaux")
 
@@ -263,7 +264,7 @@ calculator_pages.each do |relative|
   assert(content.include?('id="storage_min"') && content.include?('id="storage_max"'), "fourchette du stockage absente de #{relative}")
   # Total visible pendant la saisie, et chaque résultat nommé.
   assert(content.include?('id="total_bar"') && content.include?("data-remove-label="), "barre de total ou retrait d'équipement absent de #{relative}")
-  assert(content.scan(/data-label="[^"]+"/).length == 12, "résultat sans intitulé dans #{relative}")
+  assert(content.scan(/data-label="[^"]+"/).length == 8, "résultat sans intitulé dans #{relative}")
   assert(content.match?(/<select data-device-field="model"[^>]*><option value="placeholder">/), "choix d'équipement sans option par défaut dans #{relative}")
   assert(content.include?('data-lang-choice="en"'), "choix de l'anglais non mémorisé dans #{relative}")
 end

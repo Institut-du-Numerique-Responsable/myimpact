@@ -5,12 +5,12 @@
     <meta name="description" content="Messen Sie den CO2-Fußabdruck beruflicher digitaler Geräte und Nutzungen mit MyImpact, dem kostenlosen Rechner des europäischen INR- und ISIT-Netzwerks." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228k" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228m" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228g" defer></script>
+    <script src="../calculator.js?v=20261228m" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -302,6 +302,10 @@
                         </select>
                       </div>
                     </div>
+                    <div class="qThree">
+                      <label class="question" for="quantity">Anzahl</label>
+                      <div class="answer"><input type="number" data-device-field="quantity" id="quantity" name="quantity" min="1" value="1"></div>
+                    </div>
                   </div>
                 </fieldset>
                 <button class="add-device" data-remove-label="Entfernen" type="button">
@@ -329,11 +333,11 @@
                 <div class="groupe">
                   <div class="groupe__inner">
                     <div>
-                      <label for="visio_tool" class="question">Häufigstes Videokonferenz-Tool</label>
-                      <div class="answer"><select id="visio_tool"><option value="placeholder">Auswählen...</option></select><p class="field-hint" id="visio_tool_hint" role="status" hidden>Wählen Sie ein Tool, um diese Stunden zu zählen.</p></div>
+                      <label for="visio_tool" class="question">Videokonferenz-Tool</label>
+                      <div class="answer"><select id="visio_tool"><option value="placeholder">Mehrere Tools</option></select></div>
                     </div>
                     <div class="visio-hours-wrapper">
-                      <label for="visio_hours" class="question">Stunden pro Woche</label>
+                      <label for="visio_hours" class="question">Stunden Videokonferenz pro Woche</label>
                       <div class="answer"><input type="number" id="visio_hours" min="0"></div>
                     </div>
                     <div>
@@ -351,7 +355,6 @@
                 <div class="answer"><input type="number" id="surf_hours" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>WÖCHENTLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Video" id="impact_visio_weekly">0</div><div data-label="Web" id="impact_surf_weekly">0</div></div>
                 <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Video" id="impact_visio_annuel">0</div><div data-label="Web" id="impact_surf_annuel">0</div></div>
               </div>
             </div>
@@ -419,7 +422,6 @@
                 <div class="answer"><input type="number" id="num_emails_with_attachments" min="0"></div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>TÄGLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Ohne Anhang" id="impact_emails_without_attachments_quotidien">0</div><div data-label="Mit Anhang" id="impact_emails_with_attachments_quotidien">0</div></div>
                 <div class="box"><h3>JÄHRLICH <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Ohne Anhang" id="impact_emails_without_attachments_annuel">0</div><div data-label="Mit Anhang" id="impact_emails_with_attachments_annuel">0</div></div>
               </div>
             </div>
