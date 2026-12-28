@@ -57,8 +57,8 @@ equipment = ROOT.join("equipment-additions.js").read
   assert(equipment.include?(factor), "facteur manquant pour #{label}")
 end
 assert(equipment.scan(/^[ ]{4}(?:en|fr|nl|de|es|it): \{$/).length == 6, "six traductions d’équipements attendues")
-assert(equipment.include?('"production": 151.201'), "ordinateur portable générique récent absent")
-assert(equipment.include?('"production": 55.401'), "smartphone générique récent absent")
+assert(equipment.include?('"production": window.impactCO2Factors.laptop'), "ordinateur portable générique récent absent")
+assert(equipment.include?('"production": window.impactCO2Factors.smartphone'), "smartphone générique récent absent")
 assert(equipment.include?("including MacBook"), "repère MacBook récent absent")
 assert(equipment.include?("including iPhone"), "repère iPhone récent absent")
 [
@@ -229,7 +229,7 @@ calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.include?('<main id="main">'), "<main> absent de #{relative}")
   assert(content.include?('class="skip-link" href="#main"'), "lien d'évitement absent de #{relative}")
-  assert(content.include?('role="status" aria-live="polite"'), "total non annoncé dans #{relative}")
+  assert(content.include?('id="total_announce" role="status" aria-live="polite"'), "total non annoncé dans #{relative}")
   assert(content.include?('<fieldset class="groupe" data-device-id="1">'), "équipement sans fieldset dans #{relative}")
   assert(content.match?(/Accessibilit|Toegankelijkheid|Barrierefreiheit|Accesibilidad/), "mention d'accessibilité absente de #{relative}")
 end

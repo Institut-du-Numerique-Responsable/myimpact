@@ -10,8 +10,8 @@
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228s" defer></script>
-    <script src="../equipment-additions.js?v=20261228b" defer></script>
+    <script src="../calculator.js?v=20261228t" defer></script>
+    <script src="../equipment-additions.js?v=20261228c" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
@@ -527,7 +527,8 @@
                   <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value" id="total_impact_deplacement"></div><div class="results__variable__name">Reisen</div></div></div>
                 </div>
               </div>
-              <div class="results__total" role="status" aria-live="polite">
+              <p class="sr-only" id="total_announce" role="status" aria-live="polite"></p>
+              <div class="results__total">
                 <div class="results__variable">
                   <div class="results__variable__content"><div class="results__variable__value" id="total_impact"></div><div class="results__variable__name">Mein Gesamteinfluss pro Jahr</div></div>
                 </div>

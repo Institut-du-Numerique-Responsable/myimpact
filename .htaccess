@@ -80,7 +80,7 @@ RewriteRule ^en/?$ https://%{HTTP_HOST}/ [R=301,L]
 # Ils sont versionnés et déployés pour que la production reste identique au
 # dépôt, mais n'ont aucune raison d'être servis.
 RedirectMatch 404 ^/(tools|tests|docs)(/|$)
-RedirectMatch 404 ^/(README|CONTRIBUTING|THIRD_PARTY_NOTICES)\.md$
+RedirectMatch 404 ^/(README(\.fr)?|CONTRIBUTING|THIRD_PARTY_NOTICES)\.md$
 # Fichiers et dossiers cachés à toute profondeur (.github, .gitignore, y compris
 # sous tarteaucitron/), sauf .well-known.
 RedirectMatch 404 (^|/)\.(?!well-known(/|$))

@@ -8,6 +8,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const elements = {};
 const documentListeners = {};
+const windowListeners = {};
 
 function element(id) {
   const listeners = {};
@@ -77,6 +78,7 @@ const context = {
   fetch: () => Promise.reject(new Error("offline"))
 };
 context.window = context;
+context.addEventListener = (type, listener) => { windowListeners[type] = listener; };
 vm.createContext(context);
 // Même ordre que dans les pages.
 ["impactco2-equivalents.js", "devices-en.js", "ai-models.js", "calculator.js", "equipment-additions.js", "electricity-mixes.js"]
@@ -101,6 +103,10 @@ function choose(type, prefix) {
   near("device_total_1", 85.58 + 13.5 * 0.031 * 3);
   near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
   set("quantity", "2");
+  near("device_impact_annuel_1", 2 * (85.58 + 13.5 * 0.031 * 3) / 3);
+  set("quantity", "0");
+  near("device_impact_annuel_1", 0);
+  set("quantity", "1.6");
   near("device_impact_annuel_1", 2 * (85.58 + 13.5 * 0.031 * 3) / 3);
   set("quantity", "");
   near("device_impact_annuel_1", (85.58 + 13.5 * 0.031 * 3) / 3);
@@ -213,6 +219,30 @@ function choose(type, prefix) {
   assert.equal(byId("dot_unit").textContent, "50");
   assert.equal(dots[200].attributes.y1, 8);
   set("deplacement_plane", "1000");
+
+  // Boutons − et + : pas du bouton, arrêt au minimum du champ.
+  const press = (id, add) => {
+    const button = { dataset: { add: String(add) }, parentElement: { querySelector: () => byId(id) }, closest: () => button };
+    documentListeners.click.forEach((listener) => listener({ target: button }));
+  };
+  press("deplacement_train", 100);
+  assert.equal(Number(byId("deplacement_train").value), 1100);
+  near("impact_train_annuel", 1100 * 0.00293);
+  byId("surf_hours").min = "0";
+  set("surf_hours", "0.5");
+  press("surf_hours", -1);
+  assert.equal(Number(byId("surf_hours").value), 0);
+  byId("quantity").min = "1";
+  set("quantity", "1");
+  press("quantity", -1);
+  assert.equal(Number(byId("quantity").value), 1);
+
+  // Saisies remises par le navigateur sans événement : pageshow recalcule tout.
+  byId("surf_hours").value = "10";
+  byId("num_emails_with_attachments").value = "4";
+  windowListeners.pageshow();
+  near("impact_surf_annuel", 8.832);
+  near("impact_emails_with_attachments_annuel", 32.2);
 
   // Une saisie négative ne réduit pas le total.
   set("deplacement_car", "-1000");
