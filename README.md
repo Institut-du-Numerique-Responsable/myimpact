@@ -15,7 +15,11 @@ The calculator reports results in kilograms of carbon-dioxide equivalent (`kgCOâ
 
 Live website: [myimpact.isit-europe.org](https://myimpact.isit-europe.org)
 
-![French MyImpact interface showing equipment selection, manufacturing and usage results, and web-usage inputs](img/myimpact-interface-fr.png)
+![French MyImpact interface showing equipment inputs, the yearly total and its breakdown as coloured dots](img/myimpact-interface-fr.png)
+
+## Version 2.0.0
+
+Version 2.0.0 is the new 2027 version. It redesigns the interface: a field of 200 dots fills up as you type, the results stay visible next to the form, and the layout uses the full width of the screen. Emission factors and formulas are the same as in version 1.4.
 
 ## Version 1.4.0
 
@@ -304,6 +308,7 @@ Written in French, for the team that maintains the site:
 | 1.2 | 2026 | Updated sources, German/Spanish/Italian translations, privacy and SEO work by Guillaume Gallon / INR France |
 | 1.3 | 2026 | Consent, accessibility, validation, tests and additional equipment families |
 | 1.4 | 2026 | Generative AI section (EcoLogits), factors aligned with Impact COâ‚‚, licence rules for integrated projects, 2025 electricity mixes (Electricity Maps) |
+| 2.0 | 2027 | New interface: field of dots, results panel, full-width responsive layout |
 
 MyImpact is maintained by:
 
