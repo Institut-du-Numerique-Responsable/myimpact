@@ -17,6 +17,10 @@ Site en ligne : [myimpact.isit-europe.org](https://myimpact.isit-europe.org)
 
 ![Interface française de MyImpact montrant la saisie des équipements, le total annuel et sa répartition en points de couleur](img/myimpact-interface-fr.png)
 
+## Version 2.0.0
+
+La version 2.0.0 est la nouvelle version 2027. Elle refond l'interface : un champ de 200 points se remplit pendant la saisie, le bilan reste visible à côté du formulaire et la page occupe toute la largeur de l'écran. Les facteurs d'émission et les formules sont ceux de la version 1.4.
+
 ## Version 1.4.0
 
 La version 1.4.0 ajoute une section consacrée à l'IA générative, fondée sur EcoLogits. Elle aligne les facteurs de la voiture, du train et des équipements génériques sur l'API Impact CO₂, et documente l'intégration d'autres projets libres.
@@ -304,6 +308,7 @@ Rédigée en français, pour l'équipe qui maintient le site :
 | 1.2 | 2026 | Mise à jour des sources, traductions allemande/espagnole/italienne, travaux sur la confidentialité et le SEO par Guillaume Gallon / INR France |
 | 1.3 | 2026 | Consentement, accessibilité, validation, tests et nouvelles familles d'équipements |
 | 1.4 | 2026 | Section IA générative (EcoLogits), facteurs alignés sur Impact CO₂, règles de licence pour les projets intégrés, mix électriques 2025 (Electricity Maps) |
+| 2.0 | 2027 | Nouvelle interface : champ de points, panneau de bilan, mise en page adaptative pleine largeur |
 
 MyImpact est maintenu par :
 

@@ -25,7 +25,7 @@ IT
 
 ## Notes & détails des sources utilisées dans le moteur de la Calculatrice NR
 
-Version 1.4 — Actualisation 2026 par ggallon ( INR France ) 
+Version 2.0 — Nouvelle version 2027 par ggallon ( INR France ) 
 
 La calculatrice NR s'appuie sur des données libres et ouvertes. L'objectif est de donner à chacune et chacun la possibilité de calculer son empreinte environnementale numérique dans le cadre de son activité professionnelle.
 
@@ -231,7 +231,7 @@ IT
 
 ## Notes and details of the sources used in the Sustainable IT Calculator engine
 
-Version 1.4 — 2026 update by ggallon ( INR France ) 
+Version 2.0 — New 2027 version by ggallon ( INR France ) 
 
 The Sustainable IT calculator is based on free and open data. The objective is to give everyone the possibility to calculate his or her digital environmental footprint in the context of his or her professional activity.
 
