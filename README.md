@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+🇫🇷 [Lire en français](README.fr.md)
+
 # MyImpact — Digital Environmental Footprint Calculator
 
 MyImpact is a free, open-source, browser-based calculator that helps individuals estimate the annual climate impact of their professional digital equipment, online activities, cloud storage, email and business travel.
