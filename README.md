@@ -136,7 +136,7 @@ Each factor is the average carbon intensity of the country in 2025, from [Electr
 |---|---:|
 | Email without attachment | 4 gCO₂e/message |
 | Email with attachment | 35 gCO₂e/message |
-| Cloud storage | 209.5 gCO₂e/GB/year |
+| Cloud storage | 16.0 gCO₂e/GB/year in France, 48.9 in Europe outside France, 62.7 in the United States |
 | Web browsing | 19.2 gCO₂e/hour |
 | Thermal car | 0.255652 kgCO₂e/km |
 | Train (TGV) | 0.00293 kgCO₂e/km |
@@ -196,7 +196,7 @@ We reread these sources on 28 December 2026. [`docs/sources.md`](docs/sources.md
 - [Apple iPhone 16 Product Environmental Report (2024)](https://www.apple.com/environment/pdf/products/iphone/iPhone_16_and_iPhone_16_Plus_PER_Sept2024.pdf)
 - [Samsung Galaxy S25 Product Environmental Report (2025)](https://www.samsung.com/global/sustainability/landing_hub-file/AZUXQCVKIiwALYMV/Galaxy_S25_Environmental_Report_EN_2503.pdf)
 - [OPPO 2025 Sustainability Report announcement](https://www.oppo.com/en/newsroom/press/oppo-2025-sustainability-report/)
-- [Green Cloud Computing — Umweltbundesamt](https://www.umweltbundesamt.de/publikationen/green-cloud-computing)
+- [Rapport MesoNET - GT GES — GENCI, 2024](https://hal.science/hal-04728710)
 - [EcoLogits](https://ecologits.ai/) and its [source code](https://github.com/mlco2/ecologits)
 - [Greenspector video-conferencing study](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/)
 - [ENERGY STAR](https://www.energystar.gov/)

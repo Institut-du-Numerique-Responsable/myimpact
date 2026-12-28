@@ -99,15 +99,17 @@ Limites : l’entraînement des modèles, le réseau et votre propre équipement
 
 ### À propos du stockage cloud
 
-L'empreinte estimable concernant la manipulation de données dans le cloud reste conditionnée aux études existantes avec des résultats disparates. Nous avons retenu les chiffres de l'étude Green Cloud Computing (2021), utilisée comme référence par la DINUM.
+Nous calculons le stockage à partir du rapport MesoNET (GENCI, 2024) , qui mesure trois services de stockage de la recherche française. Nous retenons le service médian : par Go et par an, 12,2 g CO₂e hors électricité, surtout pour la fabrication des équipements, et 0,122 kWh d’électricité.
 
-Indicateur Valeur utilisée 
+Nous multiplions cette électricité par l’intensité carbone du lieu d’hébergement (Electricity Maps, 2025) : 31 g par kWh en France, 301 g en Irlande, que nous prenons pour le reste de l’Europe, et 414 g aux États-Unis. Résultat par Go et par an : 16 g en France, 49 g ailleurs en Europe, 63 g aux États-Unis.
 
-Stockage cloud 209,5 g CO₂ éq. / Go / an 
+Hébergement Valeur utilisée Fourchette 
 
-Il s'agit d'un indicateur unique quelle que soit la solution cloud utilisée.
+France 16,0 g CO₂ éq. / Go / an 9,7 – 36,2 
+Europe hors France 48,9 g CO₂ éq. / Go / an 26,3 – 94,5 
+États-Unis 62,7 g CO₂ éq. / Go / an 33,2 – 118,9 
 
-Source : Green Cloud Computing — Umweltbundesamt (2021) .
+La fourchette va du service le plus récent du rapport au plus ancien : de 26 à 95 g en Europe. Le matériel pèse donc plus que le pays. Ces services stockent des données de recherche sur disques durs : un cloud grand public peut s’en écarter. Jusqu’en décembre 2026, MyImpact utilisait 209,5 g ( Green Cloud Computing — Umweltbundesamt (2021) ).
 
 ### À propos de la navigation web
 
@@ -163,6 +165,8 @@ Les informations complémentaires, comme votre pays de résidence, demandées da
 ### Vérification des sources
 
 Nous avons relu les sources de chaque facteur le 28 décembre 2026 et corrigé trois écarts : l’empreinte moyenne en France (8,3 t CO₂ éq. par personne en 2025, au lieu de 9,9 t), la navigation web (19,2 g par heure, au lieu de 10 g) et le calcul de la visioconférence, qui surestimait ce poste d’environ 50 %.
+
+Le même jour, nous avons remplacé le facteur de stockage cloud (209,5 g par Go et par an) par un calcul fondé sur le rapport MesoNET de 2024 et sur le lieu d’hébergement. L’ancien facteur dépassait toutes les valeurs de ce rapport.
 
 Trois limites restent :
 
@@ -301,15 +305,17 @@ Limits: model training, network transfer and your own device are excluded. OpenA
 
 ### About cloud storage
 
-The carbon footprint associated with data manipulation in the cloud is subject to studies with disparate results. We have chosen to use the figures from the Green Cloud Computing study (2021) based on the work of Umweltbundesamt (the German federal environment agency), which provides a rational approach to the subject and is used as a reference by DINUM.
+We calculate storage from the MesoNET report (GENCI, 2024) , which measures three storage services run by French research centres. We use the median service: per GB and per year, 12.2 g CO₂e excluding electricity, mostly equipment manufacturing, and 0.122 kWh of electricity.
 
-Indicator Value used 
+We multiply this electricity by the carbon intensity of the hosting location (Electricity Maps, 2025): 31 g per kWh in France, 301 g in Ireland, which stands for the rest of Europe, and 414 g in the United States. Result per GB and per year: 16 g in France, 49 g elsewhere in Europe, 63 g in the United States.
 
-Cloud storage 209.5 g CO₂ eq. / GB / year 
+Hosting Value used Range 
 
-This is a single indicator regardless of the cloud solution used.
+France 16.0 g CO₂ eq. / GB / year 9.7 – 36.2 
+Europe outside France 48.9 g CO₂ eq. / GB / year 26.3 – 94.5 
+United States 62.7 g CO₂ eq. / GB / year 33.2 – 118.9 
 
-Source: Green Cloud Computing — Umweltbundesamt (2021) .
+The range runs from the most recent service in the report to the oldest: 26 to 95 g in Europe. Hardware therefore weighs more than the country. These services store research data on hard drives: a consumer cloud may differ. Until December 2026, MyImpact used 209.5 g ( Green Cloud Computing — Umweltbundesamt (2021) ).
 
 ### About web browsing
 
@@ -365,6 +371,8 @@ Additional information, such as your country of residence, requested as part of 
 ### Source verification
 
 We reread the source of each factor on 28 December 2026 and corrected three gaps: the average footprint in France (8.3 t CO₂ eq. per person in 2025, instead of 9.9 t), web browsing (19.2 g per hour, instead of 10 g) and the video conferencing calculation, which overestimated this item by about 50%.
+
+On the same day, we replaced the cloud storage factor (209.5 g per GB and per year) with a calculation based on the 2024 MesoNET report and on the hosting location. The former factor exceeded every value in that report.
 
 Three limits remain:
 

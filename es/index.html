@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228f" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="devices.js?v=20261218c" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228e" defer></script>
+    <script src="../calculator.js?v=20261228f" defer></script>
     <script src="../equipment-additions.js?v=20261228b" defer></script>
     <script src="../electricity-mixes.js?v=20261228b" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -390,15 +390,18 @@
               <h2 class="section__title">Almacenamiento en la nube</h2>
               <div class="section__intro">
                 <p>La huella que podemos estimar para el manejo de datos en la nube sigue sujeta a estudios existentes con resultados dispares.</p>
-                <details class="more"><summary>Más información<span class="sr-only"> – Almacenamiento en la nube</span></summary><p>Hemos elegido utilizar las cifras del <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="estudio Green Cloud Computing (2021) - Nueva pestaña">estudio Green Cloud Computing (2021)</a> basado en los trabajos de Umweltbundesamt (la Agencia Federal de Medio Ambiente alemana) que permite un enfoque racional del tema, utilizado como referencia por DINUM (209,5 g CO<sub>2</sub> / GB / año).</p></details>
+                <details class="more"><summary>Más información<span class="sr-only"> – Almacenamiento en la nube</span></summary><p>Calculamos el almacenamiento a partir del <a href="https://hal.science/hal-04728710" target="_blank" title="informe MesoNET (GENCI, 2024) - Nueva pestaña">informe MesoNET (GENCI, 2024)</a>, que mide tres servicios de almacenamiento de centros de investigación franceses. Usamos el servicio mediano: por GB y por año, 12,2 g CO<sub>2</sub>e sin electricidad, sobre todo por la fabricación de los equipos, y 0,122 kWh de electricidad.</p><p>Multiplicamos esta electricidad por la intensidad de carbono del lugar de alojamiento (Electricity Maps, 2025): 31 g por kWh en Francia, 301 g en Irlanda, que representa al resto de Europa, y 414 g en Estados Unidos. Resultado por GB y por año: 16 g en Francia, 49 g en el resto de Europa, 63 g en Estados Unidos.</p><p>El intervalo va del servicio más reciente del informe al más antiguo: de 26 a 95 g en Europa. El equipo pesa por tanto más que el país. Estos servicios guardan datos de investigación en discos duros: una nube para particulares puede diferir. Hasta diciembre de 2026, MyImpact utilizaba 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="estudio Green Cloud Computing (2021) - Nueva pestaña">estudio Green Cloud Computing (2021)</a>).</p></details>
               </div>
             </header>
             <div class="section__main">
               <div class="input_part">
                 <label for="storage_google" class="question">Mi almacenamiento en la nube en Gb</label>
                 <div class="answer"><input type="number" id="storage_google" min="0"></div>
+                <label class="question" for="storage_region">Mis datos están alojados</label>
+                <div class="answer"><select id="storage_region" name="storage_region"><option value="fr">en Francia</option><option value="ie" selected>en el resto de Europa</option><option value="us">en Estados Unidos</option></select></div>
               </div>
-              <div class="boxes"><div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div id="storage_google_annuel"></div></div></div>
+              <div class="boxes"><div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div id="storage_google_annuel"></div>
+<p style="padding-top:1rem;font-size:1.4rem;">Intervalo: de <span id="storage_min">0</span> a <span id="storage_max">0</span></p></div></div>
             </div>
           </section>
           <section id="emails" class="section">

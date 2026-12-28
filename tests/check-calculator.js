@@ -112,8 +112,17 @@ function choose(type, prefix) {
   set("surf_hours", "10");
   near("impact_surf_annuel", 10 * 19.2 / 1000 * 46);
   set("storage_google", "100");
-  near("storage_google_annuel", 20.95);
-  const digital = 9.2 + 16.1 + visio + 8.832 + 20.95;
+  const stored = (level, mix) => 100 * ([0.0078, 0.0122, 0.0295][level] + [0.0614, 0.122, 0.216][level] * mix);
+  byId("storage_region").value = "fr";
+  set("storage_google", "100");
+  near("storage_google_annuel", stored(1, 0.031));
+  byId("storage_region").value = "ie";
+  set("storage_google", "100");
+  const storage = stored(1, 0.301);
+  near("storage_google_annuel", storage);
+  near("storage_min", stored(0, 0.301));
+  near("storage_max", stored(2, 0.301));
+  const digital = 9.2 + 16.1 + visio + 8.832 + storage;
   near("total_impact_numerique", digital);
 
   // IA : 20 conversations et 1 rapport par jour, 230 jours, milieu de la fourchette.

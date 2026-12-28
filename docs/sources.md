@@ -18,7 +18,7 @@ Trois statuts :
 | Visioconférence, par minute | 0,16 à 0,42 g CO₂e selon l'outil | `calculator.js` | [Greenspector, 2021](https://greenspector.com/fr/quelle-application-mobile-de-visioconference-pour-reduire-votre-impact-edition-2021/) | Trois valeurs sur douze confirmées, voir 2 |
 | Visioconférence, situation | × 0,65 en audio seul, × 1,70 avec caméra | `calculator.js` | Greenspector, 2021 | Corrigé, voir 2 |
 | Navigation web | 19,2 g CO₂e par heure | `calculator.js` | [Nos Gestes Climat](https://nosgestesclimat.fr/documentation/num%C3%A9rique/internet) | Corrigé, voir 3 |
-| Stockage cloud | 209,5 g CO₂e par Go et par an | `calculator.js` | [Umweltbundesamt, Green Cloud Computing, 2021](https://www.umweltbundesamt.de/publikationen/green-cloud-computing) | Confirmé, mais une source scientifique donnerait bien moins, voir 4 |
+| Stockage cloud | 12,2 g CO₂e et 0,122 kWh par Go et par an, électricité au mix du lieu d'hébergement. Soit 16,0 g en France, 48,9 g en Europe hors France, 62,7 g aux États-Unis | `calculator.js`, `electricity-mixes.js` | [Rapport MesoNET, GENCI, 2024](https://hal.science/hal-04728710) et Electricity Maps 2025 | Corrigé, voir 4 |
 | IA générative | 0,05 à 768 g CO₂e par usage | `ai-models.js` | [EcoLogits 0.12.0](https://github.com/mlco2/ecologits) | Confirmé : 0.12.0 reste la dernière version publiée sur PyPI |
 | Voiture thermique | 0,2557 kg CO₂e par km | `impactco2-equivalents.js` | [API Impact CO₂](https://impactco2.fr/doc/api), ADEME | Confirmé : valeur de repli identique à l'API |
 | Train (TGV) | 0,00293 kg CO₂e par km | `impactco2-equivalents.js` | API Impact CO₂ | Confirmé |
@@ -58,15 +58,55 @@ Deux limites restent :
 - Greenspector attribue 72 % de l'impact à l'appareil de l'utilisateur. La rubrique « Équipements » compte déjà cet appareil : une partie de l'impact apparaît deux fois.
 - La mesure porte sur un smartphone de 2016, alors que la plupart des réunions professionnelles passent par un ordinateur.
 
+Un rapport scientifique permet de situer ces valeurs (Berthoud et Ficher, EcoInfo et RENATER, 2022, [hal-03605638](https://hal.science/hal-03605638)). Il étudie une heure de visioconférence sur le service Rendez-vous de RENATER, entre deux personnes à Paris et à Grenoble, chacune sur un ordinateur portable avec écran :
+
+- 226,5 g CO₂e avec caméra et 146,2 g sans caméra, pour les deux participants, soit 113 g et 73 g par personne ;
+- 96 % de ce total vient des équipements des deux utilisateurs, fabrication et électricité comprises ;
+- le centre de données, le réseau et la maintenance pèsent 9,9 g avec caméra, soit environ 5 g par personne et par heure.
+
+MyImpact compte 6 à 43 g par personne et par heure selon l'outil et la caméra. Cette valeur se situe entre les deux lectures du rapport : au-dessus de la part du service seul, en dessous du total avec équipements. Le rapport ne distingue pas les outils et ne détaille pas le service seul sans caméra : nous gardons donc les valeurs de Greenspector. Le rapport recense lui-même des estimations publiées qui vont de quelques grammes à plusieurs kilogrammes par heure.
+
 La documentation citait aussi une étude de l'université de Nouvelle-Galles du Sud (Ong, Moors et Sivaraman). Aucun facteur de MyImpact n'en provient.
 
 ### 3. Navigation web : valeur alignée sur la source
 
 Nos Gestes Climat utilisait 10 g CO₂e par heure en 2022. Son modèle retient aujourd'hui la moyenne de deux scénarios de l'étude ADEME et Arcom d'octobre 2024 : 8,69 g par heure pour l'écoute de musique et 29,66 g par heure pour la vidéo en haute définition, sur smartphone et réseau mobile. Cette moyenne vaut 19,2 g par heure. Nos Gestes Climat la qualifie lui-même d'hypothèse forte. MyImpact utilise 19,2 g depuis le 28 décembre 2026. Nous n'avons trouvé aucune publication scientifique sur arXiv ou HAL qui chiffre une heure de navigation.
 
-### 4. Stockage cloud : une moyenne de quatre centres de données allemands
+### 4. Stockage cloud : nouveau calcul, résultat divisé par quatre
 
-L'étude mesure quatre centres de données : 166, 181, 211 et 280 kg CO₂e par téraoctet et par an. MyImpact utilise leur moyenne, 209,5. Les auteurs précisent que ces résultats ne se généralisent pas à tous les services de stockage. Un rapport du CNRS donnerait des valeurs six à quatorze fois plus basses : voir « Publications scientifiques consultées ».
+Jusqu'au 28 décembre 2026, MyImpact comptait 209,5 g CO₂e par Go et par an. Cette valeur est la moyenne de quatre centres de données allemands (166, 181, 211 et 280 kg par téraoctet et par an) mesurés par l'[Umweltbundesamt en 2021](https://www.umweltbundesamt.de/publikationen/green-cloud-computing). Ses auteurs précisent que ces résultats ne se généralisent pas.
+
+Nous l'avons remplacée par un calcul fondé sur le [rapport MesoNET](https://hal.science/hal-04728710) (Guennebaud, Berthoud, Benaben, Guérin, Leoni, Odunlami, GENCI, 2024, licence CC BY 4.0). Ce rapport mesure trois services de stockage de la recherche française, avec le mix électrique français de 2022 :
+
+| Service | Mise en service | Réplication | PUE | Durée de vie | g CO₂e par Go et par an | Part de l'électricité | Wh par Go et par an |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GRICAD Summer | non précisée | 3 | 1,4 | 7 ans | environ 41 | 28 % | environ 216 |
+| MCIA iRODS | 2021 | 2 | 1,53 | 6 ans | environ 18,5 | 34 % | environ 122 |
+| Saclay | 2023 | 3 | 1,5 | 7 ans | environ 11,0 | 29 % | environ 61,4 |
+
+Le périmètre couvre la fabrication et l'usage des serveurs, du réseau, de l'alimentation et du refroidissement. Les auteurs amortissent l'empreinte sur tout le volume stocké pendant la vie des serveurs, avec un taux de remplissage moyen supposé de 46 %. Ils estiment la fabrication avec l'outil de Boavizta, majoré de 45 %.
+
+**Notre calcul.** Le rapport ne publie pas la part hors électricité. Nous la déduisons : total × (1 − part de l'électricité). Nous gardons la consommation en Wh et nous la multiplions par l'intensité carbone du lieu d'hébergement, d'après Electricity Maps 2025 : 31 g par kWh en France, 301 g en Irlande, 414 g aux États-Unis.
+
+| Service | Part hors électricité | kWh par Go et par an | France | Europe hors France | États-Unis |
+|---|---:|---:|---:|---:|---:|
+| Saclay (bas de la fourchette) | 7,8 g | 0,0614 | 9,7 g | 26,3 g | 33,2 g |
+| MCIA (valeur affichée) | 12,2 g | 0,122 | 16,0 g | 48,9 g | 62,7 g |
+| GRICAD Summer (haut de la fourchette) | 29,5 g | 0,216 | 36,2 g | 94,5 g | 118,9 g |
+
+MyImpact affiche le service médian et, en dessous, la fourchette entre les deux autres. Pour 100 Go hébergés en Europe hors France : 4,89 kg par an, fourchette de 2,63 à 9,45 kg, contre 20,95 kg avec l'ancien facteur.
+
+**Choix que nous avons faits, et leurs limites :**
+
+- Ces trois lignes sont notre calcul à partir du rapport. Les auteurs n'ont pas publié de valeur par pays.
+- L'Irlande représente « l'Europe hors France ». De grands fournisseurs y ont des centres de données, mais son électricité est plus carbonée que la moyenne de l'Union européenne (environ 213 g par kWh en 2024 d'après Ember). Ce choix majore le résultat pour beaucoup d'hébergements européens.
+- La personne qui remplit le calculateur ignore souvent où sont ses données. « Europe hors France » est le choix par défaut.
+- Le matériel pèse plus que le pays : l'écart est de 3,6 entre le service le plus ancien et le plus récent, de 1,3 entre l'Irlande et les États-Unis.
+- Les trois services stockent des données de recherche sur disques durs, dans des centres dont le PUE va de 1,4 à 1,53. Un cloud grand public utilise d'autres matériels, d'autres taux de réplication et un PUE souvent plus bas. Nous ne savons pas dire dans quel sens va l'écart.
+- Le taux de remplissage de 46 % est une hypothèse des auteurs, faute de mesure.
+- L'ancien facteur de 209,5 g dépasse toutes les valeurs du tableau, y compris le service le plus ancien avec le mix américain. Le poste « Stockage cloud » baisse donc d'un facteur quatre environ. Nous assumons ce changement et le signalons sur la page méthodologie.
+
+Un premier rapport du CNRS et de GRICAD (Charret, Arnaud, Berthoud et coauteurs, 2020, [hal-03573790](https://hal.science/hal-03573790)) donnait 12,3 g, 11,7 g et 37,9 g par Go et par an pour trois services de Grenoble, dont Summer. Le rapport MesoNET réévalue Summer à 41 g environ avec la nouvelle méthode. Nous retenons donc le plus récent.
 
 ### 5. Empreinte moyenne en France : 8,3 t
 
@@ -94,18 +134,19 @@ Le 28 décembre 2026, nous avons interrogé arXiv et HAL sur six sujets : e-mail
 | Sujet | Publication | Apport | Lecture |
 |---|---|---|---|
 | E-mail | Corlay, Bekri, Pelcat, Péralta et coauteurs, « All LCA models are wrong. Are some of them useful? », 2026, [arXiv:2604.06290](https://arxiv.org/abs/2604.06290) | Les chiffres courants de 4 à 50 g par e-mail mêlent la consommation fixe des infrastructures et le coût d'un message de plus. L'empreinte marginale d'un e-mail sans pièce jointe serait inférieure de plusieurs ordres de grandeur. L'article ne propose pas de valeur de remplacement. | Passage lu |
-| Visioconférence | Berthoud et Ficher, « Évaluation de l'empreinte carbone d'une visioconférence entre deux utilisateurs du service Rendez-vous », 2022, [hal-03605638](https://hal.science/hal-03605638) | Rapport EcoInfo et RENATER. D'après un résumé tiers, l'empreinte varie de quelques grammes à plusieurs kilogrammes par heure selon les équipements. | Texte non lu |
-| Stockage | Charret, Arnaud, Berthoud et coauteurs, « Estimation de l'empreinte carbone du stockage de données », 2020, [hal-03573790](https://hal.science/hal-03573790) | Rapport CNRS et GRICAD. Une source tierce lui attribue 15 à 35 g CO₂e par Go et par an, contre 209,5 g dans MyImpact. | Texte non lu |
+| Visioconférence | Berthoud et Ficher, « Évaluation de l'empreinte carbone d'une visioconférence entre deux utilisateurs du service Rendez-vous », 2022, [hal-03605638](https://hal.science/hal-03605638) | Rapport EcoInfo et RENATER. Une heure entre deux personnes, à Paris et à Grenoble, sur ordinateur portable avec écran : 226,5 g CO₂e avec caméra et 146,2 g sans caméra, pour les deux participants. Les équipements des utilisateurs pèsent 96 % du total. | Texte lu |
+| Stockage | Charret, Arnaud, Berthoud et coauteurs, « Estimation de l'empreinte carbone du stockage de données », 2020, [hal-03573790](https://hal.science/hal-03573790) | Rapport CNRS et GRICAD sur trois services de stockage de l'université de Grenoble. Stocker 1 Go pendant un an émet 12,3 ± 2,0 g CO₂e sur un stockage temporaire de calcul, 11,7 ± 1,5 g sur un stockage froid et 37,9 g sur un stockage froid répliqué dans trois centres de données, avec sauvegardes. MyImpact utilise 209,5 g. | Texte lu |
+| Stockage | Guennebaud, Berthoud, Benaben, Guérin, Leoni et Odunlami, « Rapport MesoNET - GT GES », GENCI, 2024, [hal-04728710](https://hal.science/hal-04728710) | Trois services de stockage de mésocentres français : environ 41, 18,5 et 11,0 g CO₂e par Go et par an, avec la part de l'électricité et la consommation en Wh. Source du calcul de stockage de MyImpact. | Texte lu |
 | Stockage | Posani, Paccoia et Moschettini, « The carbon footprint of distributed cloud storage », 2018, [arXiv:1803.06973](https://arxiv.org/abs/1803.06973) | Compare stockage centralisé et distribué en énergie par téraoctet. Aucun facteur par Go directement utilisable. | Parcouru |
 | Vidéo en ligne | Moulierac, Urvoy-Keller, Dinuzzi et Ma, « What is the carbon footprint of one hour of video streaming? », 2023, [hal-04069500](https://hal.science/hal-04069500) | Rapproche cinq modèles : 60 à 400 g CO₂e par heure avec le mix électrique mondial moyen. MyImpact ne compte pas la vidéo en ligne. | Résumé lu |
 | Transmission de données | Ficher, Berthoud, Ligozat et coauteurs, « Évaluation de l'empreinte carbone de la transmission d'un gigaoctet de données sur le réseau RENATER », 2021, [hal-04197870](https://hal.science/hal-04197870) | Méthode d'allocation sur un réseau de recherche. MyImpact n'utilise pas de facteur par gigaoctet transmis. | Parcouru |
 | Navigation web | Aucune publication trouvée | | |
 
-Aucun facteur de MyImpact ne provient encore de ces publications. Deux décisions restent à prendre après lecture complète des rapports : remplacer le facteur de stockage par celui du CNRS, et revoir ou retirer les valeurs par e-mail.
+Le calcul du stockage cloud vient du rapport MesoNET. Aucun autre facteur de MyImpact ne provient de ces publications. Une décision reste à prendre : revoir ou retirer les valeurs par e-mail.
 
 ## Ce que nous n'avons pas pu vérifier
 
-- Le texte complet des rapports déposés sur HAL : téléchargement automatique refusé.
+- Le texte complet de deux rapports déposés sur HAL (vidéo en ligne, transmission de données) : téléchargement automatique refusé. Nous avons lu ceux sur le stockage et la visioconférence.
 
 - Le guide ADEME de septembre 2022 pour les e-mails : téléchargement refusé.
 - Neuf des douze valeurs de visioconférence : publiées en images.

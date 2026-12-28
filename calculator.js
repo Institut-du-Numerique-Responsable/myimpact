@@ -1,4 +1,4 @@
-/* globals deviceTypes, aiModels, countries */
+/* globals deviceTypes, aiModels, countries, storageMixes */
 
 // Calculateur MyImpact, commun aux six langues, sans dépendance.
 // Chaque langue fournit ses équipements dans devices.js (devices-en.js à la
@@ -22,7 +22,10 @@ var visioTools = [
     {"key": "discord", "name": "Discord", "usage": 0.42}
   ],
   numWeeks = 46,
-  CO2GigaByteCloud = 0.2095,
+  // Rapport MesoNET hal-04728710, trois services de stockage, par Go et par an :
+  // fixed = part hors électricité en kg CO2e, kwh = électricité, PUE compris.
+  // Valeur affichée : service médian (MCIA). Fourchette : Saclay à GRICAD Summer.
+  STORAGE = [{fixed: 0.0078, kwh: 0.0614}, {fixed: 0.0122, kwh: 0.122}, {fixed: 0.0295, kwh: 0.216}],
   // Nos Gestes Climat : moyenne de deux scénarios de l'étude ADEME-Arcom 2024.
   C02navigation_web = 19.2, // g CO2 eq / heure
   // Greenspector 2021, moyennes d'une minute : 0,237 g sur trois situations,
@@ -303,8 +306,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateStorage() {
-    var value = byId("storage_google").value;
-    setText("storage_google_annuel", value !== "" ? (positiveNumber(value) * CO2GigaByteCloud).toFixed(2) : "0");
+    var size = positiveNumber(byId("storage_google").value) || 0;
+    var mix = storageMixes[byId("storage_region").value];
+    ["storage_min", "storage_google_annuel", "storage_max"].forEach(function (id, level) {
+      setText(id, size ? (size * (STORAGE[level].fixed + STORAGE[level].kwh * mix)).toFixed(2) : "0");
+    });
     updateTotals();
   }
 
@@ -405,6 +411,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   byId("surf_hours").addEventListener("change", updateSurf);
   byId("storage_google").addEventListener("change", updateStorage);
+  byId("storage_region").addEventListener("change", updateStorage);
   byId("num_emails_without_attachments").addEventListener("change", updateEmails);
   byId("num_emails_with_attachments").addEventListener("change", updateEmails);
   byId("deplacement_plane").addEventListener("change", travelUpdater("plane", function () { return CO2kmavion; }));

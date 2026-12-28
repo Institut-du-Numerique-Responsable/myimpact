@@ -20,3 +20,6 @@ var countries = [
   {"indicator": "ro", "energyMix": 0.3},
   {"indicator": "pt", "energyMix": 0.117}
 ];
+// Lieux d'hébergement proposés pour le stockage cloud, même source et même année.
+// "ie" (Irlande) représente l'Europe hors France.
+var storageMixes = {"fr": 0.031, "ie": 0.301, "us": 0.414};

@@ -64,6 +64,11 @@ republie. Reprendre les 15 pays du dernier `yearly_<année>` du paquet
 `THIRD_PARTY_NOTICES.md`. Changer le `?v=` dans les six pages d'accueil. Le test
 compare les tableaux des pages au fichier.
 
+Reporter aussi la France, l'Irlande et les États-Unis dans `storageMixes`, à la
+fin du même fichier : le calcul du stockage cloud les utilise. Mettre à jour les
+valeurs par Go dans les six pages d'accueil, les six pages « Sources & détails »,
+les deux README et `docs/sources.md`.
+
 `ADEME_FRENCH_MIX`, dans `impactco2-equivalents.js`, est le mix de l'ADEME : ne
 pas l'aligner sur Electricity Maps.
 

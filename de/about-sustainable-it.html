@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Quellen &amp; Berechnungsdetails" />
     <meta name="twitter:description" content="Notizen und Details zu den Quellen und Werten, die im MyImpact Nachhaltige IT Kalkulator verwendet werden." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228e" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228f" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -188,13 +188,17 @@
             <header class="section__header">
               <h2 class="section__title">Über Cloud-Speicher</h2>
               <div class="section__intro">
+                <p>Wir berechnen die Speicherung anhand des <a href="https://hal.science/hal-04728710" target="_blank" title="MesoNET-Berichts (GENCI, 2024) - Neuer Tab">MesoNET-Berichts (GENCI, 2024)</a>, der drei Speicherdienste französischer Forschungszentren misst. Wir verwenden den mittleren Dienst: pro GB und Jahr 12,2 g CO₂e ohne Strom, vor allem für die Herstellung der Geräte, und 0,122 kWh Strom.</p>
+                <p>Wir multiplizieren diesen Strom mit der CO₂-Intensität des Hosting-Standorts (Electricity Maps, 2025): 31 g pro kWh in Frankreich, 301 g in Irland, das für das übrige Europa steht, und 414 g in den USA. Ergebnis pro GB und Jahr: 16 g in Frankreich, 49 g im übrigen Europa, 63 g in den USA.</p>
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
-                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Indikator</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert</th></tr></thead>
+                  <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Hosting</th><th scope="col" style="padding:.5rem;text-align:right;">Verwendeter Wert</th><th scope="col" style="padding:.5rem;text-align:right;">Spanne</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Cloud-Speicher</td><td style="padding:.5rem;text-align:right;">209,5 g CO₂ äq. / GB / Jahr</td></tr>
+                    <tr><td style="padding:.5rem;">Frankreich</td><td style="padding:.5rem;text-align:right;">16,0 g CO₂ äq. / GB / Jahr</td><td style="padding:.5rem;text-align:right;">9,7 – 36,2</td></tr>
+                    <tr><td style="padding:.5rem;">Europa ohne Frankreich</td><td style="padding:.5rem;text-align:right;">48,9 g CO₂ äq. / GB / Jahr</td><td style="padding:.5rem;text-align:right;">26,3 – 94,5</td></tr>
+                    <tr><td style="padding:.5rem;">USA</td><td style="padding:.5rem;text-align:right;">62,7 g CO₂ äq. / GB / Jahr</td><td style="padding:.5rem;text-align:right;">33,2 – 118,9</td></tr>
                   </tbody>
                 </table>
-                <p>Quelle: <a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>.</p>
+                <p>Die Spanne reicht vom neuesten Dienst des Berichts bis zum ältesten: 26 bis 95 g in Europa. Die Hardware wiegt also schwerer als das Land. Diese Dienste speichern Forschungsdaten auf Festplatten: Eine Cloud für Privatkunden kann davon abweichen. Bis Dezember 2026 verwendete MyImpact 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>).</p>
               </div>
             </header>
           </section>
