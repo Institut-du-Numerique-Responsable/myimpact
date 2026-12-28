@@ -94,3 +94,47 @@ html{scroll-padding-bottom:9rem}
 #data>.section{grid-column:1}
 .summary{grid-column:2;grid-row:1/span 6;position:sticky;top:2rem;margin:3rem 2rem 0 0}
 }
+/* Premier écran (2026-12-28) : introduction et sommaire repliés, bilan resserré */
+.direct-access{display:block;background:none;margin:0;padding:0;min-width:0}
+.direct-access .more{padding-top:0}
+.direct-access__list{display:flex;flex-wrap:wrap;column-gap:2.5rem;padding-top:.5rem;margin:0}
+.results__equivalents__item .results__variable{padding:1.4rem 2rem}
+.results__equivalents__item .results__variable__icon{width:4.4rem;height:4.4rem}
+.results__variable__value{font-size:2.4rem}
+@media only screen and (min-width:998px){#header_text .more{padding-top:.4rem}
+.results{padding-top:3.5rem;padding-bottom:3.5rem}
+.results__title{font-size:3rem;margin-bottom:3rem}
+.results__grid__item{padding-top:1.5rem;padding-bottom:1.5rem}
+.results__sum .results__variable,.results__total .results__variable{padding:1.8rem 2.5rem}
+.pie{width:11rem;height:11rem}
+.pie__value{font-size:2.4rem}
+.results__chart__legend{padding-top:1.2rem}
+.results__equivalents__title{font-size:2rem;padding-top:1rem}
+}
+/* Lisibilité du formulaire (2026-12-28) : libellés plus grands, visio alignée sur la grille */
+.question{font-size:1.5rem;font-weight:500;line-height:1.35}
+@media only screen and (min-width:998px){.section.is-empty .boxes{max-height:0;overflow:hidden}
+#online .groupe,#online .groupe__inner,#online .groupe__inner>div{display:contents}
+#online .groupe__inner .question,#online .groupe__inner .answer{padding-bottom:0}
+.visio-hours-wrapper .question{white-space:normal}
+#visio_tool,#visio_camera{min-width:0;width:100%}
+#visio_hours{max-width:12rem}
+.box{flex:0 0 auto;min-width:12rem}
+}
+/* Modernisation (2026-12-28) : casse de phrase, chiffres alignés, aplats sans dégradé */
+h1,.section__title{text-wrap:balance}
+.section__intro p{text-wrap:pretty}
+.box h3{text-transform:lowercase;font-size:1.3rem;font-weight:600;margin-bottom:1rem}
+.box h3::first-letter{text-transform:uppercase}
+.box>div,.breakdown,.results__variable__value,#total_bar{font-variant-numeric:tabular-nums}
+.box>div{font-size:1.8rem;font-weight:700}
+.box [data-label]::before{font-weight:500}
+.device-title{text-transform:none;font-size:1.3rem}
+.results__variable.-theme-blue{background:#075985}
+.results__variable.-theme-emerald{background:#065f46}
+.results__variable.-theme-indigo{background:#4338ca}
+.results__variable.-theme-rose{background:#be123c}
+.results__variable.-theme-yellow{background:#854d0e}
+.results__variable__value{letter-spacing:0}
+select{padding-right:4.5rem;text-overflow:ellipsis}
+@media only screen and (min-width:998px){:is(#online,#ai,#cloud,#emails,#business-trips) .input_part{grid-template-columns:minmax(0,1fr) 26rem}}
