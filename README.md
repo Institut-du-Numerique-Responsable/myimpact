@@ -312,6 +312,7 @@ Written in French, for the team that maintains the site:
 | [`docs/deploiement.md`](docs/deploiement.md) | Publishing to production, post-deployment checks, rollback, prod/repository comparison |
 | [`docs/seo.md`](docs/seo.md) | SEO generator, files for answer engines, attribution, IndexNow |
 | [`docs/sources.md`](docs/sources.md) | Source register, in French: value, file, source and status of each factor, known gaps |
+| [`docs/audit-rgaa-2026-12-29.md`](docs/audit-rgaa-2026-12-29.md) | RGAA 4.1 accessibility pre-audit, in French: 106-criteria grid, fixes, points to confirm |
 | [`docs/maintenance.md`](docs/maintenance.md) | Third-party library updates, impact factors, adding a language, legal notices, schedule |
 
 ## Contributors and history

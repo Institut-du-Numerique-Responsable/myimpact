@@ -5,12 +5,12 @@
     <meta name="description" content="Mida la huella de carbono de equipos y usos digitales profesionales con MyImpact, la calculadora gratuita de la red europea INR e ISIT." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229c" />
     <link rel="preconnect" href="https://impactco2.fr" crossorigin />
     <script src="../impactco2-equivalents.js?v=20261228b" defer></script>
     <script src="../devices.js?v=20261228d" defer></script>
     <script src="../ai-models.js?v=20261228a" defer></script>
-    <script src="../calculator.js?v=20261228t" defer></script>
+    <script src="../calculator.js?v=20261229c" defer></script>
     <script src="../equipment-additions.js?v=20261228c" defer></script>
     <script src="../electricity-mixes.js?v=20261228f" defer></script>
     <link rel="shortcut icon" href="../img/favicon.ico" />
@@ -208,14 +208,14 @@
       <div id="head">
         <div id="head_container">
           <div id="logo"><img src="../img/isit-576.webp" srcset="../img/isit-200.webp 200w, ../img/isit-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="ISIT, Institute for Sustainable IT" width="576" height="203" /></div>
-          <div class="div-switch-language">
-            <a class="switch-language" href="../" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a>
-            <a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a>
-            <a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a>
-            <a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a>
-            <a class="switch-language" href="../es/" hreflang="es" aria-current="true" lang="es">ES<span class="sr-only"> – Español</span></a>
-            <a class="switch-language" href="../it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a>
-          </div>
+          <ul class="div-switch-language">
+            <li><a class="switch-language" href="../" data-lang-choice="en" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a></li>
+            <li><a class="switch-language" href="../fr/" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a></li>
+            <li><a class="switch-language" href="../nl/" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a></li>
+            <li><a class="switch-language" href="../de/" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a></li>
+            <li><a class="switch-language" href="../es/" hreflang="es" aria-current="true" lang="es">ES<span class="sr-only"> – Español</span></a></li>
+            <li><a class="switch-language" href="../it/" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a></li>
+          </ul>
         </div>
         <div id="title">
           <h1>Evaluación de mi huella ambiental digital individual/profesional en kg CO<sub>2</sub> eq.</h1>
@@ -341,10 +341,10 @@
                 </button>
               </div>
               <div class="boxes">
-                <div class="box"><h3>FABRICACIÓN <span class="block-unit">(kg CO₂e)</span></h3><div id="device_production_1">0</div></div>
-                <div class="box"><h3>USO <span class="block-unit">(kg CO₂e)</span></h3><div id="device_use_1">0</div></div>
-                <div class="box -total"><h3>TOTAL <span class="block-unit">(kg CO₂e)</span></h3><div id="device_total_1">0</div></div>
-                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div id="device_impact_annuel_1">0</div></div>
+                <div class="box"><h3>FABRICACIÓN <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label"></span> <span id="device_production_1">0</span></div></div>
+                <div class="box"><h3>USO <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label"></span> <span id="device_use_1">0</span></div></div>
+                <div class="box -total"><h3>TOTAL <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label"></span> <span id="device_total_1">0</span></div></div>
+                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label"></span> <span id="device_impact_annuel_1">0</span></div></div>
               </div>
             </div>
           </section>
@@ -389,7 +389,7 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Videollamada" id="impact_visio_annuel">0</div><div data-label="Web" id="impact_surf_annuel">0</div></div>
+                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label">Videollamada</span> <span id="impact_visio_annuel">0</span></div><div><span class="box__label">Web</span> <span id="impact_surf_annuel">0</span></div></div>
               </div>
             </div>
           </section>
@@ -408,7 +408,7 @@
                   <p id="ai_model_help">Marque uno o varios y ajuste la parte de cada uno en sus usos.</p>
                   <div class="split" id="ai_model_split" hidden></div>
                 </fieldset>
-                <p class="field-hint" id="ai_model_hint" role="status" hidden>Elija un modelo para contar estos usos.</p>
+                <p class="field-hint" id="ai_model_hint" role="alert" hidden>Elija un modelo para contar estos usos.</p>
                 <div class="field">
                   <label class="question" for="ai_chat">Conversaciones cortas al día (unos 400 tokens generados)</label>
                   <div class="answer"><input type="number" inputmode="decimal" id="ai_chat" name="ai_chat" min="0"></div>
@@ -436,7 +436,7 @@
               <h2 class="section__title">Almacenamiento en la nube</h2>
               <div class="section__intro">
                 <p>La huella que podemos estimar para el manejo de datos en la nube sigue sujeta a estudios existentes con resultados dispares.</p>
-                <details class="more"><summary>Más información<span class="sr-only"> – Almacenamiento en la nube</span></summary><p>Calculamos el almacenamiento a partir del <a href="https://hal.science/hal-04728710" target="_blank" title="informe MesoNET (GENCI, 2024) - Nueva pestaña">informe MesoNET (GENCI, 2024)</a>, que mide tres servicios de almacenamiento de centros de investigación franceses. Usamos el servicio mediano: por GB y por año, 12,2 g CO<sub>2</sub>e sin electricidad, sobre todo por la fabricación de los equipos, y 0,122 kWh de electricidad.</p><p>Multiplicamos esta electricidad por la intensidad de carbono del lugar de alojamiento (Electricity Maps, 2025): 31 g por kWh en Francia, 301 g en Irlanda, que representa al resto de Europa, y 414 g en Estados Unidos. Resultado por GB y por año: 16 g en Francia, 49 g en el resto de Europa, 63 g en Estados Unidos.</p><p>El intervalo va del servicio más reciente del informe al más antiguo: de 26 a 95 g en Europa. El equipo pesa por tanto más que el país. Estos servicios guardan datos de investigación en discos duros: una nube para particulares puede diferir. Hasta diciembre de 2026, MyImpact utilizaba 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="estudio Green Cloud Computing (2021) - Nueva pestaña">estudio Green Cloud Computing (2021)</a>).</p></details>
+                <details class="more"><summary>Más información<span class="sr-only"> – Almacenamiento en la nube</span></summary><p>Calculamos el almacenamiento a partir del <a href="https://hal.science/hal-04728710" target="_blank" title="informe MesoNET (GENCI, 2024) - Nueva pestaña">informe MesoNET (GENCI, 2024)</a>, que mide tres servicios de almacenamiento de centros de investigación franceses. Usamos el servicio mediano: por GB y por año, 12,2 g CO<sub>2</sub>e sin electricidad, sobre todo por la fabricación de los equipos, y 0,122 kWh de electricidad.</p><p>Multiplicamos esta electricidad por la intensidad de carbono del lugar de alojamiento (Electricity Maps, 2025): 31 g por kWh en Francia, 301 g en Irlanda, que representa al resto de Europa, y 414 g en Estados Unidos. Resultado por GB y por año: 16 g en Francia, 49 g en el resto de Europa, 63 g en Estados Unidos.</p><p>El intervalo va del servicio más reciente del informe al más antiguo: de 26 a 95 g en Europa. El equipo pesa por tanto más que el país. Estos servicios guardan datos de investigación en discos duros: una nube para particulares puede diferir. Hasta diciembre de 2026, MyImpact utilizaba 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank" title="estudio Green Cloud Computing (2021) - Nueva pestaña">estudio <span lang="en">Green Cloud Computing</span> (2021)</a>).</p></details>
               </div>
             </header>
             <div class="section__main">
@@ -474,7 +474,7 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Sin adjunto" id="impact_emails_without_attachments_annuel">0</div><div data-label="Con adjunto" id="impact_emails_with_attachments_annuel">0</div></div>
+                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label">Sin adjunto</span> <span id="impact_emails_without_attachments_annuel">0</span></div><div><span class="box__label">Con adjunto</span> <span id="impact_emails_with_attachments_annuel">0</span></div></div>
               </div>
             </div>
           </section>
@@ -506,7 +506,7 @@
                 </div>
               </div>
               <div class="boxes">
-                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div data-label="Avión" id="impact_plane_annuel"></div><div data-label="Tren" id="impact_train_annuel"></div><div data-label="Coche" id="impact_car_annuel"></div><div data-label="Bici, a pie">0</div></div>
+                <div class="box"><h3>ANUAL <span class="block-unit">(kg CO₂e)</span></h3><div><span class="box__label">Avión</span> <span id="impact_plane_annuel"></span></div><div><span class="box__label">Tren</span> <span id="impact_train_annuel"></span></div><div><span class="box__label">Coche</span> <span id="impact_car_annuel"></span></div><div><span class="box__label">Bici, a pie</span> <span>0</span></div></div>
               </div>
             </div>
           </section>
@@ -521,16 +521,16 @@
             <div class="results__grid__item -width-40">
               <div class="results__sum">
                 <div class="results__sum__item">
-                  <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value" id="total_impact_numerique"></div><div class="results__variable__name">Digital</div></div></div>
+                  <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value"><span id="total_impact_numerique"></span> <span class="results__unit">kg CO₂e</span></div><div class="results__variable__name">Digital</div></div></div>
                 </div>
                 <div class="results__sum__item">
-                  <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value" id="total_impact_deplacement"></div><div class="results__variable__name">Viajes</div></div></div>
+                  <div class="results__variable"><div class="results__variable__content"><div class="results__variable__value"><span id="total_impact_deplacement"></span> <span class="results__unit">kg CO₂e</span></div><div class="results__variable__name">Viajes</div></div></div>
                 </div>
               </div>
               <p class="sr-only" id="total_announce" role="status" aria-live="polite"></p>
               <div class="results__total">
                 <div class="results__variable">
-                  <div class="results__variable__content"><div class="results__variable__value" id="total_impact"></div><div class="results__variable__name">Mi impacto total por año</div></div>
+                  <div class="results__variable__content"><div class="results__variable__value"><span id="total_impact"></span> <span class="results__unit">kg CO₂e</span></div><div class="results__variable__name">Mi impacto total por año</div></div>
                 </div>
               </div>
             </div>
@@ -588,11 +588,17 @@
       <div class="footer__inner">
         <div class="credits">
           <h2 class="credits__title">Sobre el ISIT</h2>
-          <p>El ISIT (<a href="https://isit-ch.org/" target="_blank" title="Institute for Sustainable IT - Nueva pestaña">Institute for Sustainable IT</a>) es un think &amp; do tank cuya misión es abordar los tres retos clave de la TI sostenible: reducir la huella de la tecnología digital (económica, social y ambiental), la capacidad de la tecnología digital para reducir la huella de la humanidad, y la creación de valor sostenible / innovación responsable a través de la tecnología digital para lograr la inclusión digital de todos.</p>
+          <p>El ISIT (<a href="https://isit-ch.org/" target="_blank" title="Institute for Sustainable IT - Nueva pestaña">Institute for Sustainable IT</a>) es un <span lang="en">think &amp; do tank</span> cuya misión es abordar los tres retos clave de la TI sostenible: reducir la huella de la tecnología digital (económica, social y ambiental), la capacidad de la tecnología digital para reducir la huella de la humanidad, y la creación de valor sostenible / innovación responsable a través de la tecnología digital para lograr la inclusión digital de todos.</p>
           <p>El <a href="https://isit-be.org/the-institute" title="Enlace al sitio web del ISIT - Nueva pestaña" target="_blank">ISIT</a>, Institute for Sustainable IT, está presente en tres países (Francia, Bélgica y Suiza) y cuenta con casi 200 organizaciones miembros (julio de 2022).</p>
           <p><strong>MyImpact es mantenido por la red europea de tecnología digital responsable:</strong> <a href="https://institutnr.org/" target="_blank" rel="noopener">INR Francia</a>, <a href="https://isit-be.org/" target="_blank" rel="noopener">ISIT Bélgica</a> e <a href="https://isit-ch.org/" target="_blank" rel="noopener">ISIT Suiza</a>.</p>
           <p class="opacity-light">Actualización 2026 por ggallon (<a href="https://institutnr.org" target="_blank" title="INR Francia - Nueva pestaña">INR Francia</a>)<br />Actualización de julio de 2022 por <a href="https://athom.co/" title="Enlace al sitio web de athom - Nueva pestaña" target="_blank">athom</a><br />Contribución inicial 2020 de <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank" title="Julien Gontier - Nueva pestaña">Julien Gontier</a> (Decathlon)</p>
-          <p class="opacity-light"><a href="about-sustainable-it.html">Ver el detalle de las fuentes para los cálculos</a> | <a href="aviso-legal.html" title="Aviso legal">Aviso legal</a> | <a href="gestion-cookies.html" title="Gestión de cookies">Cookies</a> | <a href="../accessibility.html">Accesibilidad: no conforme</a> | <a href="../ecodesign.html">Ecodiseño</a></p>
+          <ul class="footer-links opacity-light">
+            <li><a href="about-sustainable-it.html">Ver el detalle de las fuentes para los cálculos</a></li>
+            <li><a href="aviso-legal.html" title="Aviso legal">Aviso legal</a></li>
+            <li><a href="gestion-cookies.html" title="Gestión de cookies">Cookies</a></li>
+            <li><a href="../accessibility.html">Accesibilidad: no conforme</a></li>
+            <li><a href="../ecodesign.html">Ecodiseño</a></li>
+          </ul>
           <ul class="partners" aria-label="Socios y datos">
             <li class="partners__logo"><a href="https://institutnr.org/" target="_blank" rel="noopener"><img src="../img/inr-576.webp" srcset="../img/inr-200.webp 200w, ../img/inr-576.webp 576w" sizes="160px" alt="INR, Institut du Numérique Responsable" loading="lazy" width="576" height="203" /></a></li>
             <li class="partners__logo"><a href="https://isit-europe.org/" target="_blank" rel="noopener"><img src="../img/isit-576.webp" srcset="../img/isit-200.webp 200w, ../img/isit-576.webp 576w" sizes="160px" alt="ISIT, Institute for Sustainable IT" loading="lazy" width="576" height="203" /></a></li>

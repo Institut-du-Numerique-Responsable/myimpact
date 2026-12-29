@@ -104,7 +104,7 @@ ai_models = JSON.parse(ROOT.join("ai-models.js").read[/var aiModels = (.*);/m, 1
 calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.match?(/ai-models\.js.*calculator\.js/m), "facteurs IA absents ou chargés après le calculateur dans #{relative}")
-  assert(content.include?(%(id="ai_model_hint" role="status" hidden)), "avertissement ai_model absent de #{relative}")
+  assert(content.include?(%(id="ai_model_hint" role="alert" hidden)), "avertissement ai_model absent de #{relative}")
   assert(!content.match?(/visio_tool_hint|impact_visio_weekly|_quotidien"/), "ancien avertissement visio ou case hebdo, quotidien dans #{relative}")
   %w[visio_tool ai_model].each { |id| assert(content.match?(/<fieldset class="tools" id="#{id}"[^>]*>\s*<legend class="question">[^<]+<\/legend>/) && content.include?(%(id="#{id}_split" hidden)), "choix multiple #{id} absent ou sans légende dans #{relative}") }
   %w[ai_chat ai_report ai_code].each do |id|
@@ -114,7 +114,7 @@ end
 methodology_pages.each do |relative|
   content = ROOT.join(relative).read
   ai_models.each do |model|
-    row = content[%r{<td[^>]*>#{Regexp.escape(model["name"])}</td>(.*?)</tr>}m, 1]
+    row = content[%r{<th[^>]*>#{Regexp.escape(model["name"])}</th>(.*?)</tr>}m, 1]
     assert(row, "modèle #{model["name"]} absent des sources de #{relative}")
     # Tableau arrondi à trois chiffres significatifs : 0,5 % d'écart au plus.
     cells = row.scan(%r{<td[^>]*>(.*?)</td>}m).flatten.map { |cell| cell.tr(",", ".").scan(/\d+(?:\.\d+)?/).map(&:to_f) }
@@ -185,7 +185,7 @@ calculator_pages.each do |relative|
   content = ROOT.join(relative).read
   assert(content.scan('class="block-unit"').length == 9, "9 libellés avec unité attendus dans #{relative}")
 end
-assert(stylesheet.include?('#total_impact::after'), "unités absentes des totaux")
+calculator_pages.each { |relative| assert(ROOT.join(relative).read.scan('class="results__unit">kg CO₂e<').length == 3, "unités absentes des totaux dans #{relative}") }
 
 # Audit du 2026-12-18 : régressions à ne pas réintroduire.
 calculator_pages.each do |relative|
@@ -246,7 +246,7 @@ calculator_pages.each do |relative|
   %w[lifetime camera ai attachments hosting train].each { |key| assert(content.include?(%(id="lever_#{key}" hidden)) && content.include?(%(id="lever_#{key}_value")), "levier #{key} absent de #{relative}") }
   # Total visible pendant la saisie, et chaque résultat nommé.
   assert(content.include?('id="total_bar"') && content.include?("data-remove-label="), "barre de total ou retrait d'équipement absent de #{relative}")
-  assert(content.scan(/data-label="[^"]+"/).length == 8, "résultat sans intitulé dans #{relative}")
+  assert(content.scan(/class="box__label">[^<]+</).length == 8, "résultat sans intitulé dans #{relative}")
   assert(content.match?(/<select data-device-field="model"[^>]*><option value="placeholder">/), "choix d'équipement sans option par défaut dans #{relative}")
   assert(content.include?('data-lang-choice="en"'), "choix de l'anglais non mémorisé dans #{relative}")
 end
@@ -300,6 +300,16 @@ HTML_FILES.each do |path|
   next if path.basename.to_s == "404.html"
   assert(path.read[/<footer.*/m].match?(/href="[^"]*(?:ecodesign|ecoconception)\.html"/), "lien écoconception absent du pied de page de #{path.relative_path_from(ROOT)}")
 end
+
+# Audit RGAA du 2026-12-29 : régressions à ne pas réintroduire.
+HTML_FILES.each do |path|
+  content = path.read
+  relative = path.relative_path_from(ROOT)
+  assert(!content[/<main.*<\/main>/m].include?("<footer"), "pied de page dans <main> de #{relative}")
+  content.scan(%r{<tbody>.*?</tbody>}m).each { |body| assert(body.scan(/<tr\b/).length == body.scan('<th scope="row"').length, "ligne sans en-tête dans #{relative}") }
+  assert(content.scan('class="switch-language"').length == content.scan(/<li><a class="switch-language"[^>]* lang="/).length, "lien de langue hors liste ou sans lang dans #{relative}")
+end
+assert(!stylesheet.include?("attr(data-label)"), "libellé généré par le CSS")
 
 # Écarts corrigés après l'audit : logos WebP adaptés à l'écran, mode sombre, police déclarée.
 HTML_FILES.each do |path|

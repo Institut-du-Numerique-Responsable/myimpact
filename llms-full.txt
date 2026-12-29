@@ -16,12 +16,17 @@ Mis à jour le 2026-12-29. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir ht
 
 Aller au contenu 
 
-EN 
-FR 
-NL – Nederlands 
-DE 
-ES 
-IT 
+- EN – English 
+
+- FR – Français 
+
+- NL – Nederlands 
+
+- DE – Deutsch 
+
+- ES – Español 
+
+- IT – Italiano 
 
 ## Notes & détails des sources utilisées dans le moteur de la Calculatrice NR
 
@@ -214,7 +219,15 @@ Actualisation 2026 par ggallon ( INR France ) Actualisation juillet 2022 par ath
 
 Merci à l’équipe Impact CO₂ et à l’ADEME pour leur API publique, leur comparateur ouvert et l’actualisation des données carbone.
 
-Sources & détails | Mentions légales | Cookies | Accessibilité : non conforme | Écoconception
+- Sources & détails 
+
+- Mentions légales 
+
+- Cookies 
+
+- Accessibilité : non conforme 
+
+- Écoconception
 
 ---
 
@@ -222,12 +235,17 @@ Sources & détails | Mentions légales | Cookies | Accessibilité : non conforme
 
 Skip to content 
 
-EN 
-FR 
-NL – Nederlands 
-DE 
-ES 
-IT 
+- EN – English 
+
+- FR – Français 
+
+- NL – Nederlands 
+
+- DE – Deutsch 
+
+- ES – Español 
+
+- IT – Italiano 
 
 ## Notes and details of the sources used in the Sustainable IT Calculator engine
 
@@ -420,6 +438,14 @@ The ISIT is present in three countries ( INR France , ISIT Belgium & ISIT Switze
 
 Thanks to the Impact CO₂ team and ADEME for their public API, open comparator and regularly updated carbon data.
 
-Sources & details | Legal notice | Cookies | Accessibility: not compliant | Ecodesign
+- Sources & details 
+
+- Legal notice 
+
+- Cookies 
+
+- Accessibility: not compliant 
+
+- Ecodesign
 
 ---

@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="it" href="https://myimpact.isit-europe.org/it/gestione-cookie.html" />
     <link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/cookies.html" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229c" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -74,14 +74,14 @@
               <img src="../img/inr-576.webp" srcset="../img/inr-200.webp 200w, ../img/inr-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="INR, Institut du Numérique Responsable – Retour à la calculatrice" width="576" height="203" />
             </a>
           </div>
-          <div class="div-switch-language">
-            <a class="switch-language" href="../cookies.html" title="English">EN</a>
-            <a class="switch-language" href="gestion-cookies.html" title="Français">FR</a>
-            <a class="switch-language" href="../nl/cookiebeheer.html">NL<span class="sr-only"> – Nederlands</span></a>
-            <a class="switch-language" href="../de/cookie-verwaltung.html" title="Deutsch">DE</a>
-            <a class="switch-language" href="../es/gestion-cookies.html" title="Español">ES</a>
-            <a class="switch-language" href="../it/gestione-cookie.html" title="Italiano">IT</a>
-          </div>
+          <ul class="div-switch-language">
+            <li><a class="switch-language" href="../cookies.html" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a></li>
+            <li><a class="switch-language" href="gestion-cookies.html" hreflang="fr" aria-current="true" lang="fr">FR<span class="sr-only"> – Français</span></a></li>
+            <li><a class="switch-language" href="../nl/cookiebeheer.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a></li>
+            <li><a class="switch-language" href="../de/cookie-verwaltung.html" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a></li>
+            <li><a class="switch-language" href="../es/gestion-cookies.html" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a></li>
+            <li><a class="switch-language" href="../it/gestione-cookie.html" hreflang="it" lang="it">IT<span class="sr-only"> – Italiano</span></a></li>
+          </ul>
         </div>
         <div id="title">
           <h1>Gestion des cookies</h1>
@@ -121,7 +121,7 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td style="padding:.5rem;"><code>tarteaucitron</code></td>
+                      <th scope="row" style="padding:.5rem;text-align:left;font-weight:400;"><code>tarteaucitron</code></th>
                       <td style="padding:.5rem;">Mémorise vos choix de consentement</td>
                       <td style="padding:.5rem;">MyImpact — local</td>
                       <td style="padding:.5rem;">365 jours</td>
@@ -167,7 +167,13 @@
         <h2 class="credits__title">À propos de l'INR</h2>
         <p>L'INR (<a href="https://institutnr.org" target="_blank">Institut du Numérique Responsable</a>) est présent dans trois pays (<a href="https://institutnr.org" target="_blank">INR France</a>, <a href="https://isit-be.org" target="_blank">ISIT Belgique</a> &amp; <a href="https://isit-ch.org/" target="_blank">ISIT Suisse</a>).</p>
         <p class="opacity-light">Actualisation 2026 par ggallon (<a href="https://institutnr.org" target="_blank">INR France</a>)<br />Actualisation juillet 2022 par <a href="https://athom.co/" target="_blank">athom</a><br />Contribution initiale 2020 par <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank">Julien Gontier</a> (Décathlon)</p>
-        <p class="opacity-light"><a href="a-propos-numerique-responsable.html">Sources &amp; détails</a> | <a href="mentions-legales.html">Mentions légales</a> | <a href="gestion-cookies.html">Cookies</a> | <a href="accessibilite.html">Accessibilité : non conforme</a> | <a href="ecoconception.html">Écoconception</a></p>
+        <ul class="footer-links opacity-light">
+          <li><a href="a-propos-numerique-responsable.html">Sources &amp; détails</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="gestion-cookies.html">Cookies</a></li>
+          <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
+          <li><a href="ecoconception.html">Écoconception</a></li>
+        </ul>
       </div>
     </footer>
   </body>
