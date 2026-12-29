@@ -83,18 +83,23 @@ Résultat attendu : aucune ligne.
 
 ## Revenir en arrière
 
-Les sauvegardes des fichiers remplacés sont déposées dans
-`~/backups/myimpact-<date>/` sur le serveur avant chaque intervention notable.
-Pour restaurer, recopier le fichier sauvegardé par-dessus celui en ligne.
-
-Le dépôt git du serveur permet aussi de repartir de l'état publié :
+GitHub garde toutes les versions publiées. Pour restaurer un fichier, choisir le
+commit voulu dans l'historique de `main`, puis lancer sur le serveur :
 
 ```bash
 cd ~/myimpact
 git fetch origin
-git status            # ce qui diffère du dépôt
-git checkout -- <fichier>   # restaure un fichier depuis le dépôt
+git log --oneline origin/main -- <fichier>              # trouver le commit
+git restore --source=<commit> --worktree -- <fichier>   # remplacer le fichier en ligne
 ```
+
+Ne pas utiliser `git checkout -- <fichier>` : cette commande reprend la version du
+dernier alignement du dépôt du serveur, qui peut dater de plusieurs livraisons.
+
+Avant une intervention notable, déposer une archive de `~/myimpact` dans
+`~/backups/myimpact-<date>/` et vérifier qu'elle s'ouvre. La supprimer une fois la
+livraison contrôlée, si GitHub contient tous ses fichiers. Le 29 décembre 2026,
+nous avons supprimé les archives de MyImpact après cette vérification.
 
 ## Le dépôt git du serveur
 
@@ -111,5 +116,6 @@ c'est ce qu'il faut ici, un `--hard` écraserait la production.
 > Historique : jusqu'en septembre 2026, ce dépôt local pointait sur un
 > historique d'avril 2026 **sans racine commune** avec GitHub, ce qui faisait
 > annoncer à `git status` « 3 commits d'avance, 41 de retard » alors que les
-> fichiers en ligne étaient à jour. Cet historique parallèle est archivé dans
-> `~/backups/myimpact-20260902/historique-local-avril2026.bundle`.
+> fichiers en ligne étaient à jour. Ces 3 commits (`0891bd9`, `980dd51`,
+> `6c05e28`) ont sur GitHub des équivalents au contenu identique : `b9358ef`,
+> `33f46f1` et `cf36059`.
