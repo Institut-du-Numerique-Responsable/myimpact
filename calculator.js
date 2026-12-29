@@ -544,7 +544,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var title = group.querySelector(".device-title");
       title.textContent = title.textContent.replace(/\d+\s*$/, index + 1);
       deviceCells.forEach(function (prefix) {
-        byId(prefix + group.dataset.deviceId).dataset.label = title.textContent.match(/\S+\s?\d+$/)[0];
+        byId(prefix + group.dataset.deviceId).parentElement.querySelector(".box__label").textContent = title.textContent.match(/\S+\s?\d+$/)[0];
       });
     });
   }
@@ -553,9 +553,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var addButton = this;
     var newId = lastDeviceId += 1;
     deviceCells.forEach(function (prefix) {
-      var cell = document.createElement("div");
-      cell.id = prefix + newId;
-      byId(prefix + 1).parentElement.appendChild(cell);
+      var first = byId(prefix + 1).parentElement;
+      var cell = first.cloneNode(true);
+      cell.querySelector("[id]").id = prefix + newId;
+      first.parentElement.appendChild(cell);
     });
 
     var copy = document.querySelector('.groupe[data-device-id="1"]').cloneNode(true);
@@ -573,7 +574,7 @@ document.addEventListener("DOMContentLoaded", function () {
     remove.className = "remove-device";
     remove.textContent = addButton.dataset.removeLabel;
     remove.addEventListener("click", function () {
-      deviceCells.forEach(function (prefix) { byId(prefix + newId).remove(); });
+      deviceCells.forEach(function (prefix) { byId(prefix + newId).parentElement.remove(); });
       copy.remove();
       numberDevices();
       updateTotals();
@@ -632,6 +633,7 @@ document.addEventListener("DOMContentLoaded", function () {
   byId("next_equivalent").addEventListener("click", function () {
     shownEquivalent = (shownEquivalent + 1) % equivalents.length;
     updateEquivalent();
+    byId("total_announce").textContent = byId("total_equivalent_text").textContent;
   });
 
   function recalculateAll() {

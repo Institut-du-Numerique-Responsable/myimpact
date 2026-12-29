@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="MyImpact | Fonti &amp; dettagli dei calcoli" />
     <meta name="twitter:description" content="Note e dettagli delle fonti e dei valori utilizzati nel motore della calcolatrice MyImpact dell’impronta ambientale digitale." />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229c" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -85,14 +85,14 @@
               <img src="../img/isit-576.webp" srcset="../img/isit-200.webp 200w, ../img/isit-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="ISIT, Institute for Sustainable IT – Torna alla calcolatrice" width="576" height="203" />
             </a>
           </div>
-          <div class="div-switch-language">
-            <a class="switch-language" href="../about-sustainable-it.html" title="English">EN</a>
-            <a class="switch-language" href="../fr/a-propos-numerique-responsable.html" title="Français">FR</a>
-            <a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html">NL<span class="sr-only"> – Nederlands</span></a>
-            <a class="switch-language" href="../de/about-sustainable-it.html" title="Deutsch">DE</a>
-            <a class="switch-language" href="../es/about-sustainable-it.html" title="Español">ES</a>
-            <a class="switch-language" href="about-sustainable-it.html" title="Italiano">IT</a>
-          </div>
+          <ul class="div-switch-language">
+            <li><a class="switch-language" href="../about-sustainable-it.html" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a></li>
+            <li><a class="switch-language" href="../fr/a-propos-numerique-responsable.html" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a></li>
+            <li><a class="switch-language" href="../nl/over-de-rekenmachine-duurzame-it.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a></li>
+            <li><a class="switch-language" href="../de/about-sustainable-it.html" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a></li>
+            <li><a class="switch-language" href="../es/about-sustainable-it.html" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a></li>
+            <li><a class="switch-language" href="about-sustainable-it.html" hreflang="it" aria-current="true" lang="it">IT<span class="sr-only"> – Italiano</span></a></li>
+          </ul>
         </div>
         <div id="title">
           <h1>Note e dettagli delle fonti utilizzate nella calcolatrice per l’IT sostenibile</h1>
@@ -134,8 +134,8 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Tipo</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato (g CO₂ eq.)</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Email senza allegato</td><td style="padding:.5rem;text-align:right;">4 g CO₂ eq.</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Email con allegato</td><td style="padding:.5rem;text-align:right;">35 g CO₂ eq.</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Email senza allegato</th><td style="padding:.5rem;text-align:right;">4 g CO₂ eq.</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Email con allegato</th><td style="padding:.5rem;text-align:right;">35 g CO₂ eq.</td></tr>
                   </tbody>
                 </table>
                 <p>Fonte: <a href="https://librairie.ademe.fr/consommer-autrement/5226-guide-pratique-la-face-cachee-du-numerique.html" target="_blank">ADEME — La face cachée du numérique</a>.</p>
@@ -164,14 +164,14 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Modello</th><th scope="col" style="padding:.5rem;text-align:right;">Conversazione (400 token)</th><th scope="col" style="padding:.5rem;text-align:right;">Relazione (5.000 token)</th><th scope="col" style="padding:.5rem;text-align:right;">Codice (100.000 token)</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">GPT 6.2 Sol (OpenAI)</td><td style="padding:.5rem;text-align:right;">da 0,242 a 0,367</td><td style="padding:.5rem;text-align:right;">da 2,81 a 4,37</td><td style="padding:.5rem;text-align:right;">da 55,9 a 87</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">GPT 5.5 (OpenAI)</td><td style="padding:.5rem;text-align:right;">da 0,693 a 1,4</td><td style="padding:.5rem;text-align:right;">da 8,31 a 17,1</td><td style="padding:.5rem;text-align:right;">da 166 a 342</td></tr>
-                    <tr><td style="padding:.5rem;">Claude Opus 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">da 0,505 a 0,942</td><td style="padding:.5rem;text-align:right;">da 5,95 a 11,4</td><td style="padding:.5rem;text-align:right;">da 118 a 228</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Claude Sonnet 5.5 (Anthropic)</td><td style="padding:.5rem;text-align:right;">da 0,189 a 0,292</td><td style="padding:.5rem;text-align:right;">da 2,26 a 3,53</td><td style="padding:.5rem;text-align:right;">da 45 a 70,5</td></tr>
-                    <tr><td style="padding:.5rem;">Gemini 4 Carbon (Google)</td><td style="padding:.5rem;text-align:right;">da 1,47 a 3,19</td><td style="padding:.5rem;text-align:right;">da 17,1 a 38,5</td><td style="padding:.5rem;text-align:right;">da 340 a 768</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Gemini 3.8 Flash (Google)</td><td style="padding:.5rem;text-align:right;">da 0,561 a 0,943</td><td style="padding:.5rem;text-align:right;">da 6,58 a 11,4</td><td style="padding:.5rem;text-align:right;">da 131 a 226</td></tr>
-                    <tr><td style="padding:.5rem;">Mistral Large 4 (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0,091</td><td style="padding:.5rem;text-align:right;">1,06</td><td style="padding:.5rem;text-align:right;">21,1</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Mistral Medium (Mistral AI)</td><td style="padding:.5rem;text-align:right;">0,0457</td><td style="padding:.5rem;text-align:right;">0,571</td><td style="padding:.5rem;text-align:right;">11,4</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">GPT 6.2 Sol (OpenAI)</th><td style="padding:.5rem;text-align:right;">da 0,242 a 0,367</td><td style="padding:.5rem;text-align:right;">da 2,81 a 4,37</td><td style="padding:.5rem;text-align:right;">da 55,9 a 87</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">GPT 5.5 (OpenAI)</th><td style="padding:.5rem;text-align:right;">da 0,693 a 1,4</td><td style="padding:.5rem;text-align:right;">da 8,31 a 17,1</td><td style="padding:.5rem;text-align:right;">da 166 a 342</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Claude Opus 5.5 (Anthropic)</th><td style="padding:.5rem;text-align:right;">da 0,505 a 0,942</td><td style="padding:.5rem;text-align:right;">da 5,95 a 11,4</td><td style="padding:.5rem;text-align:right;">da 118 a 228</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Claude Sonnet 5.5 (Anthropic)</th><td style="padding:.5rem;text-align:right;">da 0,189 a 0,292</td><td style="padding:.5rem;text-align:right;">da 2,26 a 3,53</td><td style="padding:.5rem;text-align:right;">da 45 a 70,5</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Gemini 4 Carbon (Google)</th><td style="padding:.5rem;text-align:right;">da 1,47 a 3,19</td><td style="padding:.5rem;text-align:right;">da 17,1 a 38,5</td><td style="padding:.5rem;text-align:right;">da 340 a 768</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Gemini 3.8 Flash (Google)</th><td style="padding:.5rem;text-align:right;">da 0,561 a 0,943</td><td style="padding:.5rem;text-align:right;">da 6,58 a 11,4</td><td style="padding:.5rem;text-align:right;">da 131 a 226</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Mistral Large 4 (Mistral AI)</th><td style="padding:.5rem;text-align:right;">0,091</td><td style="padding:.5rem;text-align:right;">1,06</td><td style="padding:.5rem;text-align:right;">21,1</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Mistral Medium (Mistral AI)</th><td style="padding:.5rem;text-align:right;">0,0457</td><td style="padding:.5rem;text-align:right;">0,571</td><td style="padding:.5rem;text-align:right;">11,4</td></tr>
                   </tbody>
                 </table>
                 </div>
@@ -190,12 +190,12 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Hosting</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato</th><th scope="col" style="padding:.5rem;text-align:right;">Intervallo</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Francia</td><td style="padding:.5rem;text-align:right;">16,0 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">9,7 – 36,2</td></tr>
-                    <tr><td style="padding:.5rem;">Europa esclusa la Francia</td><td style="padding:.5rem;text-align:right;">48,9 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">26,3 – 94,5</td></tr>
-                    <tr><td style="padding:.5rem;">Stati Uniti</td><td style="padding:.5rem;text-align:right;">62,7 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">33,2 – 118,9</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Francia</th><td style="padding:.5rem;text-align:right;">16,0 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">9,7 – 36,2</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Europa esclusa la Francia</th><td style="padding:.5rem;text-align:right;">48,9 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">26,3 – 94,5</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Stati Uniti</th><td style="padding:.5rem;text-align:right;">62,7 g CO₂ eq. / GB / anno</td><td style="padding:.5rem;text-align:right;">33,2 – 118,9</td></tr>
                   </tbody>
                 </table>
-                <p>L’intervallo va dal servizio più recente del rapporto al più vecchio: da 26 a 95 g in Europa. L’hardware pesa quindi più del paese. Questi servizi conservano dati di ricerca su dischi rigidi: un cloud per privati può discostarsi. Fino a dicembre 2026, MyImpact utilizzava 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank">Green Cloud Computing — Umweltbundesamt (2021)</a>).</p>
+                <p>L’intervallo va dal servizio più recente del rapporto al più vecchio: da 26 a 95 g in Europa. L’hardware pesa quindi più del paese. Questi servizi conservano dati di ricerca su dischi rigidi: un cloud per privati può discostarsi. Fino a dicembre 2026, MyImpact utilizzava 209,5 g (<a href="https://www.umweltbundesamt.de/publikationen/green-cloud-computing" target="_blank"><span lang="en">Green Cloud Computing</span> — Umweltbundesamt (2021)</a>).</p>
               </div>
             </header>
           </section>
@@ -207,7 +207,7 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Attività</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Navigazione web</td><td style="padding:.5rem;text-align:right;">19,2 g CO₂ eq. / ora</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Navigazione web</th><td style="padding:.5rem;text-align:right;">19,2 g CO₂ eq. / ora</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -221,10 +221,10 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Mezzo di trasporto</th><th scope="col" style="padding:.5rem;text-align:right;">Valore utilizzato (kg CO₂ eq. / km)</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Auto (media)</td><td style="padding:.5rem;text-align:right;">0,255652 kg CO₂ eq. / km</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Treno (TGV)</td><td style="padding:.5rem;text-align:right;">0,00293 kg CO₂ eq. / km</td></tr>
-                    <tr><td style="padding:.5rem;">Aereo (corto/medio raggio)</td><td style="padding:.5rem;text-align:right;">0,184661 kg CO₂ eq. / km</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Bicicletta / A piedi</td><td style="padding:.5rem;text-align:right;">0 kg CO₂ eq. / km</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Auto (media)</th><td style="padding:.5rem;text-align:right;">0,255652 kg CO₂ eq. / km</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Treno (TGV)</th><td style="padding:.5rem;text-align:right;">0,00293 kg CO₂ eq. / km</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Aereo (corto/medio raggio)</th><td style="padding:.5rem;text-align:right;">0,184661 kg CO₂ eq. / km</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Bicicletta / A piedi</th><td style="padding:.5rem;text-align:right;">0 kg CO₂ eq. / km</td></tr>
                   </tbody>
                 </table>
                 <p>Valori al 28 dicembre 2026. La calcolatrice li aggiorna a ogni visita tramite l’API Impact CO₂; per il treno si usa il fattore del TGV.</p>
@@ -239,21 +239,21 @@
                 <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
                   <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;text-align:left;">Paese</th><th scope="col" style="padding:.5rem;text-align:right;">kg CO₂ eq. / kWh</th></tr></thead>
                   <tbody>
-                    <tr><td style="padding:.5rem;">Francia</td><td style="padding:.5rem;text-align:right;">0,031</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Svizzera</td><td style="padding:.5rem;text-align:right;">0,050</td></tr>
-                    <tr><td style="padding:.5rem;">Portogallo</td><td style="padding:.5rem;text-align:right;">0,117</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Spagna</td><td style="padding:.5rem;text-align:right;">0,136</td></tr>
-                    <tr><td style="padding:.5rem;">Austria</td><td style="padding:.5rem;text-align:right;">0,163</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Regno Unito</td><td style="padding:.5rem;text-align:right;">0,176</td></tr>
-                    <tr><td style="padding:.5rem;">Belgio</td><td style="padding:.5rem;text-align:right;">0,180</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Lussemburgo</td><td style="padding:.5rem;text-align:right;">0,212</td></tr>
-                    <tr><td style="padding:.5rem;">Paesi Bassi</td><td style="padding:.5rem;text-align:right;">0,253</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Italia</td><td style="padding:.5rem;text-align:right;">0,286</td></tr>
-                    <tr><td style="padding:.5rem;">Romania</td><td style="padding:.5rem;text-align:right;">0,300</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Germania</td><td style="padding:.5rem;text-align:right;">0,342</td></tr>
-                    <tr><td style="padding:.5rem;">Tunisia</td><td style="padding:.5rem;text-align:right;">0,483</td></tr>
-                    <tr style="background:#f9f9f9;"><td style="padding:.5rem;">Marocco</td><td style="padding:.5rem;text-align:right;">0,516</td></tr>
-                    <tr><td style="padding:.5rem;">Polonia</td><td style="padding:.5rem;text-align:right;">0,565</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Francia</th><td style="padding:.5rem;text-align:right;">0,031</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Svizzera</th><td style="padding:.5rem;text-align:right;">0,050</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Portogallo</th><td style="padding:.5rem;text-align:right;">0,117</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Spagna</th><td style="padding:.5rem;text-align:right;">0,136</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Austria</th><td style="padding:.5rem;text-align:right;">0,163</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Regno Unito</th><td style="padding:.5rem;text-align:right;">0,176</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Belgio</th><td style="padding:.5rem;text-align:right;">0,180</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Lussemburgo</th><td style="padding:.5rem;text-align:right;">0,212</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Paesi Bassi</th><td style="padding:.5rem;text-align:right;">0,253</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Italia</th><td style="padding:.5rem;text-align:right;">0,286</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Romania</th><td style="padding:.5rem;text-align:right;">0,300</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Germania</th><td style="padding:.5rem;text-align:right;">0,342</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Tunisia</th><td style="padding:.5rem;text-align:right;">0,483</td></tr>
+                    <tr style="background:#f9f9f9;"><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Marocco</th><td style="padding:.5rem;text-align:right;">0,516</td></tr>
+                    <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;">Polonia</th><td style="padding:.5rem;text-align:right;">0,565</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -271,7 +271,13 @@
         <p>L'ISIT (<a href="https://isit-ch.org/" target="_blank">Institute for Sustainable IT</a>) è presente in tre paesi (<a href="https://institutnr.org" target="_blank">INR Francia</a>, <a href="https://isit-be.org" target="_blank">ISIT Belgio</a> &amp; <a href="https://isit-ch.org/" target="_blank">ISIT Svizzera</a>).</p>
         <p class="opacity-light">Aggiornamento 2026 da ggallon (<a href="https://institutnr.org" target="_blank">INR Francia</a>)<br />Aggiornamento luglio 2022 da <a href="https://athom.co/" target="_blank">athom</a><br />Contributo iniziale 2020 di <a href="https://www.linkedin.com/in/gontier-julien-06653312" target="_blank">Julien Gontier</a> (Decathlon)</p>
         <p class="opacity-light">Grazie al <a href="https://impactco2.fr/" target="_blank" rel="noopener">team Impact CO₂ e ad ADEME</a> per l’API pubblica, il comparatore aperto e i dati sul carbonio aggiornati.</p>
-        <p class="opacity-light"><a href="about-sustainable-it.html">Fonti &amp; dettagli</a> | <a href="note-legali.html" title="Note legali">Note legali</a> | <a href="gestione-cookie.html" title="Gestione cookie">Cookie</a> | <a href="../accessibility.html">Accessibilità: non conforme</a> | <a href="../ecodesign.html">Ecodesign</a></p>
+        <ul class="footer-links opacity-light">
+          <li><a href="about-sustainable-it.html">Fonti &amp; dettagli</a></li>
+          <li><a href="note-legali.html" title="Note legali">Note legali</a></li>
+          <li><a href="gestione-cookie.html" title="Gestione cookie">Cookie</a></li>
+          <li><a href="../accessibility.html">Accessibilità: non conforme</a></li>
+          <li><a href="../ecodesign.html">Ecodesign</a></li>
+        </ul>
       </div>
     </footer>
   </body>

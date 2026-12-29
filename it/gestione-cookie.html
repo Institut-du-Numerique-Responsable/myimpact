@@ -12,7 +12,7 @@
     <link rel="alternate" hreflang="it" href="https://myimpact.isit-europe.org/it/gestione-cookie.html" />
     <link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/cookies.html" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229b" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229c" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -67,14 +67,14 @@
       <div id="head">
         <div id="head_container">
           <div id="logo"><a href="./"><img src="../img/isit-576.webp" srcset="../img/isit-200.webp 200w, ../img/isit-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="ISIT – Torna alla calcolatrice" width="576" height="203" /></a></div>
-          <div class="div-switch-language">
-            <a class="switch-language" href="../cookies.html" title="English">EN</a>
-            <a class="switch-language" href="../fr/gestion-cookies.html" title="Français">FR</a>
-            <a class="switch-language" href="../nl/cookiebeheer.html">NL<span class="sr-only"> – Nederlands</span></a>
-            <a class="switch-language" href="../de/cookie-verwaltung.html" title="Deutsch">DE</a>
-            <a class="switch-language" href="../es/gestion-cookies.html" title="Español">ES</a>
-            <a class="switch-language" href="gestione-cookie.html" title="Italiano">IT</a>
-          </div>
+          <ul class="div-switch-language">
+            <li><a class="switch-language" href="../cookies.html" hreflang="en" lang="en">EN<span class="sr-only"> – English</span></a></li>
+            <li><a class="switch-language" href="../fr/gestion-cookies.html" hreflang="fr" lang="fr">FR<span class="sr-only"> – Français</span></a></li>
+            <li><a class="switch-language" href="../nl/cookiebeheer.html" hreflang="nl" lang="nl">NL<span class="sr-only"> – Nederlands</span></a></li>
+            <li><a class="switch-language" href="../de/cookie-verwaltung.html" hreflang="de" lang="de">DE<span class="sr-only"> – Deutsch</span></a></li>
+            <li><a class="switch-language" href="../es/gestion-cookies.html" hreflang="es" lang="es">ES<span class="sr-only"> – Español</span></a></li>
+            <li><a class="switch-language" href="gestione-cookie.html" hreflang="it" aria-current="true" lang="it">IT<span class="sr-only"> – Italiano</span></a></li>
+          </ul>
         </div>
         <div id="title"><h1>Gestione cookie</h1><div class="version">GDPR — Aggiornato 2026</div></div>
       </div>
@@ -90,7 +90,7 @@
                   <caption class="sr-only">Cookie utilizzati</caption>
             <thead><tr style="background:#f0f0f0;"><th scope="col" style="padding:.5rem;">Cookie</th><th scope="col" style="padding:.5rem;">Scopo</th><th scope="col" style="padding:.5rem;">Durata</th></tr></thead>
             <tbody>
-              <tr><td style="padding:.5rem;"><code>tarteaucitron</code></td><td style="padding:.5rem;">Preferenze cookie</td><td style="padding:.5rem;">365 giorni</td></tr>
+              <tr><th scope="row" style="padding:.5rem;text-align:left;font-weight:400;"><code>tarteaucitron</code></th><td style="padding:.5rem;">Preferenze cookie</td><td style="padding:.5rem;">365 giorni</td></tr>
             </tbody>
           </table>
           <p style="margin-top:1.5rem;"><button data-tac-open class="add-device">Gestisci le mie preferenze cookie</button></p>
@@ -101,7 +101,13 @@
     </div></div></div>
     </main>
     <footer class="footer"><div class="credits">
-      <p class="opacity-light"><a href="about-sustainable-it.html">Fonti</a> | <a href="note-legali.html">Note legali</a> | <a href="gestione-cookie.html">Cookie</a> | <a href="../accessibility.html">Accessibilità: non conforme</a> | <a href="../ecodesign.html">Ecodesign</a></p>
+      <ul class="footer-links opacity-light">
+        <li><a href="about-sustainable-it.html">Fonti</a></li>
+        <li><a href="note-legali.html">Note legali</a></li>
+        <li><a href="gestione-cookie.html">Cookie</a></li>
+        <li><a href="../accessibility.html">Accessibilità: non conforme</a></li>
+        <li><a href="../ecodesign.html">Ecodesign</a></li>
+      </ul>
     </div></footer>
   </body>
 </html>

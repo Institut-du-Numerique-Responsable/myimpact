@@ -42,7 +42,7 @@ h1{margin:0;color:var(--blue);font-size:clamp(2.2rem,1.6rem + .9vw,3.2rem);font-
 #logo{width:clamp(14rem,18vw,20rem)}
 #logo img{max-width:100%;height:auto}
 #logo img{display:block;mix-blend-mode:multiply}
-.div-switch-language{display:flex;flex-wrap:wrap}
+.div-switch-language{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .switch-language{display:flex;align-items:center;justify-content:center;min-width:4.4rem;height:4.4rem;color:var(--link);font-size:1.4rem;font-weight:600;text-decoration:none}
 .switch-language:hover{text-decoration:underline;text-underline-offset:.4rem}
 .switch-language[aria-current]{color:var(--navy);font-weight:800;text-decoration:underline;text-decoration-thickness:.3rem;text-underline-offset:.6rem}
@@ -65,7 +65,7 @@ h1{margin:0;color:var(--blue);font-size:clamp(2.2rem,1.6rem + .9vw,3.2rem);font-
 .section__intro p{text-wrap:pretty}
 .section__intro p+p{padding-top:1.4rem}
 .section__intro li{padding:.4rem 0;line-height:1.5}
-.section__intro>table td{overflow-wrap:anywhere}
+.section__intro>table :is(td,tbody th){overflow-wrap:anywhere}
 .section summary{min-height:2.4rem}
 .section__header{padding-bottom:2.4rem}
 :is(#device,#online,#ai,#cloud,#emails,#business-trips) .section__title{display:flex;align-items:center;gap:1.4rem}
@@ -135,7 +135,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .box h3::first-letter{text-transform:uppercase}
 .block-unit{text-transform:none}
 .box>div{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
-.box [data-label]::before{content:attr(data-label) " ";font-size:1.4rem;font-weight:500}
+.box__label{font-size:1.4rem;font-weight:500}
 .range{font-size:1.4rem}
 #device .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
 #device.is-empty .boxes{display:none}
@@ -196,7 +196,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .results__variable__name{padding-top:.4rem;font-size:1.5rem;line-height:1.4}
 .results__total{padding-top:2rem}
 .results__total .results__variable__value{font-size:clamp(5.6rem,4rem + 4vw,9.6rem);font-weight:800;line-height:1}
-#total_impact_numerique::after,#total_impact_deplacement::after,#total_impact::after{content:" kg CO₂e";font-size:max(.3em,1.6rem);font-weight:600;white-space:nowrap}
+.results__unit{font-size:max(.3em,1.6rem);font-weight:600;white-space:nowrap}
 .results__charts{display:grid;gap:3rem}
 .gauge__value{font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums}
 .gauge::after{content:"";display:block;height:1.2rem;margin-top:.8rem;background:linear-gradient(to right,#fff calc(var(--share,0)*100%),#35586c 0)}
@@ -214,6 +214,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 /* Pied de page */
 .credits p{max-width:80ch}
 .credits p+p{margin-top:1.6rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.6rem 2rem;list-style:none;margin:1.6rem 0 0;padding:0;line-height:1.5}
 .credits__title{margin:0 0 1.6rem;font-size:2.2rem}
 .footer .credits{padding-top:2rem}
 #page .credits{background:var(--navy);color:#fff}
