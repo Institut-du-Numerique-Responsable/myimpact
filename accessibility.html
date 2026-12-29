@@ -102,6 +102,13 @@
               <h2 class="section__title">Compliance status</h2>
               <div class="section__intro">
                 <p>MyImpact is <strong>not compliant</strong> with the French accessibility standard RGAA 4.1 (based on WCAG 2.1 AA): no full compliance audit has been carried out yet.</p>
+                <p>We ran an internal pre-audit on 29 December 2026, with automated tests on the site's 30 pages and keyboard navigation on five pages. We fixed the seven failures we found. Out of 106 criteria, after the fixes:</p>
+                <ul>
+                  <li>57 criteria met;</li>
+                  <li>4 criteria to be confirmed;</li>
+                  <li>45 criteria not applicable.</li>
+                </ul>
+                <p>A qualified person still has to validate these results. <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact/blob/main/docs/audit-rgaa-2026-12-29.md">Read the pre-audit report and the 106-criteria grid, in French</a>.</p>
                 <p>An internal accessibility review on 18 December 2026 led to these fixes: skip link, main landmark, screen reader announcement of the total, grouping of each device's fields, colour contrast, respect of the browser text size, accessible names of the language links.</p>
               </div>
             </header>
@@ -113,7 +120,9 @@
               <div class="section__intro">
                 <ul>
                   <li>The level 3 headings of the result boxes are written in capitals in the code.</li>
-                  <li>The site has not been tested with a screen reader.</li>
+                  <li>The site's root address redirects according to the browser language, without warning the visitor (criteria 7.4 and 13.1 to be confirmed).</li>
+                  <li>A negative number entered in the calculator counts as 0, without a message (criterion 11.10 to be confirmed).</li>
+                  <li>The site has not been tested with a screen reader (criterion 7.1 to be confirmed).</li>
                 </ul>
               </div>
             </header>
@@ -123,7 +132,7 @@
             <header class="section__header">
               <h2 class="section__title">Preparation of this statement</h2>
               <div class="section__intro">
-                <p>This statement was prepared on 18 December 2026, from an internal review of the code and colour contrast, without a full RGAA audit.</p>
+                <p>This statement was prepared on 18 December 2026 and updated on 29 December 2026. It is based on an internal review and an internal pre-audit, without a full RGAA audit.</p>
                 <p>Technologies used: HTML, CSS, JavaScript.</p>
               </div>
             </header>

@@ -102,6 +102,13 @@
               <h2 class="section__title">État de conformité</h2>
               <div class="section__intro">
                 <p>Le site MyImpact est <strong>non conforme</strong> avec le référentiel général d'amélioration de l'accessibilité (RGAA) version 4.1 : aucun audit de conformité complet n'a encore été réalisé.</p>
+                <p>Nous avons mené un pré-audit interne le 29 décembre 2026, avec des tests automatiques sur les 30 pages du site et un parcours clavier sur cinq pages. Nous avons corrigé les sept non-conformités relevées. Sur les 106 critères, après corrections :</p>
+                <ul>
+                  <li>57 critères conformes ;</li>
+                  <li>4 critères à confirmer ;</li>
+                  <li>45 critères non applicables.</li>
+                </ul>
+                <p>Une personne qualifiée doit encore valider ces résultats. <a href="https://github.com/Institut-du-Numerique-Responsable/myimpact/blob/main/docs/audit-rgaa-2026-12-29.md">Consulter le rapport du pré-audit et la grille des 106 critères</a>.</p>
                 <p>Une revue d'accessibilité interne du 18 décembre 2026 a conduit aux corrections suivantes : lien d'évitement, zone principale, annonce du total aux lecteurs d'écran, regroupement des champs de chaque équipement, contrastes des couleurs, respect de la taille de texte choisie dans le navigateur, nom accessible des liens de langue.</p>
               </div>
             </header>
@@ -112,8 +119,10 @@
               <h2 class="section__title">Contenus non accessibles</h2>
               <div class="section__intro">
                 <ul>
-                  <li>Les titres de niveau 3 des cases de résultats sont écrits en capitales dans le code (critère 8.7 à vérifier).</li>
-                  <li>Le site n'a pas été testé avec un lecteur d'écran.</li>
+                  <li>Les titres de niveau 3 des cases de résultats sont écrits en capitales dans le code.</li>
+                  <li>L'adresse racine du site redirige selon la langue du navigateur, sans avertir le visiteur (critères 7.4 et 13.1 à confirmer).</li>
+                  <li>Un nombre négatif saisi dans la calculatrice compte pour 0, sans message (critère 11.10 à confirmer).</li>
+                  <li>Le site n'a pas été testé avec un lecteur d'écran (critère 7.1 à confirmer).</li>
                 </ul>
               </div>
             </header>
@@ -123,7 +132,7 @@
             <header class="section__header">
               <h2 class="section__title">Établissement de cette déclaration</h2>
               <div class="section__intro">
-                <p>Cette déclaration a été établie le 18 décembre 2026. Elle repose sur une revue interne du code et des contrastes, sans audit RGAA complet.</p>
+                <p>Cette déclaration a été établie le 18 décembre 2026 et mise à jour le 29 décembre 2026. Elle repose sur une revue interne et un pré-audit interne, sans audit RGAA complet.</p>
                 <p>Technologies utilisées : HTML, CSS, JavaScript.</p>
               </div>
             </header>
