@@ -27,7 +27,7 @@
     },
     de: {
       title: "Reichweitenmessung",
-      body: "Das Institut du Numérique Responsable (INR) möchte Besuche mit Matomo zählen, gehostet auf eigenen Servern. Ohne Ihre Zustimmung wird nichts gemessen, und Sie können Ihre Wahl jederzeit ändern.",
+      body: "Das Institut du Numérique Responsable (INR) möchte Besuche mit Matomo zählen, gehostet auf eigenen Servern. Ohne Ihre Einwilligung wird nichts gemessen, und Sie können Ihre Wahl jederzeit ändern.",
       accept: "Akzeptieren", deny: "Ablehnen", more: "Cookie-Verwaltung", page: "/de/cookie-verwaltung.html",
       accepted: "Aktuelle Wahl: akzeptiert.", denied: "Aktuelle Wahl: abgelehnt."
     },
@@ -40,7 +40,7 @@
     it: {
       title: "Misurazione delle visite",
       body: "L'Institut du Numérique Responsable (INR) desidera contare le visite con Matomo, ospitato sui propri server. Nulla viene misurato senza il Suo consenso e può cambiare idea in qualsiasi momento.",
-      accept: "Accettare", deny: "Rifiutare", more: "Gestione dei cookie", page: "/it/gestione-cookie.html",
+      accept: "Accetta", deny: "Rifiuta", more: "Gestione dei cookie", page: "/it/gestione-cookie.html",
       accepted: "Scelta attuale: accettata.", denied: "Scelta attuale: rifiutata."
     }
   };
