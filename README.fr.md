@@ -312,6 +312,7 @@ Rédigée en français, pour l'équipe qui maintient le site :
 | [`docs/deploiement.md`](docs/deploiement.md) | Mise en production, contrôles après déploiement, retour arrière, comparaison prod/dépôt |
 | [`docs/seo.md`](docs/seo.md) | Générateur SEO, fichiers pour les moteurs de réponse, attribution, IndexNow |
 | [`docs/sources.md`](docs/sources.md) | Registre des sources : valeur, fichier, source et statut de chaque facteur, écarts connus |
+| [`docs/audit-rgaa-2026-12-29.md`](docs/audit-rgaa-2026-12-29.md) | Pré-audit d'accessibilité RGAA 4.1 : grille des 106 critères, corrections, points à confirmer |
 | [`docs/maintenance.md`](docs/maintenance.md) | Mises à jour des bibliothèques tierces, facteurs d'impact, ajout d'une langue, mentions légales, calendrier |
 
 ## Contributeurs et historique
