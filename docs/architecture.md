@@ -21,6 +21,7 @@ dépendance d'exécution, et vérifiable en lisant son code source.
 ├── about-sustainable-it.html   Sources & détails des calculs
 ├── legal-notice.html    Mentions légales
 ├── cookies.html         Gestion des cookies
+├── ecodesign.html       Écoconception du site (EN et FR)
 │
 ├── fr/ de/ es/ it/ nl/  Une version par langue, même structure
 │   ├── index.html

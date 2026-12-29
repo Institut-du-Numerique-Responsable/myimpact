@@ -11,7 +11,7 @@ def assert(condition, message)
   abort "ÉCHEC : #{message}" unless condition
 end
 
-assert(HTML_FILES.length == 28, "28 pages HTML attendues (dont 404.html et 2 déclarations d'accessibilité), #{HTML_FILES.length} trouvées")
+assert(HTML_FILES.length == 30, "30 pages HTML attendues (dont 404.html, 2 déclarations d'accessibilité et 2 pages écoconception), #{HTML_FILES.length} trouvées")
 
 HTML_FILES.each do |path|
   content = path.read
@@ -292,4 +292,19 @@ HTML_FILES.each do |path|
   end
 end
 
-puts "OK : 28 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"
+# Écoconception : page liée partout, outil d'audit cité.
+%w[ecodesign.html fr/ecoconception.html].each do |relative|
+  assert(ROOT.join(relative).read.include?("https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli"), "nr-analysis-cli non cité dans #{relative}")
+end
+HTML_FILES.each do |path|
+  next if path.basename.to_s == "404.html"
+  assert(path.read[/<footer.*/m].match?(/href="[^"]*(?:ecodesign|ecoconception)\.html"/), "lien écoconception absent du pied de page de #{path.relative_path_from(ROOT)}")
+end
+
+# Écarts corrigés après l'audit : logos WebP adaptés à l'écran, mode sombre, police déclarée.
+HTML_FILES.each do |path|
+  path.read.scan(/<img\b[^>]*>/).each { |img| assert(img.include?("srcset=") && !img.include?(".png"), "image sans variante WebP dans #{path.relative_path_from(ROOT)}") }
+end
+assert(stylesheet.include?("prefers-color-scheme:dark") && stylesheet.include?("unicode-range:"), "mode sombre ou unicode-range absent")
+
+puts "OK : 30 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"

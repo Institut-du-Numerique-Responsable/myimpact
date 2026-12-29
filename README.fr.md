@@ -237,6 +237,10 @@ EcoDiag figure ici comme référence méthodologique pour l'inventaire des équi
 
 La version 1.3 rétablit le zoom du navigateur, la visibilité du focus clavier et l'accessibilité de l'état des zones dépliables. Les champs d'équipement ajoutés dynamiquement reçoivent des identifiants uniques. Les saisies numériques négatives ou invalides sont ramenées à zéro.
 
+## Écoconception
+
+La [page écoconception](https://myimpact.isit-europe.org/fr/ecoconception.html) donne les résultats de l'audit du site, mesurés avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli) 2.2.0, l'outil d'audit libre de l'Institut du Numérique Responsable.
+
 ## Socle technique
 
 - HTML5, CSS et JavaScript statiques ;
@@ -288,7 +292,7 @@ myimpact/
 ## Moteurs de recherche et moteurs de réponse
 
 Les liens `hreflang`, les données structurées, `sitemap.xml` et `llms-full.txt` sont
-**générés** pour les 27 pages et les six langues :
+**générés** pour les 29 pages et les six langues :
 
 ```bash
 python3 tools/build-seo.py

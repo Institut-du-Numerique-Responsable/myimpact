@@ -1,6 +1,6 @@
 # Référencement : moteurs de recherche et moteurs de réponse
 
-Le site est servi en six langues sur 25 pages. Tenir à la main les liens
+Le site est servi en six langues sur 29 pages. Tenir à la main les liens
 `hreflang`, les données structurées et le sitemap sur autant de fichiers est ce
 qui les avait laissés diverger — le sitemap ne déclarait que 7 URL, et les
 pages secondaires n'avaient aucun `hreflang`. D'où un générateur.

@@ -53,6 +53,11 @@ GROUPS = {
         "en": "/accessibility.html",
         "fr": "/fr/accessibilite.html",
     },
+    # Écoconception du site, audit nr-analysis-cli : FR et EN.
+    "ecodesign": {
+        "en": "/ecodesign.html",
+        "fr": "/fr/ecoconception.html",
+    },
     # French-only presentation page: no alternates, it stands alone.
     "presentation": {"fr": "/fr/presentation-myimpact.html"},
 }

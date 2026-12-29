@@ -27,7 +27,7 @@ qui ne s'affiche plus est une non-conformité au RGPD :
 3. accepter depuis la page cookies, puis vérifier que Matomo enregistre la visite ;
 4. la console ne doit montrer aucune violation CSP.
 
-Changer le paramètre `?v=` de `cookie-consent.js` dans les 27 pages (cache d'un an).
+Changer le paramètre `?v=` de `cookie-consent.js` dans les 29 pages (cache d'un an).
 
 ## Facteurs d'impact
 
@@ -97,12 +97,21 @@ Ajouter une rubrique demande cinq gestes :
    point, ligne du sommaire, survol) ;
 5. la liste des rubriques de `tests/check-static.rb`.
 
-La couleur doit garder un contraste d'au moins 3:1 sur le blanc et sur le fond
+Chaque couleur a sa variante sombre, dans le bloc `prefers-color-scheme:dark` de
+la feuille de style. La couleur doit garder un contraste d'au moins 3:1 sur le blanc et sur le fond
 du panneau (`--wash`).
 
 Après un changement visible, refaire les deux captures en français :
 `img/myimpact-interface-fr.png` (1344 × 1153, aussi utilisée comme image de
 partage) et `img/myimpact-interface-mobile-fr.png` (390 × 844).
+
+## Écoconception
+
+`ecodesign.html` et `fr/ecoconception.html` publient les résultats de
+[nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli).
+Après une refonte ou une nouvelle version de l'outil, relancer l'audit sur les
+pages du sitemap avec `--wait_until networkidle0`, puis mettre à jour les deux
+pages : chiffres, date et version de l'outil.
 
 ## security.txt
 
