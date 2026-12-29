@@ -89,9 +89,12 @@ commit voulu dans l'historique de `main`, puis lancer sur le serveur :
 ```bash
 cd ~/myimpact
 git fetch origin
-git log --oneline origin/main -- <fichier>              # trouver le commit
-git restore --source=<commit> --worktree -- <fichier>   # remplacer le fichier en ligne
+git log --oneline origin/main -- <fichier>   # trouver le commit
+git show <commit>:<fichier> > <fichier>.tmp && mv <fichier>.tmp <fichier>
 ```
+
+Le fichier en ligne ne change que si Git a trouvé la version demandée. Le serveur a
+Git 2.20.1, sans la commande `git restore`.
 
 Ne pas utiliser `git checkout -- <fichier>` : cette commande reprend la version du
 dernier alignement du dépôt du serveur, qui peut dater de plusieurs livraisons.
