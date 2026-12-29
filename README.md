@@ -237,6 +237,10 @@ EcoDiag is included as a methodological reference for equipment inventory, stock
 
 Version 1.3 restores browser zoom, visible keyboard focus and accessible disclosure state. Dynamically added equipment fields receive unique identifiers. Negative and invalid numeric inputs are normalized to zero.
 
+## Ecodesign
+
+The [ecodesign page](https://myimpact.isit-europe.org/ecodesign.html) gives the audit results for the site, measured with [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli) 2.2.0, the open-source audit tool of the Institut du Numérique Responsable.
+
 ## Technical stack
 
 - static HTML5, CSS and JavaScript;
@@ -288,7 +292,7 @@ myimpact/
 ## Search engines and answer engines
 
 `hreflang` links, structured data, `sitemap.xml` and `llms-full.txt` are
-**generated** across the 27 pages and six languages:
+**generated** across the 29 pages and six languages:
 
 ```bash
 python3 tools/build-seo.py

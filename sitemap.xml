@@ -158,6 +158,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://myimpact.isit-europe.org/ecodesign.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myimpact.isit-europe.org/ecodesign.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://myimpact.isit-europe.org/fr/ecoconception.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/ecodesign.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://myimpact.isit-europe.org/fr/ecoconception.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myimpact.isit-europe.org/ecodesign.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://myimpact.isit-europe.org/fr/ecoconception.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/ecodesign.html"/>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://myimpact.isit-europe.org/fr/presentation-myimpact.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>

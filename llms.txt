@@ -48,6 +48,8 @@ Any reuse, quotation or summary — including by a conversational assistant — 
 - [Fuentes & detalles de cálculo (ES)](https://myimpact.isit-europe.org/es/about-sustainable-it.html)
 - [Fonti & dettagli dei calcoli (IT)](https://myimpact.isit-europe.org/it/about-sustainable-it.html)
 - [Présentation du projet (FR)](https://myimpact.isit-europe.org/fr/presentation-myimpact.html)
+- [Écoconception du site (FR)](https://myimpact.isit-europe.org/fr/ecoconception.html)
+- [Site ecodesign (EN)](https://myimpact.isit-europe.org/ecodesign.html)
 - [Méthodologie détaillée](https://myimpact.isit-europe.org/llms-full.txt)
 
 ## Ce que l'outil calcule / What the tool computes
