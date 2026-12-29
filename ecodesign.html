@@ -8,7 +8,7 @@
     <link rel="alternate" hreflang="fr" href="https://myimpact.isit-europe.org/fr/ecoconception.html" />
     <link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/ecodesign.html" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="stylesheet-inr.css?v=20261228u" />
+    <link rel="stylesheet" href="stylesheet-inr.css?v=20261229b" />
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="img/android-chrome-192x192.png" sizes="192x192" />
@@ -66,7 +66,7 @@
         <div id="head_container">
           <div id="logo">
             <a href="./">
-              <img src="img/isit.png" alt="ISIT, Institute for Sustainable IT – Return to the calculator" />
+              <img src="img/isit-576.webp" srcset="img/isit-200.webp 200w, img/isit-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="ISIT, Institute for Sustainable IT – Return to the calculator" width="576" height="203" />
             </a>
           </div>
           <div class="div-switch-language">
@@ -125,15 +125,19 @@
 
           <section class="section">
             <header class="section__header">
-              <h2 class="section__title">What we still need to improve</h2>
+              <h2 class="section__title">Corrections and remaining gaps</h2>
               <div class="section__intro">
-                <p>The audit found these gaps on the pages:</p>
+                <p>After the audit, we corrected three gaps. The results above predate these corrections:</p>
                 <ul>
-                  <li>the logos are PNG files larger than their display size, with no variants for different screens;</li>
-                  <li>the CSS and JavaScript files are not minified;</li>
-                  <li>the site uses a custom font, and its file is not reduced to the characters we need;</li>
-                  <li>the site has no dark mode;</li>
-                  <li>the configuration of ETags, used to validate the cache, needs review.</li>
+                  <li>the logos are WebP files, in two sizes depending on the screen;</li>
+                  <li>the site follows your device's dark mode;</li>
+                  <li>the style sheet declares the characters in the font, which was already reduced to the Latin alphabet.</li>
+                </ul>
+                <p>Three gaps remain:</p>
+                <ul>
+                  <li>the CSS and JavaScript files are not minified: we publish the source code as is, so that anyone can check it, at a cost of about 7 KB per calculator;</li>
+                  <li>the site uses a 36 KB custom font;</li>
+                  <li>the server sends no ETags, which are used to validate the cache.</li>
                 </ul>
                 <p>The calculators have the lowest EcoIndex because their form brings the page to about 850 elements, against 312 to 390 for the Sources &amp; details pages.</p>
                 <p>The tool also reports a missing print style sheet. We set this point aside: the site has one, which version 2.2.0 does not recognise.</p>

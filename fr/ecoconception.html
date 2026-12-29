@@ -8,7 +8,7 @@
     <link rel="alternate" hreflang="fr" href="https://myimpact.isit-europe.org/fr/ecoconception.html" />
     <link rel="alternate" hreflang="x-default" href="https://myimpact.isit-europe.org/ecodesign.html" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261228u" />
+    <link rel="stylesheet" href="../stylesheet-inr.css?v=20261229b" />
     <link rel="shortcut icon" href="../img/favicon.ico" />
     <link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="../img/android-chrome-192x192.png" sizes="192x192" />
@@ -66,7 +66,7 @@
         <div id="head_container">
           <div id="logo">
             <a href="./">
-              <img src="../img/inr.png" alt="INR, Institut du Numérique Responsable – Retour à la calculatrice" />
+              <img src="../img/inr-576.webp" srcset="../img/inr-200.webp 200w, ../img/inr-576.webp 576w" sizes="clamp(140px, 18vw, 200px)" alt="INR, Institut du Numérique Responsable – Retour à la calculatrice" width="576" height="203" />
             </a>
           </div>
           <div class="div-switch-language">
@@ -125,15 +125,19 @@
 
           <section class="section">
             <header class="section__header">
-              <h2 class="section__title">Ce qu'il reste à améliorer</h2>
+              <h2 class="section__title">Corrections et écarts restants</h2>
               <div class="section__intro">
-                <p>L'audit relève ces écarts sur les pages :</p>
+                <p>Après l'audit, nous avons corrigé trois écarts. Les résultats ci-dessus datent d'avant ces corrections :</p>
                 <ul>
-                  <li>les logos, au format PNG, sont plus grands que leur taille d'affichage et n'existent pas en variantes selon l'écran ;</li>
-                  <li>les fichiers CSS et JavaScript ne sont pas minifiés ;</li>
-                  <li>le site utilise une police personnalisée, dont le fichier n'est pas réduit aux seuls caractères utiles ;</li>
-                  <li>le site ne propose pas de mode sombre ;</li>
-                  <li>la configuration des ETags, qui servent à valider le cache, est à revoir.</li>
+                  <li>les logos sont au format WebP, en deux tailles selon l'écran ;</li>
+                  <li>le site suit le mode sombre de votre appareil ;</li>
+                  <li>la feuille de style déclare les caractères que contient la police, déjà réduite à l'alphabet latin.</li>
+                </ul>
+                <p>Trois écarts demeurent :</p>
+                <ul>
+                  <li>les fichiers CSS et JavaScript ne sont pas minifiés : nous publions le code source tel quel, pour que chacun puisse le vérifier, au prix d'environ 7 Ko par calculatrice ;</li>
+                  <li>le site utilise une police personnalisée de 36 Ko ;</li>
+                  <li>le serveur n'envoie pas d'ETags, qui servent à valider le cache.</li>
                 </ul>
                 <p>Les calculatrices obtiennent le moins bon EcoIndex, car leur formulaire porte la page à environ 850 éléments, contre 312 à 390 pour les pages Sources &amp; détails.</p>
                 <p>L'outil signale aussi l'absence de feuille de style d'impression. Nous écartons ce point : le site en contient une, que la version 2.2.0 ne reconnaît pas.</p>

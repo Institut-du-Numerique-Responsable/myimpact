@@ -301,4 +301,10 @@ HTML_FILES.each do |path|
   assert(path.read[/<footer.*/m].match?(/href="[^"]*(?:ecodesign|ecoconception)\.html"/), "lien écoconception absent du pied de page de #{path.relative_path_from(ROOT)}")
 end
 
+# Écarts corrigés après l'audit : logos WebP adaptés à l'écran, mode sombre, police déclarée.
+HTML_FILES.each do |path|
+  path.read.scan(/<img\b[^>]*>/).each { |img| assert(img.include?("srcset=") && !img.include?(".png"), "image sans variante WebP dans #{path.relative_path_from(ROOT)}") }
+end
+assert(stylesheet.include?("prefers-color-scheme:dark") && stylesheet.include?("unicode-range:"), "mode sombre ou unicode-range absent")
+
 puts "OK : 30 pages, 6 calculateurs, Impact CO₂, les équipements, les localisations et la présentation SEO contrôlés"

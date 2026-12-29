@@ -97,7 +97,8 @@ Ajouter une rubrique demande cinq gestes :
    point, ligne du sommaire, survol) ;
 5. la liste des rubriques de `tests/check-static.rb`.
 
-La couleur doit garder un contraste d'au moins 3:1 sur le blanc et sur le fond
+Chaque couleur a sa variante sombre, dans le bloc `prefers-color-scheme:dark` de
+la feuille de style. La couleur doit garder un contraste d'au moins 3:1 sur le blanc et sur le fond
 du panneau (`--wash`).
 
 Après un changement visible, refaire les deux captures en français :
