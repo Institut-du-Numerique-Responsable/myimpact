@@ -8,7 +8,7 @@
     Institut du Numérique Responsable, MyImpact — calculatrice d'impacts numériques,
     https://myimpact.isit-europe.org
 
-Mis à jour le 2026-12-28. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir https://myimpact.isit-europe.org/legal-notice.html
+Mis à jour le 2026-12-29. © INR — code EUPL-1.2, contenus CC BY 4.0. Voir https://myimpact.isit-europe.org/legal-notice.html
 
 ---
 

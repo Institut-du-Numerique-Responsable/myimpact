@@ -9,38 +9,38 @@
   var texts = {
     en: {
       title: "Audience measurement",
-      body: "The Institute for Sustainable IT (INR) would like to count visits with Matomo, hosted on its own servers. Nothing is measured without your consent, and you can change your mind at any time.",
+      body: "The Institute for Sustainable IT (INR) would like to measure visits and how pages are read with Matomo, hosted on its own servers. Nothing is measured without your consent, and you can change your mind at any time.",
       accept: "Accept", deny: "Refuse", more: "Cookie management", page: "/cookies.html",
       accepted: "Current choice: accepted.", denied: "Current choice: refused."
     },
     fr: {
       title: "Mesure d'audience",
-      body: "L'Institut du Numérique Responsable (INR) souhaite compter les visites avec Matomo, hébergé sur ses propres serveurs. Rien n'est mesuré sans votre accord et vous pouvez changer d'avis à tout moment.",
+      body: "L'Institut du Numérique Responsable (INR) souhaite mesurer les visites et la lecture des pages avec Matomo, hébergé sur ses propres serveurs. Rien n'est mesuré sans votre accord et vous pouvez changer d'avis à tout moment.",
       accept: "Accepter", deny: "Refuser", more: "Gestion des cookies", page: "/fr/gestion-cookies.html",
       accepted: "Choix actuel : accepté.", denied: "Choix actuel : refusé."
     },
     nl: {
       title: "Bezoekersmeting",
-      body: "Het Institut du Numérique Responsable (INR) wil bezoeken tellen met Matomo, gehost op eigen servers. Zonder uw toestemming wordt niets gemeten en u kunt uw keuze altijd wijzigen.",
+      body: "Het Institut du Numérique Responsable (INR) wil met Matomo, gehost op eigen servers, meten hoe vaak de site wordt bezocht en hoe pagina’s worden gelezen. Zonder uw toestemming wordt niets gemeten en u kunt uw keuze altijd wijzigen.",
       accept: "Accepteren", deny: "Weigeren", more: "Cookiebeheer", page: "/nl/cookiebeheer.html",
       accepted: "Huidige keuze: geaccepteerd.", denied: "Huidige keuze: geweigerd."
     },
     de: {
       title: "Reichweitenmessung",
-      body: "Das Institut du Numérique Responsable (INR) möchte Besuche mit Matomo zählen, gehostet auf eigenen Servern. Ohne Ihre Zustimmung wird nichts gemessen, und Sie können Ihre Wahl jederzeit ändern.",
+      body: "Das Institut du Numérique Responsable (INR) möchte mit Matomo, gehostet auf eigenen Servern, Besuche und das Lesen der Seiten messen. Ohne Ihre Einwilligung wird nichts gemessen, und Sie können Ihre Wahl jederzeit ändern.",
       accept: "Akzeptieren", deny: "Ablehnen", more: "Cookie-Verwaltung", page: "/de/cookie-verwaltung.html",
       accepted: "Aktuelle Wahl: akzeptiert.", denied: "Aktuelle Wahl: abgelehnt."
     },
     es: {
       title: "Medición de audiencia",
-      body: "El Institut du Numérique Responsable (INR) desea contar las visitas con Matomo, alojado en sus propios servidores. No se mide nada sin su consentimiento y puede cambiar de opinión en cualquier momento.",
+      body: "El Institut du Numérique Responsable (INR) desea medir las visitas y la lectura de las páginas con Matomo, alojado en sus propios servidores. No se mide nada sin su consentimiento y puede cambiar de opinión en cualquier momento.",
       accept: "Aceptar", deny: "Rechazar", more: "Gestión de cookies", page: "/es/gestion-cookies.html",
       accepted: "Elección actual: aceptada.", denied: "Elección actual: rechazada."
     },
     it: {
       title: "Misurazione delle visite",
-      body: "L'Institut du Numérique Responsable (INR) desidera contare le visite con Matomo, ospitato sui propri server. Nulla viene misurato senza il Suo consenso e può cambiare idea in qualsiasi momento.",
-      accept: "Accettare", deny: "Rifiutare", more: "Gestione dei cookie", page: "/it/gestione-cookie.html",
+      body: "L'Institut du Numérique Responsable (INR) desidera misurare le visite e la lettura delle pagine con Matomo, ospitato sui propri server. Nulla viene misurato senza il Suo consenso e Lei può cambiare idea in qualsiasi momento.",
+      accept: "Accetta", deny: "Rifiuta", more: "Gestione dei cookie", page: "/it/gestione-cookie.html",
       accepted: "Scelta attuale: accettata.", denied: "Scelta attuale: rifiutata."
     }
   };
