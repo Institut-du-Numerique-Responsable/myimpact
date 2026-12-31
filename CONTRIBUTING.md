@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to MyImpact and to the open-source projects of the Institut du Numérique Responsable (INR) and the Institutes for Sustainable IT (ISIT).
 
+> **Two-factor authentication (2FA) required.** The INR requires it from all members and collaborators of its repositories, and recommends it to everyone who contributes. Turn it on for your GitHub account: [instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## How to contribute
 
 Bug fixes, new features, translations, documentation and factor updates should follow this workflow:
