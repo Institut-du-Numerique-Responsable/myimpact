@@ -41,6 +41,16 @@ For each integration:
 
 The person signing a contribution remains responsible for its content, origin and licensing. Development and automation tools must not be listed as authors or co-authors. Commit authorship and `Signed-off-by` lines must identify the human contributor who reviewed and submits the work.
 
+## Use of AI
+
+Did you use an AI tool to prepare an issue, a pull request or an analysis (audit, report, scan result)? State in the description:
+
+- the tool and the model, with its version, for example "Claude Code, Claude Opus 5.6" or "Ollama, qwen3-coder 30B";
+- its role: research, writing, code, translation or analysis;
+- what you reviewed or tested yourself.
+
+If you used no AI, write "none". You remain responsible for the content you submit. Name the tool in the description, and do not list it as an author or co-author of the commits.
+
 ## Developer Certificate of Origin
 
 Developer Certificate of Origin, Version 1.1
